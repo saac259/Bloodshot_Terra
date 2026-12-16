@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://dbumv40apd6n"]
+
+[ext_resource type="Script" uid="uid://dldn43m5shj7h" path="res://Characters/Player/robot_player.gd" id="1_mmu4c"]
+[ext_resource type="Script" uid="uid://dw1iivmiu5nub" path="res://Characters/Player/RobotPlayerFSM.gd" id="2_hns3o"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hns3o"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_mmu4c"]
+resource_name = "dead"
+
+[sub_resource type="Animation" id="Animation_hns3o"]
+resource_name = "explode"
+
+[sub_resource type="Animation" id="Animation_n54nh"]
+resource_name = "grapple"
+
+[sub_resource type="Animation" id="Animation_sjwoe"]
+resource_name = "hurt"
+
+[sub_resource type="Animation" id="Animation_s276v"]
+resource_name = "idle"
+
+[sub_resource type="Animation" id="Animation_ckt7s"]
+resource_name = "move"
+
+[sub_resource type="Animation" id="Animation_kjrxp"]
+resource_name = "swim"
+
+[sub_resource type="Animation" id="Animation_lsik0"]
+resource_name = "update direction"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m7m4t"]
+_data = {
+&"dead": SubResource("Animation_mmu4c"),
+&"explode": SubResource("Animation_hns3o"),
+&"grapple": SubResource("Animation_n54nh"),
+&"hurt": SubResource("Animation_sjwoe"),
+&"idle": SubResource("Animation_s276v"),
+&"move": SubResource("Animation_ckt7s"),
+&"swim": SubResource("Animation_kjrxp"),
+&"update direction": SubResource("Animation_lsik0")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_thutw"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"back centre",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"back left",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"back right",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"front centre",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"front left",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"front right",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n54nh"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="RobotPlayer" type="CharacterBody2D" unique_id=628148740]
+script = ExtResource("1_mmu4c")
+
+[node name="FiniteStateMachine" type="Node" parent="." unique_id=605354807]
+script = ExtResource("2_hns3o")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=931192084]
+sprite_frames = SubResource("SpriteFrames_hns3o")
+animation = &"dead"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2121555736]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1242314273]
+libraries/ = SubResource("AnimationLibrary_m7m4t")
+
+[node name="Weapons" type="Node2D" parent="." unique_id=465791212]
+
+[node name="(placeholder) sword_gun" type="Node2D" parent="Weapons" unique_id=1856355874]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=656116163]
+
+[node name="DustPosition" type="Marker2D" parent="." unique_id=2064575335]
+
+[node name="Body parts" type="Node2D" parent="." unique_id=1363327565]
+
+[node name="head" type="AnimatedSprite2D" parent="Body parts" unique_id=1771875538]
+sprite_frames = SubResource("SpriteFrames_thutw")
+animation = &"front right"
+
+[node name="other arm" type="AnimatedSprite2D" parent="Body parts" unique_id=175869570]
+sprite_frames = SubResource("SpriteFrames_n54nh")
+animation = &"idle"

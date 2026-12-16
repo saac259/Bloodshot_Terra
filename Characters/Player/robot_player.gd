@@ -1,0 +1,250 @@
+extends CharacterBody2D
+#character node variables
+const HIT_EFFECT_SCENE: PackedScene = preload("res://Characters/hit_effect.tscn")
+
+@export var invincible: bool = false
+
+const FRICTION: float = 0.15
+
+@export var max_hp: int
+@export var hp: int
+
+@export var acceleration: int = 40
+@export var max_speed: int = 100
+
+@export var stunned: bool = false
+
+@onready var state_machine: Node = get_node("FiniteStateMachine")
+@onready var animated_sprite: AnimatedSprite2D = get_node("AnimatedSprite2D")
+@onready var head: AnimatedSprite2D = get_node("Body parts/head")
+
+var mov_direction: Vector2 = Vector2.ZERO
+
+#player node variables
+const DUST_SCENE: PackedScene = preload("res://Characters/Player/dust.tscn")
+
+enum{UP, DOWN}
+
+var current_weapon: Node2D
+
+const red_speed: int = 120
+const blue_speed: int = 100
+
+@export var red: bool = false
+@export var in_game: bool = false
+
+@export var in_combat: bool = false
+
+@onready var parent: Node2D = get_parent()
+@onready var weapons: Node2D = get_node("Weapons")
+@onready var dust_position: Marker2D = get_node("DustPosition")
+
+func _init() -> void:
+	Game.player = self
+
+func _ready() -> void:
+	reset_values()
+	if in_game:
+		if SavedData.num_floor <= SavedData.safety_floor:
+			SaveFile.fetch_tools()
+			SaveFile.save_tools([])
+	_restore_previous_state()
+
+func _restore_previous_state() -> void:
+	self.max_hp = SavedData.max_hp
+	self.hp = SavedData.hp
+	for weapon in SavedData.weapons:
+		weapon = weapon.duplicate()
+		weapon.hide()
+		weapon.position = Vector2.ZERO
+		weapons.add_child(weapon)
+		weapon.on_floor = false
+	current_weapon = weapons.get_child(SavedData.equipped_weapon_index)
+	current_weapon.weapon_set_name(current_weapon.name)
+	current_weapon.show()
+
+func _physics_process(_delta: float) -> void:
+	move_and_slide()
+	velocity = lerp(velocity, Vector2.ZERO, FRICTION)
+	
+func move() -> void:
+	mov_direction = mov_direction.normalized()
+	velocity += mov_direction * acceleration
+	velocity = velocity.limit_length(max_speed)
+
+func _process(_delta: float) -> void:
+	var mouse_direction: Vector2 = (get_global_mouse_position() - global_position).normalized()
+	current_weapon.move(mouse_direction)
+
+func take_damage(dam: int, dir: Vector2, force: int) -> void:
+	if state_machine.state != state_machine.states.hurt and state_machine.state != state_machine.states.dead:
+		_spawn_hit_effect() 
+		self.hp -= dam
+		SavedData.hp = hp
+		if hp <= 0:
+			if self.invincible:
+				self.hp = 1
+				SavedData.hp = hp
+				return
+			if SavedData.doing_tutorial:
+				SceneTransistor.start_transition_to("res://tutorial.tscn")
+				SavedData.reset_data()
+			else:
+				SaveFile.save_currency()
+				SceneTransistor.start_transition_to("res://pre_game_area.tscn")
+				SavedData.reset_data()
+		if hp > 0:
+			state_machine.set_state(state_machine.states.hurt)
+			velocity += dir * force
+		else:
+			state_machine.set_state(state_machine.states.dead)
+			velocity += dir * force * 1.5
+
+func set_hp(new_hp: int) -> void:
+	hp = clamp(new_hp, 0, max_hp)
+	emit_signal("hp_changed", new_hp)
+
+func _spawn_hit_effect() -> void:
+	var hit_effect: Sprite2D = HIT_EFFECT_SCENE.instantiate()
+	add_child(hit_effect)
+	
+func get_input() -> void:
+	mov_direction = Vector2.ZERO
+	if not stunned:
+		if Input.is_action_pressed("down"):
+			mov_direction += Vector2.DOWN
+		if Input.is_action_pressed("up"):
+			mov_direction += Vector2.UP
+		if Input.is_action_pressed("left"):
+			mov_direction += Vector2.LEFT
+		if Input.is_action_pressed("right"):
+			mov_direction += Vector2.RIGHT
+		if Input.is_action_pressed("explode"):
+			state_machine.set_state(state_machine.states.explode)
+		if Input.is_action_pressed("swim"):
+			state_machine.set_state(state_machine.states.swimming)
+		if Input.is_action_pressed("grapple"):
+			state_machine.set_state(state_machine.states.grapple)
+	
+	if in_game:
+		if not current_weapon.is_busy():
+			if Input.is_action_just_released("previous_weapon"):
+				_switch_weapon(UP)
+			elif Input.is_action_just_released("next_weapon"):
+				_switch_weapon(DOWN)
+			elif Input.is_action_just_pressed("throw") and current_weapon.get_index() != 0:
+				_drop_weapon()
+	current_weapon.get_input()
+
+func _switch_weapon(direction: int) -> void:
+	var index: int = current_weapon.get_index()
+	if red:
+		max_speed = red_speed + SavedData.speed_upgrade
+	else:
+		max_speed = blue_speed + SavedData.speed_upgrade
+	if direction == UP:
+		index -= 1
+		if index < 0:
+			index = weapons.get_child_count() - 1
+	else:
+		index += 1
+		if index > weapons.get_child_count() - 1:
+			index = 0
+			
+	current_weapon.hide()
+	current_weapon = weapons.get_child(index)
+	current_weapon.weapon_set_name(current_weapon.name)
+	current_weapon.show()
+	SavedData.equipped_weapon_index = index
+
+func pick_up_weapon(weapon: Node2D) -> void:
+	SavedData.weapons.append(weapon.duplicate())
+	SavedData.equipped_weapon_index = weapons.get_child_count()
+	weapon.get_parent().call_deferred("remove_child", weapon)
+	weapons.call_deferred("add_child", weapon)
+	weapon.set_deferred("owner", weapons)
+	current_weapon.hide()
+	current_weapon.cancel_attack()
+	current_weapon = weapon
+	current_weapon.on_floor = false
+	current_weapon.weapon_set_name(current_weapon.name)
+
+func _drop_weapon() -> void:
+	SavedData.weapons.remove_at(current_weapon.get_index() - 1)
+	var weapon_to_drop: Node2D = current_weapon
+	_switch_weapon(UP)
+	weapons.call_deferred("remove_child", weapon_to_drop)
+	get_parent().call_deferred("add_child", weapon_to_drop)
+	weapon_to_drop.set_owner(get_parent())
+	weapon_to_drop.on_floor = true
+	await weapon_to_drop.tree_entered
+	weapon_to_drop.show()
+	
+	var throw_dir: Vector2 = (get_global_mouse_position() - position).normalized()
+	weapon_to_drop.interpolate_pos(position, position + throw_dir * 50)
+
+func cancel_attack() -> void:
+	reset_values()
+	current_weapon.cancel_attack()
+
+func spawn_dust() -> void:
+	var dust: Sprite2D = DUST_SCENE.instantiate()
+	dust.position = dust_position.global_position
+	parent.get_child(get_index() - 1).add_sibling(dust)
+
+func switch_camera() -> void:
+	var main_scene_camera: Camera2D = get_parent().get_node("Camera2D")
+	main_scene_camera.position = position
+	main_scene_camera.make_current()
+	#get_node("Camera2D").current = false
+
+func dash() -> void:
+	var mouse_direction: Vector2 = (get_global_mouse_position() - global_position).normalized()
+	max_speed = 400
+	mov_direction = mouse_direction * 30
+	velocity += mov_direction * acceleration
+	
+func reset_values() -> void:
+	apply_speed()
+	update_head_turn()
+	
+func apply_speed() -> void:
+	if red:
+		max_speed = red_speed + SavedData.speed_upgrade
+	else:
+		max_speed = blue_speed + SavedData.speed_upgrade
+		
+func update_head_turn() -> void:
+	pass
+	var mouse_direction: Vector2 = (get_global_mouse_position() - global_position).normalized()
+	if mouse_direction.y > 0:
+		#robot facing away from camera
+		if mouse_direction.x < -45:
+			pass
+		elif mouse_direction.x < 45:
+			pass
+		else:
+			pass
+	else:
+		#robot facing towards camera
+		if mouse_direction.x < -45:
+			pass
+		elif mouse_direction.x < 45:
+			pass
+		else:
+			pass
+	#head.update_direction(mouse)
+	
+func grapple() -> void:
+	pass
+	grapple_select_enemy()
+	grapple_dash()
+
+func grapple_select_enemy() -> void:
+	#enter quicktime event effect
+	#selected enemy is one nearest to mouse
+	pass
+	
+func grapple_dash() -> void:
+	#when left click again (or set time limit expires) player dashes to seleced enemy and gets iframes
+	pass

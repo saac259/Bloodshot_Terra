@@ -8,6 +8,7 @@ const SPAWN_ROOMS_AREAS: Array = [SPAWN_ROOMS_AREA_0, SPAWN_ROOMS_AREA_1, SPAWN_
 
 #6 unique intermediate rooms per area
 const INTERMEDIATE_ROOMS_AREA_0: Array = [preload("res://Rooms/Ruins/area_0_room_0.tscn"), preload("res://Rooms/Ruins/area_0_room_1.tscn"), preload("res://Rooms/Ruins/area_0_room_2.tscn"), preload("res://Rooms/Ruins/area_0_room_3.tscn"), preload("res://Rooms/Ruins/area_0_room_4.tscn"), preload("res://Rooms/Ruins/area_0_room_5.tscn")]
+#const INTERMEDIATE_ROOMS_AREA_0: Array = [preload("res://Rooms/Ruins/area_0_special_room_2.tscn")]
 const INTERMEDIATE_ROOMS_AREA_1: Array = [preload("res://Rooms/Valley/area_1_room_0.tscn"), preload("res://Rooms/Valley/area_1_room_1.tscn"), preload("res://Rooms/Valley/area_1_room_2.tscn"), preload("res://Rooms/Valley/area_1_room_3.tscn"), preload("res://Rooms/Valley/area_1_room_4.tscn"), preload("res://Rooms/Valley/area_1_room_5.tscn")]
 const INTERMEDIATE_ROOMS_AREA_2: Array = [preload("res://Rooms/City/area_2_room_0.tscn"), preload("res://Rooms/City/area_2_room_1.tscn"), preload("res://Rooms/City/area_2_room_2.tscn"), preload("res://Rooms/City/area_2_room_3.tscn"), preload("res://Rooms/City/area_2_room_4.tscn"), preload("res://Rooms/City/area_2_room_5.tscn")]
 const INTERMEDIATE_ROOMS_AREAS: Array = [INTERMEDIATE_ROOMS_AREA_0, INTERMEDIATE_ROOMS_AREA_1, INTERMEDIATE_ROOMS_AREA_2]
