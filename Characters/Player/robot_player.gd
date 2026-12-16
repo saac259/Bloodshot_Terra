@@ -15,7 +15,7 @@ const FRICTION: float = 0.15
 @export var stunned: bool = false
 
 @onready var state_machine: Node = get_node("FiniteStateMachine")
-@onready var animated_sprite: AnimatedSprite2D = get_node("AnimatedSprite2D")
+@onready var body: AnimatedSprite2D = get_node("body")
 @onready var head: AnimatedSprite2D = get_node("Body parts/head")
 
 var mov_direction: Vector2 = Vector2.ZERO
@@ -35,7 +35,6 @@ const blue_speed: int = 100
 
 @export var in_combat: bool = false
 
-@onready var parent: Node2D = get_parent()
 @onready var weapons: Node2D = get_node("Weapons")
 @onready var dust_position: Marker2D = get_node("DustPosition")
 
@@ -73,6 +72,7 @@ func move() -> void:
 	velocity = velocity.limit_length(max_speed)
 
 func _process(_delta: float) -> void:
+	update_robot_direction()
 	var mouse_direction: Vector2 = (get_global_mouse_position() - global_position).normalized()
 	current_weapon.move(mouse_direction)
 
@@ -187,11 +187,6 @@ func cancel_attack() -> void:
 	reset_values()
 	current_weapon.cancel_attack()
 
-func spawn_dust() -> void:
-	var dust: Sprite2D = DUST_SCENE.instantiate()
-	dust.position = dust_position.global_position
-	parent.get_child(get_index() - 1).add_sibling(dust)
-
 func switch_camera() -> void:
 	var main_scene_camera: Camera2D = get_parent().get_node("Camera2D")
 	main_scene_camera.position = position
@@ -206,7 +201,6 @@ func dash() -> void:
 	
 func reset_values() -> void:
 	apply_speed()
-	update_head_turn()
 	
 func apply_speed() -> void:
 	if red:
@@ -214,26 +208,26 @@ func apply_speed() -> void:
 	else:
 		max_speed = blue_speed + SavedData.speed_upgrade
 		
-func update_head_turn() -> void:
-	pass
+func update_robot_direction() -> void:
 	var mouse_direction: Vector2 = (get_global_mouse_position() - global_position).normalized()
-	if mouse_direction.y > 0:
+	if mouse_direction.y < 0:
+		body.animation = "idle_away"
 		#robot facing away from camera
-		if mouse_direction.x < -45:
-			pass
-		elif mouse_direction.x < 45:
-			pass
+		if mouse_direction.x < -0.5:
+			head.animation = "back left"
+		elif mouse_direction.x < 0.5:
+			head.animation = "back centre"
 		else:
-			pass
+			head.animation = "back right"
 	else:
+		body.animation = "idle_facing"
 		#robot facing towards camera
-		if mouse_direction.x < -45:
-			pass
-		elif mouse_direction.x < 45:
-			pass
+		if mouse_direction.x < -0.5:
+			head.animation = "front left"
+		elif mouse_direction.x < 0.5:
+			head.animation = "front centre"
 		else:
-			pass
-	#head.update_direction(mouse)
+			head.animation = "front right"
 	
 func grapple() -> void:
 	pass
