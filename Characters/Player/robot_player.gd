@@ -71,12 +71,34 @@ func move() -> void:
 	velocity = velocity.limit_length(max_speed)
 
 func _process(_delta: float) -> void:
-	update_robot_direction()
-	reset_weapon_dir()
-	#current_weapon.move(mouse_direction)
-
-func reset_weapon_dir() -> void:
 	var mouse_direction: Vector2 = (get_global_mouse_position() - global_position).normalized()
+	update_robot_direction(mouse_direction)
+	if current_weapon.get_index() != 0 or current_weapon.ranged_weapon:
+		current_weapon.move(mouse_direction)
+	else:
+		update_weapon_dir(mouse_direction)
+
+func update_robot_direction(mouse_direction: Vector2) -> void:
+	if mouse_direction.y < 0:
+		body.animation = "idle_away"
+		#robot facing away from camera
+		if mouse_direction.x < -0.5:
+			head.animation = "back left"
+		elif mouse_direction.x < 0.5:
+			head.animation = "back centre"
+		else:
+			head.animation = "back right"
+	else:
+		body.animation = "idle_facing"
+		#robot facing towards camera
+		if mouse_direction.x < -0.5:
+			head.animation = "front left"
+		elif mouse_direction.x < 0.5:
+			head.animation = "front centre"
+		else:
+			head.animation = "front right"
+
+func update_weapon_dir(mouse_direction: Vector2) -> void:
 	if not current_weapon.animation_player.is_playing():
 		if mouse_direction.y < 0:
 			if mouse_direction.x < -0.5:
@@ -225,27 +247,6 @@ func apply_speed() -> void:
 		max_speed = red_speed + SavedData.speed_upgrade
 	else:
 		max_speed = blue_speed + SavedData.speed_upgrade
-		
-func update_robot_direction() -> void:
-	var mouse_direction: Vector2 = (get_global_mouse_position() - global_position).normalized()
-	if mouse_direction.y < 0:
-		body.animation = "idle_away"
-		#robot facing away from camera
-		if mouse_direction.x < -0.5:
-			head.animation = "back left"
-		elif mouse_direction.x < 0.5:
-			head.animation = "back centre"
-		else:
-			head.animation = "back right"
-	else:
-		body.animation = "idle_facing"
-		#robot facing towards camera
-		if mouse_direction.x < -0.5:
-			head.animation = "front left"
-		elif mouse_direction.x < 0.5:
-			head.animation = "front centre"
-		else:
-			head.animation = "front right"
 	
 func grapple() -> void:
 	pass
