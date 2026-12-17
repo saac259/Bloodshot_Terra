@@ -79,16 +79,18 @@ func reset_weapon_dir() -> void:
 	var mouse_direction: Vector2 = (get_global_mouse_position() - global_position).normalized()
 	if not current_weapon.animation_player.is_playing():
 		if mouse_direction.y < 0:
-			current_weapon.set_dir(90, -1, 1)
 			if mouse_direction.x < -0.5:
-				current_weapon.set_dir(45, -1, 1)
-			elif mouse_direction.x > 0.5:
+				current_weapon.set_dir(90, -1, 1)
+			elif mouse_direction.x < 0.5:
 				current_weapon.set_dir(135, -1, 1)
+			else:
+				current_weapon.set_dir(180, -1, 1)
 		else:
-			current_weapon.set_dir(-45, -1, 1)
 			if mouse_direction.x < -0.5:
 				current_weapon.set_dir(0, -1, 1)
-			elif mouse_direction.x > 0.5:
+			elif mouse_direction.x < 0.5:
+				current_weapon.set_dir(-45, -1, 1)
+			else:
 				current_weapon.set_dir(-90, -1, 1)
 		
 
