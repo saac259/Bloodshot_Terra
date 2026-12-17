@@ -88,7 +88,6 @@ func _switch_weapon(direction: int) -> void:
 			
 	current_weapon.hide()
 	current_weapon = weapons.get_child(index)
-	current_weapon.weapon_set_name(current_weapon.name)
 	current_weapon.show()
 	SavedData.equipped_weapon_index = index
 
@@ -102,7 +101,6 @@ func pick_up_weapon(weapon: Node2D) -> void:
 	current_weapon.cancel_attack()
 	current_weapon = weapon
 	current_weapon.on_floor = false
-	current_weapon.weapon_set_name(current_weapon.name)
 
 func _drop_weapon() -> void:
 	SavedData.weapons.remove_at(current_weapon.get_index() - 1)

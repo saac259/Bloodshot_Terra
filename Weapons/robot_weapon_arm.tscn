@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cqn8e8djcuib5"]
+
+[ext_resource type="PackedScene" uid="uid://b7q5cdpg0khsb" path="res://Weapons/weapon.tscn" id="1_1gt7u"]
+
+[node name="robot_weapon_arm" unique_id=1246912622 instance=ExtResource("1_1gt7u")]

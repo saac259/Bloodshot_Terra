@@ -20,32 +20,33 @@ func _ready() -> void:
 		player_detector.set_collision_mask_value(2, false)
 	hitbox.damage += SavedData.damage_upgrade
 
-var weapon_name: String
-func weapon_set_name(w_n: String) -> void:
-	weapon_name = w_n
-
 func get_input() -> void:
-	if Game.player.in_game and not safety_beacon:
+	#if Game.player.in_game and not safety_beacon:
 		if Input.is_action_just_pressed("attack") and not animation_player.is_playing():
-				animation_player.play(weapon_name + "_attack_animations/charge")
+				animation_player.play("charge")
 		elif Input.is_action_just_released("attack"):
-			if animation_player.is_playing() and animation_player.current_animation == weapon_name + "_attack_animations/charge":
-				animation_player.play(weapon_name + "_attack_animations/attack")
+			if animation_player.is_playing() and animation_player.current_animation == "charge":
+				animation_player.play("attack")
 			elif charge_particles.emitting:
-				animation_player.play(weapon_name + "_attack_animations/strong_attack")
+				animation_player.play("strong_attack")
 			
 func move(mouse_direction: Vector2) -> void:
 	if ranged_weapon:
 		rotation_degrees = rad_to_deg(mouse_direction.angle()) + rotation_offset
 	else:
-		if not animation_player.is_playing() or animation_player.current_animation == weapon_name + "_attack_animations/charge":
+		if not animation_player.is_playing() or animation_player.current_animation == "charge":
 			rotation = mouse_direction.angle()
 			hitbox.knockback_direction = mouse_direction
 			if scale.y == 1 and mouse_direction.x < 0:
 				scale.y = -1
 			elif scale.y == -1 and mouse_direction.x > 0:
 				scale.y = 1
-			
+
+func set_dir(direction: int, scale_x: int, scale_y: int) -> void:
+	rotation = direction
+	scale.x = scale_x
+	scale.y = scale_y
+
 func cancel_attack() -> void:
 	animation_player.play("RESET")
 	

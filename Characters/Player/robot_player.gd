@@ -59,7 +59,6 @@ func _restore_previous_state() -> void:
 		weapons.add_child(weapon)
 		weapon.on_floor = false
 	current_weapon = weapons.get_child(SavedData.equipped_weapon_index)
-	current_weapon.weapon_set_name(current_weapon.name)
 	current_weapon.show()
 
 func _physics_process(_delta: float) -> void:
@@ -73,8 +72,20 @@ func move() -> void:
 
 func _process(_delta: float) -> void:
 	update_robot_direction()
+	reset_weapon_dir()
+	#current_weapon.move(mouse_direction)
+
+func reset_weapon_dir() -> void:
 	var mouse_direction: Vector2 = (get_global_mouse_position() - global_position).normalized()
-	current_weapon.move(mouse_direction)
+	if not current_weapon.animation_player.is_playing():
+		if mouse_direction.y < 0:
+			current_weapon.set_dir(90, -1, 1)
+		else:
+			current_weapon.set_dir(-90, -1, 1)
+		if mouse_direction.x < -0.5:
+			current_weapon.set_dir(0, -1, 1)
+		elif mouse_direction.x > 0.5:
+			current_weapon.set_dir(180, -1, 1)
 
 func take_damage(dam: int, dir: Vector2, force: int) -> void:
 	if state_machine.state != state_machine.states.hurt and state_machine.state != state_machine.states.dead:
@@ -119,12 +130,12 @@ func get_input() -> void:
 			mov_direction += Vector2.LEFT
 		if Input.is_action_pressed("right"):
 			mov_direction += Vector2.RIGHT
-		if Input.is_action_pressed("explode"):
-			state_machine.set_state(state_machine.states.explode)
-		if Input.is_action_pressed("swim"):
-			state_machine.set_state(state_machine.states.swimming)
-		if Input.is_action_pressed("grapple"):
-			state_machine.set_state(state_machine.states.grapple)
+		#if Input.is_action_pressed("explode"):
+			#state_machine.set_state(state_machine.states.explode)
+		#if Input.is_action_pressed("swim"):
+			#state_machine.set_state(state_machine.states.swimming)
+		#if Input.is_action_pressed("grapple"):
+			#state_machine.set_state(state_machine.states.grapple)
 	
 	if in_game:
 		if not current_weapon.is_busy():
