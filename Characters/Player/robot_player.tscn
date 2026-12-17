@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dldn43m5shj7h" path="res://Characters/Player/robot_player.gd" id="1_mmu4c"]
 [ext_resource type="Script" uid="uid://dw1iivmiu5nub" path="res://Characters/Player/RobotPlayerFSM.gd" id="2_hns3o"]
-[ext_resource type="PackedScene" uid="uid://eeasdcr2b0jf" path="res://Weapons/sword.tscn" id="3_hns3o"]
 [ext_resource type="Texture2D" uid="uid://2f7nuxk21mb3" path="res://Art/my own art :thumbsup:/player/robot_body_idle.png" id="3_n54nh"]
+[ext_resource type="PackedScene" uid="uid://cqn8e8djcuib5" path="res://Weapons/robot_weapon_arm.tscn" id="4_sjwoe"]
 [ext_resource type="Texture2D" uid="uid://c4lm61wg7nmi0" path="res://Art/my own art :thumbsup:/player/robot_head_idle.png" id="5_sjwoe"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sjwoe"]
@@ -565,7 +565,7 @@ libraries/ = SubResource("AnimationLibrary_m7m4t")
 
 [node name="Weapons" type="Node2D" parent="." unique_id=465791212]
 
-[node name="sword" parent="Weapons" unique_id=1246912622 instance=ExtResource("3_hns3o")]
+[node name="robot_weapon_arm" parent="Weapons" unique_id=1246912622 instance=ExtResource("4_sjwoe")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=656116163]
 

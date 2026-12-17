@@ -43,7 +43,8 @@ func move(mouse_direction: Vector2) -> void:
 				scale.y = 1
 
 func set_dir(direction: int, scale_x: int, scale_y: int) -> void:
-	rotation = direction
+	var tween = create_tween()
+	tween.tween_property(self, "rotation_degrees", direction, 0.2)
 	scale.x = scale_x
 	scale.y = scale_y
 
