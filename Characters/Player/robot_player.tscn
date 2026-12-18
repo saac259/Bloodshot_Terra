@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dldn43m5shj7h" path="res://Characters/Player/robot_player.gd" id="1_mmu4c"]
 [ext_resource type="Script" uid="uid://dw1iivmiu5nub" path="res://Characters/Player/RobotPlayerFSM.gd" id="2_hns3o"]
 [ext_resource type="Texture2D" uid="uid://2f7nuxk21mb3" path="res://Art/my own art :thumbsup:/player/robot_body_idle.png" id="3_n54nh"]
+[ext_resource type="Texture2D" uid="uid://dh3682iwsokoh" path="res://Art/my own art :thumbsup:/player/robot_to_swimming.png" id="4_ckt7s"]
 [ext_resource type="PackedScene" uid="uid://cqn8e8djcuib5" path="res://Weapons/robot_weapon_arm.tscn" id="4_sjwoe"]
 [ext_resource type="Texture2D" uid="uid://c4lm61wg7nmi0" path="res://Art/my own art :thumbsup:/player/robot_head_idle.png" id="5_sjwoe"]
 [ext_resource type="PackedScene" uid="uid://cmgot6ydvv4yx" path="res://Characters/Player/player_explosion.tscn" id="6_s276v"]
@@ -63,6 +64,54 @@ region = Rect2(160, 0, 32, 32)
 atlas = ExtResource("3_n54nh")
 region = Rect2(192, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ir6qb"]
+atlas = ExtResource("4_ckt7s")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxw15"]
+atlas = ExtResource("4_ckt7s")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_un8yp"]
+atlas = ExtResource("4_ckt7s")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5qw5h"]
+atlas = ExtResource("4_ckt7s")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17f76"]
+atlas = ExtResource("4_ckt7s")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m40vr"]
+atlas = ExtResource("4_ckt7s")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7t4qb"]
+atlas = ExtResource("4_ckt7s")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xba1r"]
+atlas = ExtResource("4_ckt7s")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j1vkp"]
+atlas = ExtResource("4_ckt7s")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jpku"]
+atlas = ExtResource("4_ckt7s")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qj57v"]
+atlas = ExtResource("4_ckt7s")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1eb6c"]
+atlas = ExtResource("4_ckt7s")
+region = Rect2(352, 0, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_hns3o"]
 animations = [{
 "frames": [],
@@ -121,6 +170,47 @@ animations = [{
 "loop": 1,
 "name": &"idle_facing",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ir6qb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lxw15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_un8yp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qw5h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17f76")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m40vr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7t4qb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xba1r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j1vkp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8jpku")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qj57v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1eb6c")
+}],
+"loop": 1,
+"name": &"start swimming",
+"speed": 5.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bqecb"]
@@ -152,6 +242,42 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("body:animation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"start swimming"]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body parts/head:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Weapons:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_mmu4c"]
@@ -218,8 +344,135 @@ resource_name = "swim"
 loop_mode = 1
 
 [sub_resource type="Animation" id="Animation_lsik0"]
+length = 1.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("body:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"start swimming"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body parts/head:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Weapons:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("body:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"start_swimming"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_itwku"]
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("body:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"start swimming"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body parts/head:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Weapons:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("body:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.90000004, 1, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"stop_swimming"
+}]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_m7m4t"]
 _data = {
@@ -572,14 +825,13 @@ animations = [{
 
 [node name="RobotPlayer" type="CharacterBody2D" unique_id=628148740]
 script = ExtResource("1_mmu4c")
-swimming = true
 
 [node name="FiniteStateMachine" type="Node" parent="." unique_id=605354807]
 script = ExtResource("2_hns3o")
 
 [node name="body" type="AnimatedSprite2D" parent="." unique_id=931192084]
 sprite_frames = SubResource("SpriteFrames_hns3o")
-animation = &"idle_facing"
+animation = &"start swimming"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2121555736]
 position = Vector2(0.5, 4)

@@ -51,10 +51,8 @@ func _enter_state(_previous_state: int, new_state: int) -> void:
 		states.swim_transition:
 			if parent.swimming:
 				animation_player.play("stop_swimming")
-				parent.swimming = false
 			else:
 				animation_player.play("start_swimming")
-				parent.swimming = true
 		states.swimming:
 			animation_player.play("move_swimming")
 		states.hurt:

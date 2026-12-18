@@ -77,15 +77,16 @@ func move() -> void:
 	velocity = velocity.limit_length(max_speed)
 
 func _process(_delta: float) -> void:
-	var mouse_direction: Vector2 = (get_global_mouse_position() - global_position).normalized()
-	update_robot_direction(mouse_direction)
-	if current_weapon.get_index() != 0 or current_weapon.ranged_weapon:
-		current_weapon.move(mouse_direction)
-	else:
-		if current_weapon.animation_player.current_animation != "charge":
-			update_weapon_dir(mouse_direction)
-		elif current_weapon.charge_particles.emitting:
-			current_weapon.tween_to_mouse(mouse_direction)
+	if not swimming:
+		var mouse_direction: Vector2 = (get_global_mouse_position() - global_position).normalized()
+		update_robot_direction(mouse_direction)
+		if current_weapon.get_index() != 0 or current_weapon.ranged_weapon:
+			current_weapon.move(mouse_direction)
+		else:
+			if current_weapon.animation_player.current_animation != "charge":
+				update_weapon_dir(mouse_direction)
+			elif current_weapon.charge_particles.emitting:
+				current_weapon.tween_to_mouse(mouse_direction)
 
 func update_robot_direction(mouse_direction: Vector2) -> void:
 	#turns the robot's body and head
@@ -189,10 +190,15 @@ func get_input() -> void:
 
 func _switch_weapon(direction: int) -> void:
 	var index: int = current_weapon.get_index()
-	if red:
-		max_speed = red_speed + SavedData.speed_upgrade
+	var mouse_direction: Vector2 = (get_global_mouse_position() - global_position).normalized()
+	update_robot_direction(mouse_direction)
+	if current_weapon.get_index() != 0 or current_weapon.ranged_weapon:
+		current_weapon.move(mouse_direction)
 	else:
-		max_speed = blue_speed + SavedData.speed_upgrade
+		if current_weapon.animation_player.current_animation != "charge":
+			update_weapon_dir(mouse_direction)
+		elif current_weapon.charge_particles.emitting:
+			current_weapon.tween_to_mouse(mouse_direction)
 	if direction == UP:
 		index -= 1
 		if index < 0:
@@ -261,6 +267,12 @@ func apply_speed() -> void:
 
 func swim_set_speed() -> void:
 	max_speed = 150
+
+func start_swimming() -> void:
+	swimming = true
+	
+func stop_swimming() -> void:
+	swimming = false
 
 func start_explosion() -> void:
 	player_explosion.explode()
