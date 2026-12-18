@@ -215,6 +215,11 @@ resource_name = "move"
 
 [sub_resource type="Animation" id="Animation_kjrxp"]
 resource_name = "swim"
+loop_mode = 1
+
+[sub_resource type="Animation" id="Animation_lsik0"]
+
+[sub_resource type="Animation" id="Animation_itwku"]
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_m7m4t"]
 _data = {
@@ -225,7 +230,9 @@ _data = {
 &"hurt": SubResource("Animation_sjwoe"),
 &"idle": SubResource("Animation_s276v"),
 &"move": SubResource("Animation_ckt7s"),
-&"swim": SubResource("Animation_kjrxp")
+&"move_swimming": SubResource("Animation_kjrxp"),
+&"start_swimming": SubResource("Animation_lsik0"),
+&"stop_swimming": SubResource("Animation_itwku")
 }
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ew2xx"]
@@ -565,6 +572,7 @@ animations = [{
 
 [node name="RobotPlayer" type="CharacterBody2D" unique_id=628148740]
 script = ExtResource("1_mmu4c")
+swimming = true
 
 [node name="FiniteStateMachine" type="Node" parent="." unique_id=605354807]
 script = ExtResource("2_hns3o")

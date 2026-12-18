@@ -40,6 +40,8 @@ const blue_speed: int = 100
 
 @onready var player_explosion: Node2D = get_node("PlayerExplosion")
 
+@export var swimming: bool = false
+
 #starting functions
 func _init() -> void:
 	Game.player = self
@@ -170,8 +172,8 @@ func get_input() -> void:
 			mov_direction += Vector2.RIGHT
 		if Input.is_action_pressed("explode"):
 			state_machine.set_state(state_machine.states.explode)
-		#if Input.is_action_pressed("swim"):
-			#state_machine.set_state(state_machine.states.swimming)
+		if Input.is_action_pressed("swim"):
+			state_machine.set_state(state_machine.states.swim_transition)
 		#if Input.is_action_pressed("grapple"):
 			#state_machine.set_state(state_machine.states.grapple)
 	
@@ -256,6 +258,9 @@ func apply_speed() -> void:
 		max_speed = red_speed + SavedData.speed_upgrade
 	else:
 		max_speed = blue_speed + SavedData.speed_upgrade
+
+func swim_set_speed() -> void:
+	max_speed = 150
 
 func start_explosion() -> void:
 	player_explosion.explode()
