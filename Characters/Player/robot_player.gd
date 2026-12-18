@@ -38,6 +38,8 @@ const blue_speed: int = 100
 @onready var weapons: Node2D = get_node("Weapons")
 @onready var dust_position: Marker2D = get_node("DustPosition")
 
+@onready var player_explosion: Node2D = get_node("PlayerExplosion")
+
 #starting functions
 func _init() -> void:
 	Game.player = self
@@ -254,7 +256,10 @@ func apply_speed() -> void:
 		max_speed = red_speed + SavedData.speed_upgrade
 	else:
 		max_speed = blue_speed + SavedData.speed_upgrade
-	
+
+func start_explosion() -> void:
+	player_explosion.explode()
+
 func grapple() -> void:
 	#another higher risk higher reward attack, forces good timing
 	pass

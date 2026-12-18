@@ -41,7 +41,6 @@ func _enter_state(_previous_state: int, new_state: int) -> void:
 			animation_player.play("move")
 		states.explode:
 			animation_player.play("explode")
-			print("explode")
 		states.hurt:
 			animation_player.play("hurt")
 			parent.cancel_attack()

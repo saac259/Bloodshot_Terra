@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://2f7nuxk21mb3" path="res://Art/my own art :thumbsup:/player/robot_body_idle.png" id="3_n54nh"]
 [ext_resource type="PackedScene" uid="uid://cqn8e8djcuib5" path="res://Weapons/robot_weapon_arm.tscn" id="4_sjwoe"]
 [ext_resource type="Texture2D" uid="uid://c4lm61wg7nmi0" path="res://Art/my own art :thumbsup:/player/robot_head_idle.png" id="5_sjwoe"]
+[ext_resource type="PackedScene" uid="uid://cmgot6ydvv4yx" path="res://Characters/Player/player_explosion.tscn" id="6_s276v"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sjwoe"]
 atlas = ExtResource("3_n54nh")
@@ -158,6 +159,20 @@ resource_name = "dead"
 
 [sub_resource type="Animation" id="Animation_hns3o"]
 resource_name = "explode"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"start_explosion"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_n54nh"]
 resource_name = "grapple"
@@ -583,3 +598,6 @@ animation = &"front centre"
 [node name="other arm" type="AnimatedSprite2D" parent="Body parts" unique_id=175869570]
 sprite_frames = SubResource("SpriteFrames_n54nh")
 animation = &"idle"
+
+[node name="PlayerExplosion" parent="." unique_id=651006216 instance=ExtResource("6_s276v")]
+position = Vector2(-2, -2)
