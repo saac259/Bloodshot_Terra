@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cvi5teykckwjw"]
+
+[ext_resource type="PackedScene" uid="uid://bbmb0pq2lwdqv" path="res://Weapons/projectile.tscn" id="1_q0h5h"]
+[ext_resource type="Texture2D" uid="uid://b7vknem1hvg4k" path="res://Art/my own art :thumbsup:/player/robot_shooting_crystal.png" id="2_dxie6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dxie6"]
+resource_local_to_scene = true
+radius = 3.5355341
+height = 12.727922
+
+[node name="soul_crystal_projectile" unique_id=634864667 instance=ExtResource("1_q0h5h")]
+collision_mask = 2
+damage = 2
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1150800905]
+position = Vector2(2, -1)
+shape = SubResource("CapsuleShape2D_dxie6")
+
+[node name="Sprite2D" parent="." index="1" unique_id=253812254]
+texture = ExtResource("2_dxie6")
+hframes = 1
+vframes = 1
+frame = 0

@@ -1,6 +1,6 @@
 extends Weapon
 
-const ARROW_SCENE: PackedScene = preload("res://Weapons/stun_dart.tscn")
+const ARROW_SCENE: PackedScene = preload("res://Weapons/soul_crystal_projectile.tscn")
 
 func shoot(offset: int) -> void:
 	var arrow: Area2D = ARROW_SCENE.instantiate()
