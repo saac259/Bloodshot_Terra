@@ -76,7 +76,10 @@ func _process(_delta: float) -> void:
 	if current_weapon.get_index() != 0 or current_weapon.ranged_weapon:
 		current_weapon.move(mouse_direction)
 	else:
-		update_weapon_dir(mouse_direction)
+		if current_weapon.animation_player.current_animation != "charge":
+			update_weapon_dir(mouse_direction)
+		elif current_weapon.charge_particles.emitting:
+			current_weapon.tween_to_mouse(mouse_direction)
 
 func update_robot_direction(mouse_direction: Vector2) -> void:
 	if mouse_direction.y < 0:

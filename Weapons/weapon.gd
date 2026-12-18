@@ -10,8 +10,8 @@ class_name Weapon
 
 var tween: Tween = null
 @onready var animation_player: AnimationPlayer = get_node("AnimationPlayer")
-@onready var charge_particles: GPUParticles2D = get_node("Node2D/Sprite2D/ChargeParticles")
-@onready var hitbox: Area2D = get_node("Node2D/Sprite2D/Hitbox")
+@onready var charge_particles: GPUParticles2D = get_node("Node2D/AnimatedSprite2D/ChargeParticles")
+@onready var hitbox: Area2D = get_node("Node2D/AnimatedSprite2D/Hitbox")
 @onready var player_detector: Area2D = get_node("PlayerDetector")
 
 func _ready() -> void:
@@ -41,9 +41,14 @@ func move(mouse_direction: Vector2) -> void:
 				scale.y = -1
 			elif scale.y == -1 and mouse_direction.x > 0:
 				scale.y = 1
+				
+func tween_to_mouse(mouse_direction: Vector2) -> void:
+	var new_angle = rad_to_deg(mouse_direction.angle()) + rotation_offset
+	tween = create_tween()
+	tween.tween_property(self, "rotation_degrees", new_angle, 0.1)
 
 func set_dir(direction: int, scale_x: int, scale_y: int) -> void:
-	var tween = create_tween()
+	tween = create_tween()
 	tween.tween_property(self, "rotation_degrees", direction, 0.2)
 	scale.x = scale_x
 	scale.y = scale_y

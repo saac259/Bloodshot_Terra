@@ -1,12 +1,7 @@
 [gd_scene format=3 uid="uid://b7q5cdpg0khsb"]
 
 [ext_resource type="Script" uid="uid://b0f12ew8q1sb3" path="res://Weapons/weapon.gd" id="1_2ue5o"]
-[ext_resource type="Shader" uid="uid://c0ch7wan6362a" path="res://Characters/Player/sword.gdshader" id="2_g6cf3"]
-[ext_resource type="Script" uid="uid://brkf5gn71y1ce" path="res://Weapons/weapon_hitbox.gd" id="3_iakxr"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qm7ci"]
-shader = ExtResource("2_g6cf3")
-shader_parameter/active = false
+[ext_resource type="Script" uid="uid://dtteoe71rhmfs" path="res://Characters/Player/hitbox.gd" id="4_g6cf3"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2rxqg"]
 particle_flag_disable_z = true
@@ -23,23 +18,15 @@ script = ExtResource("1_2ue5o")
 [node name="Node2D" type="Node2D" parent="." unique_id=731682081]
 rotation = -1.5707964
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=754574074]
-material = SubResource("ShaderMaterial_qm7ci")
-position = Vector2(7, 3)
-rotation = -0.7853982
-offset = Vector2(5, -4)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D" unique_id=394661130]
 
-[node name="Hitbox" type="Area2D" parent="Node2D/Sprite2D" unique_id=1318984580]
-collision_layer = 0
-collision_mask = 12
-script = ExtResource("3_iakxr")
+[node name="Hitbox" type="Area2D" parent="Node2D/AnimatedSprite2D" unique_id=912391512]
+script = ExtResource("4_g6cf3")
+metadata/_custom_type_script = "uid://dtteoe71rhmfs"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Sprite2D/Hitbox" unique_id=2002478165]
-position = Vector2(4.9497476, -3.535533)
-rotation = 0.7853982
-disabled = true
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/AnimatedSprite2D/Hitbox" unique_id=637644417]
 
-[node name="ChargeParticles" type="GPUParticles2D" parent="Node2D/Sprite2D" unique_id=387633123]
+[node name="ChargeParticles" type="GPUParticles2D" parent="Node2D/AnimatedSprite2D" unique_id=529619055]
 position = Vector2(4.9497476, -3.5355337)
 emitting = false
 amount = 15
@@ -55,5 +42,4 @@ collision_mask = 3
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=41626454]
 root_node = NodePath("../Node2D")
 
-[connection signal="area_entered" from="Node2D/Sprite2D/Hitbox" to="Node2D/Sprite2D/Hitbox" method="_on_area_entered"]
 [connection signal="body_entered" from="PlayerDetector" to="." method="_on_player_detector_body_entered"]
