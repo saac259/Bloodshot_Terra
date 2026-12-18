@@ -12,3 +12,4 @@ func become_ranged() -> void:
 	
 func become_normal() -> void:
 	ranged_weapon = false
+	

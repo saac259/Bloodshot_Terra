@@ -25,6 +25,9 @@ func _get_transition() -> int:
 		states.move:
 			if parent.velocity.length() < 10:
 				return states.idle
+		states.explode:
+			if not animation_player.is_playing():
+				return states.hurt
 		states.hurt:
 			if not animation_player.is_playing():
 				return states.idle
@@ -36,6 +39,9 @@ func _enter_state(_previous_state: int, new_state: int) -> void:
 			animation_player.play("idle")
 		states.move:
 			animation_player.play("move")
+		states.explode:
+			animation_player.play("explode")
+			print("explode")
 		states.hurt:
 			animation_player.play("hurt")
 			parent.cancel_attack()

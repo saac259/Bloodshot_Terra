@@ -162,8 +162,8 @@ func get_input() -> void:
 			mov_direction += Vector2.LEFT
 		if Input.is_action_pressed("right"):
 			mov_direction += Vector2.RIGHT
-		#if Input.is_action_pressed("explode"):
-			#state_machine.set_state(state_machine.states.explode)
+		if Input.is_action_pressed("explode"):
+			state_machine.set_state(state_machine.states.explode)
 		#if Input.is_action_pressed("swim"):
 			#state_machine.set_state(state_machine.states.swimming)
 		#if Input.is_action_pressed("grapple"):

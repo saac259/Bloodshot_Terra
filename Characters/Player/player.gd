@@ -39,7 +39,6 @@ func _restore_previous_state() -> void:
 		weapons.add_child(weapon)
 		weapon.on_floor = false
 	current_weapon = weapons.get_child(SavedData.equipped_weapon_index)
-	current_weapon.weapon_set_name(current_weapon.name)
 	current_weapon.show()
 
 func _process(_delta: float) -> void:
