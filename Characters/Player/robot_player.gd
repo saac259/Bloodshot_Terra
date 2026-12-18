@@ -38,6 +38,7 @@ const blue_speed: int = 100
 @onready var weapons: Node2D = get_node("Weapons")
 @onready var dust_position: Marker2D = get_node("DustPosition")
 
+#starting functions
 func _init() -> void:
 	Game.player = self
 
@@ -61,6 +62,7 @@ func _restore_previous_state() -> void:
 	current_weapon = weapons.get_child(SavedData.equipped_weapon_index)
 	current_weapon.show()
 
+#physics
 func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	velocity = lerp(velocity, Vector2.ZERO, FRICTION)
@@ -82,6 +84,7 @@ func _process(_delta: float) -> void:
 			current_weapon.tween_to_mouse(mouse_direction)
 
 func update_robot_direction(mouse_direction: Vector2) -> void:
+	#turns the robot's body and head
 	if mouse_direction.y < 0:
 		body.animation = "idle_away"
 		#robot facing away from camera
@@ -102,6 +105,7 @@ func update_robot_direction(mouse_direction: Vector2) -> void:
 			head.animation = "front right"
 
 func update_weapon_dir(mouse_direction: Vector2) -> void:
+	#turns the robot's arm (which is technically a weapon)
 	if not current_weapon.animation_player.is_playing():
 		if mouse_direction.y < 0:
 			if mouse_direction.x < -0.5:
@@ -252,6 +256,7 @@ func apply_speed() -> void:
 		max_speed = blue_speed + SavedData.speed_upgrade
 	
 func grapple() -> void:
+	#another higher risk higher reward attack, forces good timing
 	pass
 	grapple_select_enemy()
 	grapple_dash()
