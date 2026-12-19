@@ -14,7 +14,7 @@ var direction: Vector2 = Vector2.ZERO
 var speed: int = 0
 
 func _on_body_entered(body: CharacterBody2D) -> void:
-	if body.name == "Player":
+	if body == Game.player:
 		collision_shape.set_deferred("disabled", true)
 		if opul:
 			SavedData.per_run_currency += 1
@@ -41,7 +41,7 @@ func launch() -> void:
 
 
 func _on_player_detector_body_entered(body: CharacterBody2D) -> void:
-	if body.name == "Player" and can_be_attracted:
+	if body == Game.player and can_be_attracted:
 		follow_player = true
 		self.set_collision_layer_value(1, false)
 		self.set_collision_mask_value(1, false)
