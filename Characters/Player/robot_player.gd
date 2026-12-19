@@ -42,6 +42,8 @@ const blue_speed: int = 100
 
 @export var swimming: bool = false
 
+@export var grapple_successful: bool = false
+
 #starting functions
 func _init() -> void:
 	Game.player = self
@@ -129,28 +131,25 @@ func update_weapon_dir(mouse_direction: Vector2) -> void:
 		
 
 func take_damage(dam: int, dir: Vector2, force: int) -> void:
-	if state_machine.state != state_machine.states.hurt and state_machine.state != state_machine.states.dead:
-		_spawn_hit_effect() 
-		self.hp -= dam
-		SavedData.hp = hp
-		if hp <= 0:
-			if self.invincible:
-				self.hp = 1
-				SavedData.hp = hp
-				return
-			if SavedData.doing_tutorial:
-				SceneTransistor.start_transition_to("res://tutorial.tscn")
-				SavedData.reset_data()
+	if not invincible:
+		if state_machine.state != state_machine.states.hurt and state_machine.state != state_machine.states.dead:
+			_spawn_hit_effect() 
+			self.hp -= dam
+			SavedData.hp = hp
+			if hp <= 0:
+				if SavedData.doing_tutorial:
+					SceneTransistor.start_transition_to("res://tutorial.tscn")
+					SavedData.reset_data()
+				else:
+					SaveFile.save_currency()
+					SceneTransistor.start_transition_to("res://pre_game_area.tscn")
+					SavedData.reset_data()
+			if hp > 0:
+				state_machine.set_state(state_machine.states.hurt)
+				velocity += dir * force
 			else:
-				SaveFile.save_currency()
-				SceneTransistor.start_transition_to("res://pre_game_area.tscn")
-				SavedData.reset_data()
-		if hp > 0:
-			state_machine.set_state(state_machine.states.hurt)
-			velocity += dir * force
-		else:
-			state_machine.set_state(state_machine.states.dead)
-			velocity += dir * force * 1.5
+				state_machine.set_state(state_machine.states.dead)
+				velocity += dir * force * 1.5
 
 func set_hp(new_hp: int) -> void:
 	hp = clamp(new_hp, 0, max_hp)
@@ -171,12 +170,15 @@ func get_input() -> void:
 			mov_direction += Vector2.LEFT
 		if Input.is_action_pressed("right"):
 			mov_direction += Vector2.RIGHT
-		if Input.is_action_pressed("explode"):
+		if Input.is_action_pressed("explode") and state_machine.state != state_machine.states.explode:
 			state_machine.set_state(state_machine.states.explode)
-		if Input.is_action_pressed("swim"):
+		if Input.is_action_pressed("swim") and state_machine.state != state_machine.states.swim_transition:
 			state_machine.set_state(state_machine.states.swim_transition)
-		#if Input.is_action_pressed("grapple"):
-			#state_machine.set_state(state_machine.states.grapple)
+		if Input.is_action_pressed("grapple") and state_machine.state != state_machine.states.grapple:
+			state_machine.set_state(state_machine.states.grapple)
+		if Input.is_action_pressed("attack") and state_machine.state == state_machine.states.grapple:
+			grapple_successful = true
+			print("clicked for grapple")
 	
 	if in_game:
 		if not current_weapon.is_busy():
@@ -282,6 +284,20 @@ func grapple() -> void:
 	pass
 	grapple_select_enemy()
 	grapple_dash()
+
+func become_invincible() -> void:
+	invincible = true
+	
+func become_mortal() -> void:
+	invincible = false
+
+func slow_time() -> void:
+	Engine.time_scale = 0.5
+	print("time slowed")
+
+func reset_time() -> void:
+	Engine.time_scale = 1.0
+	print("time resetted")
 
 func grapple_select_enemy() -> void:
 	#enter quicktime event effect
