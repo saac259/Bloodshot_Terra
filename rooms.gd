@@ -19,7 +19,7 @@ const LEFT_WALL_TILE_INDEX = Vector2i(3, 6)
 
 @export var num_levels: int = 5
 
-@onready var player: CharacterBody2D = get_parent().get_node("Player")
+@onready var player: CharacterBody2D = Game.player
 
 func _ready() -> void:
 	SavedData.num_floor += 1

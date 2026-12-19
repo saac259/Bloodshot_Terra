@@ -408,7 +408,11 @@ rotation = -0.7853982
 sprite_frames = SubResource("SpriteFrames_iakxr")
 offset = Vector2(5, -4)
 
-[node name="CollisionShape2D" parent="Node2D/AnimatedSprite2D/Hitbox" parent_id_path=PackedInt32Array(912391512) index="0" unique_id=637644417]
+[node name="Hitbox" parent="Node2D/AnimatedSprite2D" index="0" unique_id=912391512]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" parent="Node2D/AnimatedSprite2D/Hitbox" index="0" unique_id=637644417]
 position = Vector2(5, -3.5)
 shape = SubResource("CapsuleShape2D_sqpnk")
 

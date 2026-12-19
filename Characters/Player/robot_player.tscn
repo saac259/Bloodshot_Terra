@@ -824,7 +824,11 @@ animations = [{
 }]
 
 [node name="RobotPlayer" type="CharacterBody2D" unique_id=628148740]
+collision_layer = 2
+collision_mask = 5
 script = ExtResource("1_mmu4c")
+max_hp = 16
+hp = 8
 
 [node name="FiniteStateMachine" type="Node" parent="." unique_id=605354807]
 script = ExtResource("2_hns3o")
@@ -836,7 +840,6 @@ animation = &"start swimming"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2121555736]
 position = Vector2(0.5, 4)
 shape = SubResource("CapsuleShape2D_bqecb")
-disabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1242314273]
 libraries/ = SubResource("AnimationLibrary_m7m4t")
