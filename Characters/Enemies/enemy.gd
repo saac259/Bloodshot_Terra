@@ -42,3 +42,13 @@ func _become_invincible() -> void:
 	
 func _become_vulnerable() -> void:
 	invincible = false
+
+
+func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			if Game.player.grappling:
+				Game.player.grapple_selected_enemy = self
+				print(Game.player.grapple_selected_enemy)
+				Game.player.grapple_successful = true
+				print("clicked for grapple")

@@ -42,12 +42,18 @@ const blue_speed: int = 100
 
 @export var swimming: bool = false
 
+@export var grappling: bool = false
 @export var grapple_successful: bool = false
+@export var grapple_selected_enemy: Node2D
+
+var movement_states = []
+var attack_states = []
+var switch_states = []
 
 #starting functions
 func _init() -> void:
 	Game.player = self
-
+	
 func _ready() -> void:
 	reset_values()
 	if in_game:
@@ -55,6 +61,9 @@ func _ready() -> void:
 			SaveFile.fetch_tools()
 			SaveFile.save_tools([])
 	_restore_previous_state()
+	movement_states = [state_machine.states.idle, state_machine.states.move, state_machine.states.swimming, state_machine.states.hurt]
+	attack_states = [state_machine.states.idle, state_machine.states.move]
+	switch_states = [state_machine.states.idle, state_machine.states.move, state_machine.states.swimming]
 
 func _restore_previous_state() -> void:
 	self.max_hp = SavedData.max_hp
@@ -160,35 +169,44 @@ func _spawn_hit_effect() -> void:
 	add_child(hit_effect)
 	
 func get_input() -> void:
+	get_movement_input()
+	get_attack_input()
+	get_switch_input()
+
+func get_movement_input() -> void:
 	mov_direction = Vector2.ZERO
-	if not stunned:
-		if Input.is_action_pressed("down"):
-			mov_direction += Vector2.DOWN
-		if Input.is_action_pressed("up"):
-			mov_direction += Vector2.UP
-		if Input.is_action_pressed("left"):
-			mov_direction += Vector2.LEFT
-		if Input.is_action_pressed("right"):
-			mov_direction += Vector2.RIGHT
-		if Input.is_action_pressed("explode") and state_machine.state != state_machine.states.explode:
-			state_machine.set_state(state_machine.states.explode)
-		if Input.is_action_pressed("swim") and state_machine.state != state_machine.states.swim_transition:
+	if state_machine.state in movement_states:
+		if not stunned:
+			if Input.is_action_pressed("down"):
+				mov_direction += Vector2.DOWN
+			if Input.is_action_pressed("up"):
+				mov_direction += Vector2.UP
+			if Input.is_action_pressed("left"):
+				mov_direction += Vector2.LEFT
+			if Input.is_action_pressed("right"):
+				mov_direction += Vector2.RIGHT
+
+func get_attack_input() -> void:
+	if state_machine.state in attack_states:
+		if in_game:
+			if not current_weapon.is_busy():
+				if Input.is_action_just_released("previous_weapon"):
+					_switch_weapon(UP)
+				elif Input.is_action_just_released("next_weapon"):
+					_switch_weapon(DOWN)
+				elif Input.is_action_just_pressed("throw") and current_weapon.get_index() != 0:
+					_drop_weapon()
+		current_weapon.get_input()
+
+func get_switch_input() -> void:
+	if state_machine.state in switch_states:
+		if Input.is_action_pressed("swim"):
 			state_machine.set_state(state_machine.states.swim_transition)
-		if Input.is_action_pressed("grapple") and state_machine.state != state_machine.states.grapple:
-			state_machine.set_state(state_machine.states.grapple)
-		if Input.is_action_pressed("attack") and state_machine.state == state_machine.states.grapple:
-			grapple_successful = true
-			print("clicked for grapple")
-	
-	if in_game:
-		if not current_weapon.is_busy():
-			if Input.is_action_just_released("previous_weapon"):
-				_switch_weapon(UP)
-			elif Input.is_action_just_released("next_weapon"):
-				_switch_weapon(DOWN)
-			elif Input.is_action_just_pressed("throw") and current_weapon.get_index() != 0:
-				_drop_weapon()
-	current_weapon.get_input()
+		if state_machine.state != state_machine.states.swimming:
+			if Input.is_action_pressed("explode"):
+				state_machine.set_state(state_machine.states.explode)
+			if Input.is_action_pressed("grapple"):
+				state_machine.set_state(state_machine.states.grapple)
 
 func _switch_weapon(direction: int) -> void:
 	var index: int = current_weapon.get_index()

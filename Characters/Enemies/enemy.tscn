@@ -38,4 +38,5 @@ autostart = true
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." index="6" unique_id=711689875]
 
+[connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="timeout" from="PathTimer" to="." method="_on_path_timer_timeout"]
