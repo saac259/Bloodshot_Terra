@@ -123,6 +123,7 @@ func update_robot_direction(mouse_direction: Vector2) -> void:
 func update_weapon_dir(mouse_direction: Vector2) -> void:
 	#turns the robot's arm (which is technically a weapon)
 	if not current_weapon.animation_player.is_playing():
+		current_weapon.hitbox.knockback_direction = mouse_direction
 		if mouse_direction.y < 0:
 			if mouse_direction.x < -0.5:
 				current_weapon.set_dir(90, -1, 1)
@@ -138,7 +139,7 @@ func update_weapon_dir(mouse_direction: Vector2) -> void:
 			else:
 				current_weapon.set_dir(-90, -1, 1)
 		
-
+#damaging stuff
 func take_damage(dam: int, dir: Vector2, force: int) -> void:
 	if not invincible:
 		if state_machine.state != state_machine.states.hurt and state_machine.state != state_machine.states.dead:
@@ -146,19 +147,30 @@ func take_damage(dam: int, dir: Vector2, force: int) -> void:
 			self.hp -= dam
 			SavedData.hp = hp
 			if hp <= 0:
-				if SavedData.doing_tutorial:
-					SceneTransistor.start_transition_to("res://tutorial.tscn")
-					SavedData.reset_data()
-				else:
-					SaveFile.save_currency()
-					SceneTransistor.start_transition_to("res://pre_game_area.tscn")
-					SavedData.reset_data()
+				die()
 			if hp > 0:
 				state_machine.set_state(state_machine.states.hurt)
 				velocity += dir * force
 			else:
 				state_machine.set_state(state_machine.states.dead)
 				velocity += dir * force * 1.5
+
+func hp_drain(amount: int) -> void:
+	if not invincible:
+		_spawn_hit_effect() 
+		self.hp -= amount
+		SavedData.hp = hp
+		if hp <= 0:
+			die()
+
+func die() -> void:
+	if SavedData.doing_tutorial:
+		SceneTransistor.start_transition_to("res://tutorial.tscn")
+		SavedData.reset_data()
+	else:
+		SaveFile.save_currency()
+		SceneTransistor.start_transition_to("res://pre_game_area.tscn")
+		SavedData.reset_data()
 
 func set_hp(new_hp: int) -> void:
 	hp = clamp(new_hp, 0, max_hp)
@@ -167,7 +179,8 @@ func set_hp(new_hp: int) -> void:
 func _spawn_hit_effect() -> void:
 	var hit_effect: Sprite2D = HIT_EFFECT_SCENE.instantiate()
 	add_child(hit_effect)
-	
+
+#inputs for different states
 func get_input() -> void:
 	get_movement_input()
 	get_attack_input()

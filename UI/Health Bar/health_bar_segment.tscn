@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://do0al02rqvo0w"]
 
 [ext_resource type="Script" uid="uid://bb4dps7woungs" path="res://UI/Health Bar/health_bar_segment.gd" id="1_8lglt"]
-[ext_resource type="Texture2D" uid="uid://cys4dr42rp2vk" path="res://Art/my own art :thumbsup:/new_health_bar.png" id="2_8lglt"]
+[ext_resource type="Texture2D" uid="uid://cys4dr42rp2vk" path="res://Art/my own art :thumbsup:/ui/new_health_bar.png" id="2_8lglt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1fefn"]
 atlas = ExtResource("2_8lglt")

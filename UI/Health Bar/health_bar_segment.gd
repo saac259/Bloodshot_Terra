@@ -33,4 +33,4 @@ func set_empty() -> void:
 	
 func damage_player() -> void:
 	if is_instance_valid(Game.player):
-		Game.player.take_damage(1, Vector2.ZERO, 0)
+		Game.player.hp_drain(1)

@@ -926,6 +926,8 @@ _data = {
 &"waking": SubResource("Animation_ukflb")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_thutw"]
+
 [node name="Crawler" unique_id=542487015 instance=ExtResource("1_f58ds")]
 script = ExtResource("2_d612i")
 acceleration = 10
@@ -959,3 +961,6 @@ libraries/ = SubResource("AnimationLibrary_st60j")
 
 [node name="PathTimer" parent="." index="6" unique_id=1712665637]
 wait_time = 0.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrappleArea" parent_id_path=PackedInt32Array(82030926) index="0" unique_id=499426383]
+shape = SubResource("CircleShape2D_thutw")

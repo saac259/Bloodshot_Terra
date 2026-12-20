@@ -606,6 +606,10 @@ _data = {
 &"waking": SubResource("Animation_4hv4g")
 }
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_thutw"]
+radius = 16.0
+height = 42.0
+
 [node name="BigCrawler" unique_id=542487015 instance=ExtResource("1_aur3l")]
 script = ExtResource("2_notj2")
 max_hp = 8
@@ -649,5 +653,10 @@ wait_time = 5.0
 
 [node name="StunTimer" type="Timer" parent="." index="8" unique_id=1627115116]
 wait_time = 2.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrappleArea" parent_id_path=PackedInt32Array(82030926) index="0" unique_id=97740100]
+position = Vector2(0, 1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_thutw")
 
 [connection signal="timeout" from="StunTimer" to="." method="_on_stun_timer_timeout"]

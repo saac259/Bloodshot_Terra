@@ -38,5 +38,7 @@ autostart = true
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." index="6" unique_id=711689875]
 
-[connection signal="input_event" from="." to="." method="_on_input_event"]
+[node name="GrappleArea" type="Area2D" parent="." index="7" unique_id=82030926]
+
 [connection signal="timeout" from="PathTimer" to="." method="_on_path_timer_timeout"]
+[connection signal="input_event" from="GrappleArea" to="." method="_on_grapple_area_input_event"]

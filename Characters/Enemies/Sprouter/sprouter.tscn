@@ -518,6 +518,10 @@ _data = {
 &"retreating": SubResource("Animation_m8uvh")
 }
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pxoqp"]
+radius = 12.0
+height = 42.0
+
 [node name="Sprouter" unique_id=542487015 instance=ExtResource("1_q6eeo")]
 script = ExtResource("2_to17c")
 max_hp = 4
@@ -542,3 +546,7 @@ shape = SubResource("CapsuleShape2D_oxs86")
 
 [node name="AnimationPlayer" parent="." index="4" unique_id=1893857451]
 libraries/ = SubResource("AnimationLibrary_qu7f4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrappleArea" parent_id_path=PackedInt32Array(82030926) index="0" unique_id=1874391570]
+position = Vector2(0, -18)
+shape = SubResource("CapsuleShape2D_pxoqp")

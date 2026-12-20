@@ -669,6 +669,9 @@ _data = {
 &"tutorial_hurt": SubResource("Animation_pko1q")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_3tmb8"]
+radius = 5.0
+
 [node name="FlyingCreature" unique_id=542487015 instance=ExtResource("1_6scen")]
 script = ExtResource("2_neg60")
 acceleration = 20
@@ -703,3 +706,7 @@ shape = SubResource("CircleShape2D_jube8")
 
 [node name="AnimationPlayer" parent="." index="5" unique_id=1893857451]
 libraries/ = SubResource("AnimationLibrary_bhs3k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrappleArea" parent_id_path=PackedInt32Array(82030926) index="0" unique_id=157973557]
+position = Vector2(1, 1)
+shape = SubResource("CircleShape2D_3tmb8")

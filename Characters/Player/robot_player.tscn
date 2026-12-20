@@ -927,7 +927,6 @@ collision_mask = 5
 script = ExtResource("1_mmu4c")
 max_hp = 16
 hp = 8
-in_game = true
 
 [node name="FiniteStateMachine" type="Node" parent="." unique_id=605354807]
 script = ExtResource("2_hns3o")

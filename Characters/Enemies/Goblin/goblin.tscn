@@ -705,6 +705,9 @@ _data = {
 &"tutorial_move": SubResource("Animation_7fxxf")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_thutw"]
+radius = 7.0
+
 [node name="Goblin" unique_id=542487015 instance=ExtResource("1_l0dd4")]
 script = ExtResource("2_uoud0")
 projectile_speed = 150
@@ -733,5 +736,9 @@ wait_time = 1.5
 one_shot = true
 
 [node name="AimRayCast" type="RayCast2D" parent="." index="7" unique_id=747813430]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrappleArea" parent_id_path=PackedInt32Array(82030926) index="0" unique_id=583539424]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_thutw")
 
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]

@@ -54,18 +54,21 @@ func _enter_state(_previous_state: int, new_state: int) -> void:
 			animation_player.play("move")
 		states.explode:
 			animation_player.play("explode")
+			parent.hp_drain(3)
 		states.swim_transition:
 			if parent.swimming:
 				animation_player.play("stop_swimming")
 			else:
 				animation_player.play("start_swimming")
+				parent.hp_drain(2)
 		states.swimming:
 			animation_player.play("move_swimming")
 		states.grapple:
-			animation_player.play("grapple")
+			parent.hp_drain(1)
 			parent.grapple_successful = false
 			parent.grappling = true
 			print("started grapple")
+			animation_player.play("grapple")
 		states.grapple_exit:
 			parent.grappling = false
 			if parent.grapple_successful:
