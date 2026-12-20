@@ -5,8 +5,8 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dxie6"]
 resource_local_to_scene = true
-radius = 3.5355341
-height = 12.727922
+radius = 5.6568546
+height = 18.384777
 
 [node name="soul_crystal_projectile" unique_id=634864667 instance=ExtResource("1_q0h5h")]
 collision_mask = 2

@@ -243,10 +243,10 @@ linear_accel_min = 29.999996
 linear_accel_max = 49.999996
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_thutw"]
-radius = 3.0
+radius = 4.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jube8"]
-radius = 2.0
+radius = 3.0
 
 [sub_resource type="Animation" id="Animation_rabgd"]
 length = 0.001
@@ -670,7 +670,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3tmb8"]
-radius = 5.0
+radius = 2.0
 
 [node name="FlyingCreature" unique_id=542487015 instance=ExtResource("1_6scen")]
 script = ExtResource("2_neg60")

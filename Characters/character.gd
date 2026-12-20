@@ -38,25 +38,10 @@ func take_damage(dam: int, dir: Vector2, force: int) -> void:
 	if state_machine.state != state_machine.states.hurt and state_machine.state != state_machine.states.dead:
 		_spawn_hit_effect() 
 		self.hp -= dam
-		if name == "Player":
-			SavedData.hp = hp
-			if hp <= 0:
-				if self.invincible:
-					self.hp = 1
-					SavedData.hp = hp
-					return
-				if SavedData.doing_tutorial:
-					SceneTransistor.start_transition_to("res://tutorial.tscn")
-					SavedData.reset_data()
-				else:
-					SaveFile.save_currency()
-					SceneTransistor.start_transition_to("res://pre_game_area.tscn")
-					SavedData.reset_data()
-		else:
-			if self.invincible:
-				self.hp += dam
-			SavedData.hp += 1
-			Game.player.hp += 1
+		if self.invincible:
+			self.hp += dam
+		SavedData.hp += 1
+		Game.player.hp += 1
 		if hp > 0:
 			state_machine.set_state(state_machine.states.hurt)
 			if knockback:

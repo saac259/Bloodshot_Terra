@@ -336,6 +336,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3tmb8"]
+radius = 5.0
 
 [node name="Leech" unique_id=542487015 instance=ExtResource("1_qqkuk")]
 script = ExtResource("2_i2mo2")

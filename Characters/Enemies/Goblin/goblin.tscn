@@ -706,7 +706,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_thutw"]
-radius = 7.0
+radius = 4.0
 
 [node name="Goblin" unique_id=542487015 instance=ExtResource("1_l0dd4")]
 script = ExtResource("2_uoud0")

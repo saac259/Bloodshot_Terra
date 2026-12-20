@@ -927,6 +927,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_thutw"]
+radius = 5.0
 
 [node name="Crawler" unique_id=542487015 instance=ExtResource("1_f58ds")]
 script = ExtResource("2_d612i")

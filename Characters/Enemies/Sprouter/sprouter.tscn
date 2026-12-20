@@ -519,8 +519,8 @@ _data = {
 }
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pxoqp"]
-radius = 12.0
-height = 42.0
+radius = 8.0
+height = 34.0
 
 [node name="Sprouter" unique_id=542487015 instance=ExtResource("1_q6eeo")]
 script = ExtResource("2_to17c")
