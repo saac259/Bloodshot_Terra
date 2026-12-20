@@ -7,6 +7,9 @@ class_name Enemy
 
 @export var tutorial_enemy: bool = false
 @export var boss_enemy: bool = false
+@export var possible_to_grapple: bool = false
+
+@onready var grapple_indicator: AnimatedSprite2D = get_node("GrappleIndicator")
 
 func _ready() -> void:
 	var __ = connect("tree_exited", Callable(get_parent(), "_on_enemy_killed"))
@@ -48,6 +51,7 @@ func _on_grapple_area_input_event(_viewport: Node, event: InputEvent, _shape_idx
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			if Game.player.grappling:
 				Game.player.grapple_selected_enemy = self
+				grapple_indicator.play("grapple indicator")
 				print(Game.player.grapple_selected_enemy)
 				Game.player.grapple_successful = true
 				print("clicked for grapple")

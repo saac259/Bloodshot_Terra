@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cee3fxvn5415r" path="res://Characters/character.tscn" id="1_c7bj6"]
 [ext_resource type="Script" uid="uid://cc1rx7bjwb70e" path="res://Characters/Enemies/enemy.gd" id="2_o8ynm"]
 [ext_resource type="Texture2D" uid="uid://clvtuweewdfji" path="res://Art/my own art :thumbsup:/effects/crystal_particle.png" id="3_oooen"]
+[ext_resource type="Texture2D" uid="uid://cmlmiqrwc0lg1" path="res://Art/my own art :thumbsup:/player/robot_grapple_target_lock.png" id="4_p6hek"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_p6hek"]
 particle_flag_disable_z = true
@@ -18,12 +19,49 @@ gravity = Vector3(0, 0, 0)
 linear_accel_min = 9.999997
 linear_accel_max = 19.999998
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlowh"]
+atlas = ExtResource("4_p6hek")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nb52q"]
+atlas = ExtResource("4_p6hek")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2odi8"]
+atlas = ExtResource("4_p6hek")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6288r"]
+atlas = ExtResource("4_p6hek")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_thutw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dlowh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nb52q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2odi8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6288r")
+}],
+"loop": 0,
+"name": &"grapple indicator",
+"speed": 4.0
+}]
+
 [node name="Enemy" unique_id=542487015 instance=ExtResource("1_c7bj6")]
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("2_o8ynm")
 tutorial_enemy = false
 boss_enemy = false
+possible_to_grapple = false
 
 [node name="HurtParticles" type="GPUParticles2D" parent="." index="2" unique_id=197291628]
 emitting = false
@@ -40,6 +78,12 @@ autostart = true
 
 [node name="GrappleArea" type="Area2D" parent="." index="7" unique_id=82030926]
 collision_mask = 0
+
+[node name="GrappleIndicator" type="AnimatedSprite2D" parent="." index="8" unique_id=48189567]
+sprite_frames = SubResource("SpriteFrames_thutw")
+animation = &"grapple indicator"
+frame = 3
+frame_progress = 1.0
 
 [connection signal="timeout" from="PathTimer" to="." method="_on_path_timer_timeout"]
 [connection signal="input_event" from="GrappleArea" to="." method="_on_grapple_area_input_event"]
