@@ -9,25 +9,35 @@ var experienced_death: bool = false
 
 func _ready() -> void:
 	Game.player.in_game = false
-	Game.player.stunned = true
 	Game.player.invincible = true
-	if SavedData.doing_tutorial:
-		experienced_death = true
-		tutorial_step = 8
-		tutorial_timer.wait_time = 1
-		print("after death")
-	else:
-		SavedData.doing_tutorial = true
-		print("first time")
-	await test()
-
-func test() -> void:
-	await text_box.display_text_array(["this is some moderately long text as a test", "if you are seeing this the textbox clicking is working", "i dont know what else to say bro"])
-	await test_2()
+	Game.player.movement_allowed = false
+	Game.player.attack_allowed = false
+	Game.player.abilities_allowed = false
+	tutorial_step = SavedData.tutorial_step
+	dialogue_and_modifiers()
 	
-func test_2() -> void:
-	var answer = await text_box.ask_question("can you input no")
-	await text_box.display_text_array(["so your answer to if you could answer no was...", ("...%s? I give up." % answer)])
-
-func _on_tutorial_timer_timeout() -> void:
-	pass
+func dialogue_and_modifiers() -> void:
+	tutorial_step += 1
+	match tutorial_step:
+		1:
+			await text_box.display_text_array(["Hello and welcome to the HyperIntelligent Robot Training Course!", "Here, you will learn about the inhabitants of our world.", "Some of these inhabitants are dangerous and must be exterminated.", "Firstly, start moving around!", "Use WASD to move and navigate yourself to the next room via that door."])
+			Game.player.movement_allowed = true
+			tutorial_room._open_doors()
+		2:
+			await text_box.display_text_array(["if you see this something is working very well"])
+		3:
+			await text_box.display_text_array([])
+		4:
+			await text_box.display_text_array([])
+		5:
+			await text_box.display_text_array([])
+		6:
+			await text_box.display_text_array([])
+		7:
+			await text_box.display_text_array([])
+		8:
+			await text_box.display_text_array([])
+		9:
+			await text_box.display_text_array([])
+		10:
+			await text_box.display_text_array([])

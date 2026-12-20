@@ -53,6 +53,10 @@ var movement_states = []
 var attack_states = []
 var switch_states = []
 
+@export var attack_allowed: bool = true
+@export var movement_allowed: bool = true
+@export var abilities_allowed: bool = true
+
 #starting functions
 func _init() -> void:
 	Game.player = self
@@ -186,34 +190,34 @@ func _spawn_hit_effect() -> void:
 
 #inputs for different states
 func get_input() -> void:
-	get_movement_input()
-	if in_game:
+	if movement_allowed and not stunned:
+		get_movement_input()
+	if attack_allowed:
 		get_attack_input()
+	if abilities_allowed:
 		get_switch_input()
 
 func get_movement_input() -> void:
 	mov_direction = Vector2.ZERO
 	if state_machine.state in movement_states:
-		if not stunned:
-			if Input.is_action_pressed("down"):
-				mov_direction += Vector2.DOWN
-			if Input.is_action_pressed("up"):
-				mov_direction += Vector2.UP
-			if Input.is_action_pressed("left"):
-				mov_direction += Vector2.LEFT
-			if Input.is_action_pressed("right"):
-				mov_direction += Vector2.RIGHT
+		if Input.is_action_pressed("down"):
+			mov_direction += Vector2.DOWN
+		if Input.is_action_pressed("up"):
+			mov_direction += Vector2.UP
+		if Input.is_action_pressed("left"):
+			mov_direction += Vector2.LEFT
+		if Input.is_action_pressed("right"):
+			mov_direction += Vector2.RIGHT
 
 func get_attack_input() -> void:
 	if state_machine.state in attack_states:
-		if in_game:
-			if not current_weapon.is_busy():
-				if Input.is_action_just_released("previous_weapon"):
-					_switch_weapon(UP)
-				elif Input.is_action_just_released("next_weapon"):
-					_switch_weapon(DOWN)
-				elif Input.is_action_just_pressed("throw") and current_weapon.get_index() != 0:
-					_drop_weapon()
+		if not current_weapon.is_busy():
+			if Input.is_action_just_released("previous_weapon"):
+				_switch_weapon(UP)
+			elif Input.is_action_just_released("next_weapon"):
+				_switch_weapon(DOWN)
+			elif Input.is_action_just_pressed("throw") and current_weapon.get_index() != 0:
+				_drop_weapon()
 		current_weapon.get_input()
 
 func get_switch_input() -> void:

@@ -115,11 +115,7 @@ func _spawn_enemies() -> void:
 
 func _on_player_detector_body_entered(_body: CharacterBody2D) -> void:
 	player_detector.queue_free()
-	if tutorial_room:
-		SceneTransistor.start_transition_to("res://pre_game_area.tscn")
-		SavedData.reset_data()
-		SavedData.doing_tutorial = false
-	elif num_enemies > 0:
+	if num_enemies > 0:
 		_close_entrance()
 		_spawn_enemies()
 	elif lab_room and SavedData.current_chapter < 7:

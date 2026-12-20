@@ -6,6 +6,11 @@ const WEAPONS: Array = [preload("res://Weapons/war_hammer.tscn")]
 @onready var spike: Hitbox = get_node("Traps/Spikes")
 @onready var health_pot: Area2D = get_node("HealthPotion")
 
+var current_tutorial_step = 0
+
+func _ready() -> void:
+	current_tutorial_step = SavedData.tutorial_step + 1
+
 func tutorial_spawn_enemy(spawning_enemy) -> void:
 	for enemy_position in enemy_positions_container.get_children():
 		num_enemies += 1
@@ -30,3 +35,13 @@ func activate_traps_and_heals() -> void:
 	health_pot.show()
 	spike.active = true
 	health_pot.active = true
+	
+func _on_player_detector_body_entered(_body: CharacterBody2D) -> void:
+	player_detector.queue_free()
+	if current_tutorial_step < 10:
+		SavedData.tutorial_step = current_tutorial_step
+		SceneTransistor.start_transition_to("res://tutorial.tscn")
+	else:
+		SceneTransistor.start_transition_to("res://pre_game_area.tscn")
+		SavedData.reset_data()
+		SavedData.doing_tutorial = false

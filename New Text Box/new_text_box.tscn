@@ -88,3 +88,4 @@ shape = SubResource("RectangleShape2D_o47o7")
 [connection signal="pressed" from="AnimatedSprite2D/Yes" to="." method="_on_yes_pressed"]
 [connection signal="pressed" from="AnimatedSprite2D/No" to="." method="_on_no_pressed"]
 [connection signal="input_event" from="ClickArea" to="." method="_on_click_area_input_event"]
+[connection signal="mouse_exited" from="ClickArea" to="." method="_on_click_area_mouse_exited"]
