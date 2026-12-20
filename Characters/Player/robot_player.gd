@@ -46,6 +46,9 @@ const blue_speed: int = 100
 @export var grapple_successful: bool = false
 @export var grapple_selected_enemy: Node2D
 
+@onready var animation_player: AnimationPlayer = get_node("AnimationPlayer")
+@onready var charge_particles: GPUParticles2D = get_node("ChargeParticles")
+
 var movement_states = []
 var attack_states = []
 var switch_states = []
@@ -157,7 +160,7 @@ func take_damage(dam: int, dir: Vector2, force: int) -> void:
 				velocity += dir * force * 1.5
 
 func hp_drain(amount: int) -> void:
-	if not invincible:
+	if not SavedData.doing_tutorial:
 		_spawn_hit_effect() 
 		self.hp -= amount
 		SavedData.hp = hp
@@ -218,8 +221,13 @@ func get_switch_input() -> void:
 		if Input.is_action_pressed("swim"):
 			state_machine.set_state(state_machine.states.swim_transition)
 		if state_machine.state != state_machine.states.swimming:
-			if Input.is_action_pressed("explode"):
-				state_machine.set_state(state_machine.states.explode)
+			if Input.is_action_just_pressed("explode") and not animation_player.current_animation == "explode_charge":
+				animation_player.play("explode_charge")
+			elif Input.is_action_just_released("explode"):
+				if animation_player.is_playing() and animation_player.current_animation == "explode_charge":
+					animation_player.play("RESET")
+				elif charge_particles.emitting:
+					state_machine.set_state(state_machine.states.explode)
 			if Input.is_action_pressed("grapple"):
 				state_machine.set_state(state_machine.states.grapple)
 
