@@ -72,6 +72,8 @@ func _enter_state(_previous_state: int, new_state: int) -> void:
 		states.grapple_exit:
 			parent.grappling = false
 			if parent.grapple_successful:
+				var tween: Tween = create_tween()
+				tween.tween_property(parent, "global_position", parent.grapple_selected_enemy.global_position, 0.5)
 				animation_player.play("successful_grapple")
 				print("successful grapple")
 			else:
