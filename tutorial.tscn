@@ -32,6 +32,7 @@ tint_progress = Color(0.3741154, 0.51115406, 0.8922868, 1)
 
 [node name="NewTextBox" parent="UI" unique_id=504923940 instance=ExtResource("7_7vrqn")]
 position = Vector2(240, 234)
+characters_per_second = 16
 tutorial = true
 
 [node name="TutorialRoom" parent="." unique_id=354325685 instance=ExtResource("6_vmw6g")]

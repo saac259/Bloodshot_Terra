@@ -21,7 +21,7 @@ func _ready() -> void:
 	hitbox.damage += SavedData.damage_upgrade
 
 func get_input() -> void:
-	if Game.player.in_game and not safety_beacon:
+	if  not safety_beacon:
 		if Input.is_action_just_pressed("attack") and not animation_player.is_playing():
 				animation_player.play("charge")
 		elif Input.is_action_just_released("attack"):
@@ -60,7 +60,7 @@ func is_busy() -> bool:
 	return animation_player.is_playing() or charge_particles.emitting
 
 func _on_player_detector_body_entered(body: Node2D) -> void:
-	if body.name == "Player":
+	if body == Game.player:
 		player_detector.set_collision_mask_value(1, false)
 		player_detector.set_collision_mask_value(2, false)
 		body.pick_up_weapon(self)

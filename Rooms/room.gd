@@ -53,7 +53,9 @@ func _on_enemy_killed() -> void:
 	num_enemies -= 1
 	print(num_enemies)
 	if num_enemies == 0:
-		if not tutorial_room:
+		if tutorial_room:
+			_open_doors()
+		else:
 			if boss_room or miniboss_room:
 				Game.player.in_combat = false
 				_open_doors()
