@@ -7,8 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://6dj8hjip4wgc" path="res://Art/my own art :thumbsup:/broken mech boss/boss_bar_middle_bar.png" id="4_bhfnd"]
 [ext_resource type="PackedScene" uid="uid://b5u6bn5065xuu" path="res://UI/Health Bar/health_bar.tscn" id="5_tvjhf"]
 [ext_resource type="PackedScene" uid="uid://cdyw1ps4i0et7" path="res://Rooms/tutorial_room.tscn" id="6_vmw6g"]
-[ext_resource type="PackedScene" uid="uid://bpa8l3spvh6qn" path="res://Characters/Player/player.tscn" id="7_4hjyh"]
-[ext_resource type="PackedScene" uid="uid://c5kgnye2a6wfi" path="res://text_box.tscn" id="9_tvjhf"]
+[ext_resource type="PackedScene" uid="uid://cb6cdn2v1qfx5" path="res://New Text Box/new_text_box.tscn" id="7_7vrqn"]
+[ext_resource type="PackedScene" uid="uid://dbumv40apd6n" path="res://Characters/Player/robot_player.tscn" id="9_7vrqn"]
 
 [node name="tutorial" type="Node2D" unique_id=688199976]
 script = ExtResource("1_4t6hg")
@@ -30,16 +30,15 @@ tint_progress = Color(0.3741154, 0.51115406, 0.8922868, 1)
 
 [node name="PlayerHealthBar" parent="UI" unique_id=652203996 instance=ExtResource("5_tvjhf")]
 
-[node name="TextBox" parent="UI" unique_id=698755712 instance=ExtResource("9_tvjhf")]
-position = Vector2(240, 230)
-tutorial = true
+[node name="NewTextBox" parent="UI" unique_id=504923940 instance=ExtResource("7_7vrqn")]
+position = Vector2(240, 234)
 
 [node name="TutorialRoom" parent="." unique_id=354325685 instance=ExtResource("6_vmw6g")]
 
-[node name="Player" parent="." unique_id=542487015 instance=ExtResource("7_4hjyh")]
-position = Vector2(137, 117)
-
 [node name="TutorialTimer" type="Timer" parent="." unique_id=435314385]
 wait_time = 20.0
+
+[node name="RobotPlayer" parent="." unique_id=628148740 instance=ExtResource("9_7vrqn")]
+position = Vector2(128, 111)
 
 [connection signal="timeout" from="TutorialTimer" to="." method="_on_tutorial_timer_timeout"]

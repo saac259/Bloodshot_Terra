@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://cb6cdn2v1qfx5"]
+
+[ext_resource type="Script" uid="uid://bpm8ouyoe5id0" path="res://New Text Box/new_text_box.gd" id="1_112cl"]
+[ext_resource type="Texture2D" uid="uid://lnjx67c42o7h" path="res://Art/my own art :thumbsup:/ui/textbox.png" id="1_o47o7"]
+[ext_resource type="Texture2D" uid="uid://bgl4vmalts34" path="res://Art/my own art :thumbsup:/ui/tutorial_textbox.png" id="2_112cl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cffyl"]
+atlas = ExtResource("1_o47o7")
+region = Rect2(0, 0, 320, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cjk6"]
+atlas = ExtResource("2_112cl")
+region = Rect2(0, 0, 320, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ktm38"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cffyl")
+}],
+"loop": 1,
+"name": &"crystal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7cjk6")
+}],
+"loop": 1,
+"name": &"tutorial",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o47o7"]
+size = Vector2(264, 68)
+
+[node name="NewTextBox" type="Node2D" unique_id=504923940]
+script = ExtResource("1_112cl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1861896266]
+sprite_frames = SubResource("SpriteFrames_ktm38")
+animation = &"tutorial"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="AnimatedSprite2D" unique_id=263066407]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -130.0
+offset_top = -30.0
+offset_right = -190.0
+offset_bottom = -101.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/bold_font_size = 14
+theme_override_font_sizes/bold_italics_font_size = 14
+theme_override_font_sizes/italics_font_size = 14
+theme_override_font_sizes/mono_font_size = 14
+text = "test test test"
+scroll_active = false
+
+[node name="Yes" type="Button" parent="AnimatedSprite2D" unique_id=1068229846]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -89.0
+offset_top = -130.0
+offset_right = -41.0
+offset_bottom = -106.0
+grow_vertical = 0
+text = "Yes"
+
+[node name="No" type="Button" parent="AnimatedSprite2D" unique_id=446969939]
+offset_left = 46.0
+offset_top = -2.0
+offset_right = 82.0
+offset_bottom = 22.0
+text = "No"
+
+[node name="ClickArea" type="Area2D" parent="." unique_id=1407600514]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea" unique_id=808555453]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_o47o7")
+
+[connection signal="pressed" from="AnimatedSprite2D/Yes" to="." method="_on_yes_pressed"]
+[connection signal="pressed" from="AnimatedSprite2D/No" to="." method="_on_no_pressed"]
+[connection signal="input_event" from="ClickArea" to="." method="_on_click_area_input_event"]
