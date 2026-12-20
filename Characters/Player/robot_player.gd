@@ -88,6 +88,7 @@ func move() -> void:
 	velocity = velocity.limit_length(max_speed)
 
 func _process(_delta: float) -> void:
+	reset_values()
 	if not swimming:
 		var mouse_direction: Vector2 = (get_global_mouse_position() - global_position).normalized()
 		update_robot_direction(mouse_direction)
@@ -183,8 +184,9 @@ func _spawn_hit_effect() -> void:
 #inputs for different states
 func get_input() -> void:
 	get_movement_input()
-	get_attack_input()
-	get_switch_input()
+	if in_game:
+		get_attack_input()
+		get_switch_input()
 
 func get_movement_input() -> void:
 	mov_direction = Vector2.ZERO
@@ -297,10 +299,9 @@ func apply_speed() -> void:
 		max_speed = red_speed + SavedData.speed_upgrade
 	else:
 		max_speed = blue_speed + SavedData.speed_upgrade
-
-func swim_set_speed() -> void:
-	max_speed = 150
-
+	if swimming:
+		max_speed = 150
+		
 func start_swimming() -> void:
 	swimming = true
 	
@@ -309,12 +310,6 @@ func stop_swimming() -> void:
 
 func start_explosion() -> void:
 	player_explosion.explode()
-
-func grapple() -> void:
-	#another higher risk higher reward attack, forces good timing
-	pass
-	grapple_select_enemy()
-	grapple_dash()
 
 func become_invincible() -> void:
 	invincible = true
@@ -329,12 +324,3 @@ func slow_time() -> void:
 func reset_time() -> void:
 	Engine.time_scale = 1.0
 	print("time resetted")
-
-func grapple_select_enemy() -> void:
-	#enter quicktime event effect
-	#selected enemy is one nearest to mouse
-	pass
-	
-func grapple_dash() -> void:
-	#when left click again (or set time limit expires) player dashes to seleced enemy and gets iframes
-	pass
