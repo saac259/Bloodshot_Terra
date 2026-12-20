@@ -19,12 +19,15 @@ func _ready() -> void:
 	else:
 		SavedData.doing_tutorial = true
 		print("first time")
-	test()
-	
+	await test()
 
 func test() -> void:
-	text_box.display_text_array(["this is some moderately long text as a test", "if you are seeing this the textbox clicking is working", "i dont know what else to say bro"])
-	await text_box.finished_reading
+	await text_box.display_text_array(["this is some moderately long text as a test", "if you are seeing this the textbox clicking is working", "i dont know what else to say bro"])
+	await test_2()
+	
+func test_2() -> void:
+	var answer = await text_box.ask_question("can you input no")
+	await text_box.display_text_array(["so your answer to if you could answer no was...", ("...%s? I give up." % answer)])
 
 func _on_tutorial_timer_timeout() -> void:
 	pass
