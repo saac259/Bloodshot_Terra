@@ -21,7 +21,7 @@ func _ready() -> void:
 	hitbox.damage += SavedData.damage_upgrade
 
 func get_input() -> void:
-	if  not safety_beacon:
+	if not safety_beacon:
 		if Input.is_action_just_pressed("attack") and not animation_player.is_playing():
 				animation_player.play("charge")
 		elif Input.is_action_just_released("attack"):

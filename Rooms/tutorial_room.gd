@@ -1,6 +1,6 @@
 extends Room
 
-const WEAPONS: Array = [preload("res://Weapons/war_hammer.tscn")]
+const WEAPONS: Array = [preload("res://Weapons/crossbow.tscn")]
 
 @onready var weapon_pos: Marker2D = get_node("WeaponPos")
 @onready var spike: Hitbox = get_node("Traps/Spikes")
@@ -40,6 +40,7 @@ func _on_player_detector_body_entered(_body: CharacterBody2D) -> void:
 	player_detector.queue_free()
 	if current_tutorial_step < 10:
 		SavedData.tutorial_step = current_tutorial_step
+		SavedData.reset_data()
 		SceneTransistor.start_transition_to("res://tutorial.tscn")
 	else:
 		SceneTransistor.start_transition_to("res://pre_game_area.tscn")

@@ -1,6 +1,5 @@
 extends Weapon
 
-
 func _process(_delta: float) -> void:
 	if on_floor and not Game.player.in_combat and SavedData.safety_room > 0:
 		player_detector.set_collision_mask_value(2, false)
