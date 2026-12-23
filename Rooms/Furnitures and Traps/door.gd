@@ -7,7 +7,9 @@ extends StaticBody2D
 func _ready() -> void:
 	if not opened:
 		animation_player.play("reset_closed")
-		opened = false
+
+func force_closed() -> void:
+	animation_player.play("reset_closed")
 
 func trigger_change() -> void:
 	if opened:

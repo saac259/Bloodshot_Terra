@@ -1366,6 +1366,7 @@ libraries/ = SubResource("AnimationLibrary_m7m4t")
 [node name="Weapons" type="Node2D" parent="." unique_id=465791212]
 
 [node name="robot_weapon_arm" parent="Weapons" unique_id=1246912622 instance=ExtResource("4_sjwoe")]
+visible = false
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=656116163]
 

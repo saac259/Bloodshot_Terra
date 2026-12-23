@@ -48,6 +48,10 @@ func _ready() -> void:
 		num_enemies = enemy_positions_container.get_child_count()
 	if not lab_room:
 		Game.player.in_game = true
+	if num_enemies == 0 and not lab_room:
+		for door in door_container.get_children():
+			if not door.opened:
+				door.force_closed()
 	
 func _on_enemy_killed() -> void:
 	num_enemies -= 1

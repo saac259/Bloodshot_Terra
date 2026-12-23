@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cm0xoljngpsyv" path="res://Rooms/room.tscn" id="1_fsnqd"]
 [ext_resource type="PackedScene" uid="uid://d3f8c08lmtnly" path="res://Rooms/Furnitures and Traps/front_facing_door.tscn" id="2_i67ei"]
 [ext_resource type="PackedScene" uid="uid://chxd5vrsiqxyh" path="res://Rooms/Furnitures and Traps/side_facing_door.tscn" id="3_ssug6"]
-[ext_resource type="PackedScene" uid="uid://cl7h55k1xsny0" path="res://Weapons/war_hammer.tscn" id="4_v5p0y"]
+[ext_resource type="PackedScene" uid="uid://bax0i75060w14" path="res://Weapons/crossbow.tscn" id="4_i67ei"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_thutw"]
 size = Vector2(32, 16)
@@ -26,33 +26,33 @@ position = Vector2(216, 168)
 position = Vector2(232, 168)
 
 [node name="Marker2D" type="Marker2D" parent="SideEntrance" parent_id_path=PackedInt32Array(2035839757) index="0" unique_id=882709368]
-position = Vector2(344, 104)
+position = Vector2(456, 104)
 
 [node name="Marker2D2" type="Marker2D" parent="SideEntrance" parent_id_path=PackedInt32Array(2035839757) index="1" unique_id=1428516362]
-position = Vector2(344, 120)
+position = Vector2(456, 120)
 
 [node name="Marker2D3" type="Marker2D" parent="SideEntrance" parent_id_path=PackedInt32Array(2035839757) index="2" unique_id=325177736]
-position = Vector2(104, 104)
+position = Vector2(-8, 104)
 
 [node name="Marker2D4" type="Marker2D" parent="SideEntrance" parent_id_path=PackedInt32Array(2035839757) index="3" unique_id=1871914936]
-position = Vector2(104, 120)
+position = Vector2(-8, 120)
 
 [node name="FrontFacingDoor" parent="Doors" parent_id_path=PackedInt32Array(484835316) index="0" unique_id=610126487 instance=ExtResource("2_i67ei")]
 position = Vector2(224, 0)
 opened = false
 
-[node name="SideFacingDoor" parent="Doors" parent_id_path=PackedInt32Array(484835316) index="1" unique_id=917110786 instance=ExtResource("3_ssug6")]
-position = Vector2(104, 96)
+[node name="SideFacingDoor" parent="Doors" parent_id_path=PackedInt32Array(484835316) index="1" unique_id=1444554944 instance=ExtResource("3_ssug6")]
+position = Vector2(344, 96)
 opened = false
 
-[node name="SideFacingDoor2" parent="Doors" parent_id_path=PackedInt32Array(484835316) index="2" unique_id=614492919 instance=ExtResource("3_ssug6")]
-position = Vector2(344, 96)
+[node name="SideFacingDoor2" parent="Doors" parent_id_path=PackedInt32Array(484835316) index="2" unique_id=1023363002 instance=ExtResource("3_ssug6")]
+position = Vector2(104, 96)
 opened = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" parent_id_path=PackedInt32Array(2100298285) index="0" unique_id=1604865219]
 position = Vector2(224, 160)
 shape = SubResource("RectangleShape2D_thutw")
 
-[node name="warhammer" parent="." index="10" unique_id=1246912622 instance=ExtResource("4_v5p0y")]
-position = Vector2(228, 114)
+[node name="Crossbow" parent="." index="10" unique_id=1246912622 instance=ExtResource("4_i67ei")]
+position = Vector2(236, 108)
 on_floor = true
