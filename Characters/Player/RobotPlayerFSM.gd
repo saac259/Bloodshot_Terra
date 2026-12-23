@@ -54,6 +54,7 @@ func _enter_state(_previous_state: int, new_state: int) -> void:
 			animation_player.play("move")
 		states.explode:
 			animation_player.play("explode")
+			parent.player_explosion.explode()
 			parent.hp_drain(3)
 		states.swim_transition:
 			if parent.swimming:
@@ -87,3 +88,8 @@ func _enter_state(_previous_state: int, new_state: int) -> void:
 		states.dead:
 			animation_player.play("dead")
 			parent.cancel_attack()
+
+func set_permitted_states() -> void:
+	parent.movement_states = [states.idle, states.move, states.hurt, states.swimming]
+	parent.attack_states = [states.idle, states.move]
+	parent.switch_states = [states.idle, states.move, states.swimming]

@@ -1,69 +1,57 @@
 extends CharacterBody2D
-#character node variables
-const HIT_EFFECT_SCENE: PackedScene = preload("res://Characters/hit_effect.tscn")
 
-@export var invincible: bool = false
-
+#physics related variables
 const FRICTION: float = 0.15
+@export var acceleration: int = 40
+@export var max_speed: int = 100
+@export var stunned: bool = false
+const red_speed: int = 120
+const blue_speed: int = 100
+var mov_direction: Vector2 = Vector2.ZERO
 
+#health variables
 @export var max_hp: int
 @export var hp: int
 
-@export var acceleration: int = 40
-@export var max_speed: int = 100
-
-@export var stunned: bool = false
-
-@onready var state_machine: Node = get_node("FiniteStateMachine")
-@onready var body: AnimatedSprite2D = get_node("body")
-@onready var head: AnimatedSprite2D = get_node("Body parts/head")
-
-var mov_direction: Vector2 = Vector2.ZERO
-
-#player node variables
-const DUST_SCENE: PackedScene = preload("res://Characters/Player/dust.tscn")
-
-enum{UP, DOWN}
-
-var current_weapon: Node2D
-
-const red_speed: int = 120
-const blue_speed: int = 100
-
-@export var red: bool = false
-@export var in_game: bool = false
-
-@export var in_combat: bool = false
-
-@onready var weapons: Node2D = get_node("Weapons")
-@onready var dust_position: Marker2D = get_node("DustPosition")
-
-@onready var player_explosion: Node2D = get_node("PlayerExplosion")
-
-@export var swimming: bool = false
-
-@export var grappling: bool = false
-@export var grapple_successful: bool = false
-@export var grapple_selected_enemy: Node2D
-
+#effects
+const HIT_EFFECT_SCENE: PackedScene = preload("res://Characters/hit_effect.tscn")
+#const DUST_SCENE: PackedScene = preload("res://Characters/Player/dust.tscn")
+#@onready var dust_position: Marker2D = get_node("DustPosition")
 @onready var animation_player: AnimationPlayer = get_node("AnimationPlayer")
 @onready var charge_particles: GPUParticles2D = get_node("ChargeParticles")
 
+#player state variables
+@onready var state_machine: Node = get_node("FiniteStateMachine")
+@export var invincible: bool = false
+@export var red: bool = false
+@export var in_game: bool = false
+@export var in_combat: bool = false
 var movement_states = []
 var attack_states = []
 var switch_states = []
-
 @export var attack_allowed: bool = true
 @export var movement_allowed: bool = true
 @export var abilities_allowed: bool = true
+const flying: bool = false
 
-@export var flying: bool = false
+#body parts
+@onready var body: AnimatedSprite2D = get_node("body")
+@onready var head: AnimatedSprite2D = get_node("Body parts/head")
 
+#weapon related variables
+enum{UP, DOWN}
+var current_weapon: Node2D
+@onready var weapons: Node2D = get_node("Weapons")
+
+#abilities
+@onready var player_explosion: Node2D = get_node("PlayerExplosion")
+@export var swimming: bool = false
+@export var grappling: bool = false
+@export var grapple_successful: bool = false
+@export var grapple_selected_enemy: Node2D
 @onready var grapple_hitbox: Hitbox = get_node("GrappleHitbox")
 @onready var grapple_raycast: RayCast2D = get_node("GrappleRaycast")
 
-
-#starting functions
 func _init() -> void:
 	Game.player = self
 	
@@ -74,9 +62,7 @@ func _ready() -> void:
 			SaveFile.fetch_tools()
 			SaveFile.save_tools([])
 	_restore_previous_state()
-	movement_states = [state_machine.states.idle, state_machine.states.move, state_machine.states.swimming, state_machine.states.hurt]
-	attack_states = [state_machine.states.idle, state_machine.states.move]
-	switch_states = [state_machine.states.idle, state_machine.states.move, state_machine.states.swimming]
+	state_machine.set_permitted_states()
 
 func _restore_previous_state() -> void:
 	self.max_hp = SavedData.max_hp
@@ -113,11 +99,10 @@ func _process(_delta: float) -> void:
 			elif current_weapon.charge_particles.emitting:
 				current_weapon.tween_to_mouse(mouse_direction)
 
+#robot body, head and weapon directions
 func update_robot_direction(mouse_direction: Vector2) -> void:
-	#turns the robot's body and head
 	if mouse_direction.y < 0:
 		body.animation = "idle_away"
-		#robot facing away from camera
 		if mouse_direction.x < -0.5:
 			head.animation = "back left"
 		elif mouse_direction.x < 0.5:
@@ -126,7 +111,6 @@ func update_robot_direction(mouse_direction: Vector2) -> void:
 			head.animation = "back right"
 	else:
 		body.animation = "idle_facing"
-		#robot facing towards camera
 		if mouse_direction.x < -0.5:
 			head.animation = "front left"
 		elif mouse_direction.x < 0.5:
@@ -135,25 +119,15 @@ func update_robot_direction(mouse_direction: Vector2) -> void:
 			head.animation = "front right"
 
 func update_weapon_dir(mouse_direction: Vector2) -> void:
-	#turns the robot's arm (which is technically a weapon)
 	if not current_weapon.animation_player.is_playing():
 		current_weapon.hitbox.knockback_direction = mouse_direction
+		var mouse_dir_x = clamp(round(mouse_direction.x), -0.5, 0.5)
 		if mouse_direction.y < 0:
-			if mouse_direction.x < -0.5:
-				current_weapon.set_dir(90, -1, 1)
-			elif mouse_direction.x < 0.5:
-				current_weapon.set_dir(135, -1, 1)
-			else:
-				current_weapon.set_dir(180, -1, 1)
+			current_weapon.set_dir(135 + (mouse_dir_x * 90), -1, 1)
 		else:
-			if mouse_direction.x < -0.5:
-				current_weapon.set_dir(0, -1, 1)
-			elif mouse_direction.x < 0.5:
-				current_weapon.set_dir(-45, -1, 1)
-			else:
-				current_weapon.set_dir(-90, -1, 1)
+			current_weapon.set_dir(-45 - (mouse_dir_x * 90), -1, 1)
 		
-#damaging stuff
+#health/damage related functions
 func take_damage(dam: int, dir: Vector2, force: int) -> void:
 	if not invincible:
 		if state_machine.state != state_machine.states.hurt and state_machine.state != state_machine.states.dead:
@@ -193,6 +167,18 @@ func set_hp(new_hp: int) -> void:
 func _spawn_hit_effect() -> void:
 	var hit_effect: Sprite2D = HIT_EFFECT_SCENE.instantiate()
 	add_child(hit_effect)
+
+func switch_camera() -> void:
+	var main_scene_camera: Camera2D = get_parent().get_node("Camera2D")
+	main_scene_camera.position = position
+	main_scene_camera.make_current()
+	
+func become_invincible() -> void:
+	invincible = true
+	
+func become_mortal() -> void:
+	if not SavedData.doing_tutorial:
+		invincible = false
 
 #inputs for different states
 func get_input() -> void:
@@ -241,6 +227,7 @@ func get_switch_input() -> void:
 			if Input.is_action_pressed("grapple"):
 				state_machine.set_state(state_machine.states.grapple)
 
+#weapon switching, picking up, dropping, etc
 func _switch_weapon(direction: int) -> void:
 	var index: int = current_weapon.get_index()
 	var mouse_direction: Vector2 = (get_global_mouse_position() - global_position).normalized()
@@ -295,18 +282,7 @@ func cancel_attack() -> void:
 	reset_values()
 	current_weapon.cancel_attack()
 
-func switch_camera() -> void:
-	var main_scene_camera: Camera2D = get_parent().get_node("Camera2D")
-	main_scene_camera.position = position
-	main_scene_camera.make_current()
-	#get_node("Camera2D").current = false
-
-func dash() -> void:
-	var mouse_direction: Vector2 = (get_global_mouse_position() - global_position).normalized()
-	max_speed = 400
-	mov_direction = mouse_direction * 30
-	velocity += mov_direction * acceleration
-	
+#blue/red/swimming speed resets
 func reset_values() -> void:
 	apply_speed()
 	
@@ -317,30 +293,13 @@ func apply_speed() -> void:
 		max_speed = blue_speed + SavedData.speed_upgrade
 	if swimming:
 		max_speed = 150
-		
-func start_swimming() -> void:
-	swimming = true
-	
-func stop_swimming() -> void:
-	swimming = false
 
-func start_explosion() -> void:
-	player_explosion.explode()
-
-func become_invincible() -> void:
-	invincible = true
-	
-func become_mortal() -> void:
-	if not SavedData.doing_tutorial:
-		invincible = false
-
+#grapple functions
 func slow_time() -> void:
 	Engine.time_scale = 0.5
-	print("time slowed")
 
 func reset_time() -> void:
 	Engine.time_scale = 1.0
-	print("time resetted")
 
 func set_grapple_knockback() -> void:
 	grapple_hitbox.knockback_direction = (get_global_mouse_position() - global_position).normalized()
