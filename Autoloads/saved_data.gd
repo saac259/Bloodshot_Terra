@@ -1,7 +1,7 @@
 extends Node
 
 var doing_tutorial: bool = false
-var tutorial_step: int = 0
+var tutorial_step: int = 4
 
 var in_boss_fight: bool = false
 

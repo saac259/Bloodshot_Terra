@@ -53,6 +53,8 @@ texture = ExtResource("8_g4k0v")
 
 [node name="RobotPlayer" parent="." unique_id=628148740 instance=ExtResource("10_bwc2p")]
 position = Vector2(223, 252)
+attack_allowed = false
+abilities_allowed = false
 
 [node name="EngineerCharacter" parent="." unique_id=322231290 instance=ExtResource("11_bwc2p")]
 position = Vector2(62, 129)

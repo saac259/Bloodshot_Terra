@@ -51,6 +51,9 @@ func _on_grapple_area_input_event(_viewport: Node, event: InputEvent, _shape_idx
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			if Game.player.grappling:
 				Game.player.grapple_selected_enemy = self
+				stunned = true
+				mov_direction = Vector2.ZERO
+				velocity = Vector2.ZERO
 				grapple_indicator.play("grapple indicator")
 				print(Game.player.grapple_selected_enemy)
 				Game.player.grapple_successful = true

@@ -59,6 +59,8 @@ var switch_states = []
 
 @export var flying: bool = false
 
+@onready var grapple_hitbox: Hitbox = get_node("GrappleHitbox")
+
 #starting functions
 func _init() -> void:
 	Game.player = self
@@ -327,7 +329,8 @@ func become_invincible() -> void:
 	invincible = true
 	
 func become_mortal() -> void:
-	invincible = false
+	if not SavedData.doing_tutorial:
+		invincible = false
 
 func slow_time() -> void:
 	Engine.time_scale = 0.5
@@ -336,3 +339,6 @@ func slow_time() -> void:
 func reset_time() -> void:
 	Engine.time_scale = 1.0
 	print("time resetted")
+
+func set_grapple_knockback() -> void:
+	grapple_hitbox.knockback_direction = (get_global_mouse_position() - global_position).normalized()
