@@ -60,6 +60,8 @@ var switch_states = []
 @export var flying: bool = false
 
 @onready var grapple_hitbox: Hitbox = get_node("GrappleHitbox")
+@onready var grapple_raycast: RayCast2D = get_node("GrappleRaycast")
+
 
 #starting functions
 func _init() -> void:
@@ -342,3 +344,14 @@ func reset_time() -> void:
 
 func set_grapple_knockback() -> void:
 	grapple_hitbox.knockback_direction = (get_global_mouse_position() - global_position).normalized()
+
+func is_grapple_target_valid() -> bool:
+	if grapple_selected_enemy == null:
+		return false
+	else:
+		grapple_raycast.target_position = grapple_selected_enemy.position - global_position
+		grapple_raycast.force_raycast_update()
+		if not grapple_raycast.is_colliding():
+			return true
+		else:
+			return false
