@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://ca3lxew286if6" path="res://Art/my own art :thumbsup:/currency + shops/anima_currency.png" id="8_g4k0v"]
 [ext_resource type="PackedScene" uid="uid://dbumv40apd6n" path="res://Characters/Player/robot_player.tscn" id="10_bwc2p"]
 [ext_resource type="PackedScene" uid="uid://dt4ctmy1kt1wl" path="res://Currencies and Shops/engineer shop/engineer_character.tscn" id="11_bwc2p"]
+[ext_resource type="PackedScene" uid="uid://cb6cdn2v1qfx5" path="res://New Text Box/new_text_box.tscn" id="12_2il65"]
 
 [node name="preGameArea" type="Node2D" unique_id=85506240]
 script = ExtResource("1_7rr80")
@@ -48,6 +49,10 @@ script = ExtResource("7_ycjq2")
 position = Vector2(-6, 8)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("8_g4k0v")
+
+[node name="NewTextBox" parent="UI" unique_id=504923940 instance=ExtResource("12_2il65")]
+visible = true
+position = Vector2(240, 234)
 
 [node name="LabRoom" parent="." unique_id=354325685 instance=ExtResource("6_2il65")]
 
