@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://xgeug7psn5sd"]
+
+[ext_resource type="Texture2D" uid="uid://c0bolopub4ahf" path="res://Art/my own art :thumbsup:/npcs/captain_idle.png" id="1_fnigs"]
+[ext_resource type="Script" uid="uid://cin27s1dctaex" path="res://NPCs/captain_character.gd" id="1_st1rs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_st1rs"]
+atlas = ExtResource("1_fnigs")
+region = Rect2(0, 0, 64, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_thutw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_st1rs")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nmaq1"]
+radius = 15.0
+height = 42.0
+
+[node name="CaptainCharacter" type="Node2D" unique_id=1249778134]
+script = ExtResource("1_st1rs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1479010587]
+position = Vector2(4, 0)
+sprite_frames = SubResource("SpriteFrames_thutw")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=780231995]
+root_node = NodePath("../AnimatedSprite2D")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1869238138]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2138107981]
+position = Vector2(0, 6)
+shape = SubResource("CapsuleShape2D_nmaq1")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
