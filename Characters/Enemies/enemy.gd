@@ -52,6 +52,7 @@ func _on_grapple_area_input_event(_viewport: Node, event: InputEvent, _shape_idx
 			if Game.player.grappling:
 				Game.player.grapple_selected_enemy = self
 				possible_to_grapple = Game.player.is_grapple_target_valid()
+				print("self selected for grapple")
 				if possible_to_grapple:
 					stunned = true
 					mov_direction = Vector2.ZERO

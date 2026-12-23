@@ -8,6 +8,7 @@
 size = Vector2(32, 16)
 
 [node name="Area0EndRoom1" unique_id=354325685 instance=ExtResource("1_dd32m")]
+end_room = true
 force_offset_up = 10
 
 [node name="TileMap" parent="." index="0" unique_id=293665720]

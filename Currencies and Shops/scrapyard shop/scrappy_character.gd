@@ -12,15 +12,14 @@ func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			if not bought_out:
-				Game.text_box.display_question("Hello. Hand me 20 Opuls and I'll hand you some fuel.")
-				while not Game.text_box.gave_answer:
-					await get_tree().process_frame
+				await Game.text_box.display_text_array(["Hey! You! Come over here!", "I have some fuel for sale, for a great price too!", "20 Opuls for some fuel, how 'bout that?"])
+				await Game.text_box.ask_question("Purchase the fuel")
 				var answer = Game.text_box.answer
 				if answer and SavedData.per_run_currency >= 20:
 					bought_out = true
 					Game.player.hp += 5
 					SavedData.per_run_currency -= 20
 				else:
-					Game.text_box.display_text("Come back later with the Opuls if you want.")
+					Game.text_box.display_text_array(["Please? I really need the money.", "Without good sales, I won't make rent next cycle!"])
 			else:
-				Game.text_box.display_text("I'm all out of crystals to sell. Please leave.")
+				Game.text_box.display_text(["I'm all out of fuel here, selling it to you.", "Next time we meet, I may be restocked."])

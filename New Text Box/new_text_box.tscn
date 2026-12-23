@@ -35,6 +35,7 @@ animations = [{
 size = Vector2(264, 68)
 
 [node name="NewTextBox" type="Node2D" unique_id=504923940]
+visible = false
 script = ExtResource("1_112cl")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1861896266]
@@ -80,6 +81,7 @@ text = "No"
 
 [node name="ClickArea" type="Area2D" parent="." unique_id=1407600514]
 collision_mask = 0
+input_pickable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea" unique_id=808555453]
 position = Vector2(0, 2)

@@ -306,11 +306,14 @@ func set_grapple_knockback() -> void:
 
 func is_grapple_target_valid() -> bool:
 	if grapple_selected_enemy == null:
+		print("null enemy")
 		return false
 	else:
-		grapple_raycast.target_position = grapple_selected_enemy.position - global_position
+		grapple_raycast.target_position = grapple_selected_enemy.global_position - global_position
 		grapple_raycast.force_raycast_update()
 		if not grapple_raycast.is_colliding():
+			print("can grapple")
 			return true
 		else:
+			print("cant grapple")
 			return false

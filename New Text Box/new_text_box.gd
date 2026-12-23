@@ -3,6 +3,8 @@ extends Node2D
 @onready var rich_text_label: RichTextLabel = get_node("AnimatedSprite2D/RichTextLabel")
 @onready var animated_sprite: AnimatedSprite2D = get_node("AnimatedSprite2D")
 
+@onready var click_area: Area2D = get_node("ClickArea")
+
 @onready var yes_button: Button = get_node("AnimatedSprite2D/Yes")
 @onready var no_button: Button = get_node("AnimatedSprite2D/No")
 
@@ -37,6 +39,7 @@ func _ready() -> void:
 
 func display_text_array(text_array: Array) -> void:
 	self.show()
+	click_area.input_pickable = true
 	yes_button.hide()
 	no_button.hide()
 	for text in text_array:
@@ -54,9 +57,11 @@ func display_text_array(text_array: Array) -> void:
 	emit_signal("finished_reading")
 	rich_text_label.text = ""
 	self.hide()
+	click_area.input_pickable = false
 
 func ask_question(text: String) -> bool:
 	self.show()
+	click_area.input_pickable = true
 	current_text = text
 	rich_text_label.text = current_text
 	rich_text_label.visible_ratio = 0
@@ -70,6 +75,7 @@ func ask_question(text: String) -> bool:
 	await _gave_answer
 	rich_text_label.text = ""
 	self.hide()
+	click_area.input_pickable = false
 	return answer
 
 func _on_yes_pressed() -> void:

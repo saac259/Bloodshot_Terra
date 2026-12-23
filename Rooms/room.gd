@@ -5,6 +5,7 @@ class_name Room
 @export var lab_room: bool = false
 @export var tutorial_room: bool = false
 @export var miniboss_room: bool = false
+@export var end_room: bool = false
 
 @export var can_branch_side: bool = false
 @export var open_side_left: bool = false
@@ -126,5 +127,7 @@ func _on_player_detector_body_entered(_body: CharacterBody2D) -> void:
 		_spawn_enemies()
 	elif lab_room and SavedData.current_chapter < 7:
 		SceneTransistor.start_transition_to("res://game.tscn")
+	elif end_room:
+		_close_entrance()
 	else:
 		_open_doors()
