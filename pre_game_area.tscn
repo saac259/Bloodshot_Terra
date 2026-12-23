@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dbumv40apd6n" path="res://Characters/Player/robot_player.tscn" id="10_bwc2p"]
 [ext_resource type="PackedScene" uid="uid://dt4ctmy1kt1wl" path="res://Currencies and Shops/engineer shop/engineer_character.tscn" id="11_bwc2p"]
 [ext_resource type="PackedScene" uid="uid://cb6cdn2v1qfx5" path="res://New Text Box/new_text_box.tscn" id="12_2il65"]
+[ext_resource type="PackedScene" uid="uid://lpkqe1ej28ot" path="res://NPCs/historian_character.tscn" id="13_p0vcy"]
 
 [node name="preGameArea" type="Node2D" unique_id=85506240]
 script = ExtResource("1_7rr80")
@@ -63,3 +64,7 @@ abilities_allowed = false
 
 [node name="EngineerCharacter" parent="." unique_id=322231290 instance=ExtResource("11_bwc2p")]
 position = Vector2(62, 129)
+
+[node name="HistorianCharacter" parent="." unique_id=1273788608 instance=ExtResource("13_p0vcy")]
+position = Vector2(376, 112)
+scale = Vector2(-1, 1)

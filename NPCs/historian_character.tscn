@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://lpkqe1ej28ot"]
+
+[ext_resource type="Texture2D" uid="uid://d0t3nwxr1ojue" path="res://Art/my own art :thumbsup:/npcs/historian_idle.png" id="1_2xc7m"]
+[ext_resource type="Script" uid="uid://dc460y48ot268" path="res://NPCs/historian_character.gd" id="1_l1lvo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1lvo"]
+atlas = ExtResource("1_2xc7m")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7af8e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1lvo")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2xc7m"]
+radius = 16.0
+height = 40.0
+
+[node name="HistorianCharacter" type="Node2D" unique_id=1273788608]
+script = ExtResource("1_l1lvo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1380729175]
+position = Vector2(-4, 0)
+sprite_frames = SubResource("SpriteFrames_7af8e")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1433181379]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=779179180]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1900191158]
+shape = SubResource("CapsuleShape2D_2xc7m")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
