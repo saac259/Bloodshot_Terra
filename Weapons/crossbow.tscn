@@ -372,7 +372,7 @@ offset = Vector2(5, -5)
 disabled = true
 
 [node name="CollisionShape2D" parent="PlayerDetector" parent_id_path=PackedInt32Array(700877036) index="0" unique_id=1806834000]
-position = Vector2(-9, 0)
+position = Vector2(-15, 0)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_amlpv")
 

@@ -1,7 +1,28 @@
 [gd_scene format=3 uid="uid://bv55hhy4fo3xo"]
 
 [ext_resource type="PackedScene" uid="uid://b7q5cdpg0khsb" path="res://Weapons/weapon.tscn" id="1_chtyb"]
+[ext_resource type="Script" uid="uid://cwt8ojsy2wp02" path="res://Weapons/smoke_grenade_launcher.gd" id="2_ce77u"]
 [ext_resource type="Texture2D" uid="uid://dsjx7j3g21s4o" path="res://Art/my own art :thumbsup:/tools/smoke_grenade_shooter.png" id="2_l6cgb"]
+
+[sub_resource type="Shader" id="Shader_l6cgb"]
+code = "shader_type canvas_item;
+
+uniform bool active = false;
+
+void fragment() {
+	vec4 previous_color = texture(TEXTURE, UV);
+	vec4 white_color = vec4(1.0, 1.0, 1.0, previous_color.a);
+	vec4 new_color = previous_color;
+	if (active == true)
+	{
+		new_color = white_color;
+	}
+	COLOR = new_color;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ce77u"]
+shader = SubResource("Shader_l6cgb")
+shader_parameter/active = false
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ce77u"]
 atlas = ExtResource("2_l6cgb")
@@ -18,8 +39,131 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l6cgb"]
+
+[sub_resource type="Animation" id="Animation_l6cgb"]
+resource_name = "attack"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/active")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D/ChargeParticles:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ce77u"]
+resource_name = "charge"
+length = 1.2
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/active")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19999999, 0.39999998, 0.6, 0.79999995, 0.99999994),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D/ChargeParticles:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_i4ta4"]
+resource_name = "circular_attack"
+length = 1.5
+step = 0.1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0],
+"method": &"shoot"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:material:shader_parameter/active")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D/ChargeParticles:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e7smj"]
+_data = {
+&"attack": SubResource("Animation_l6cgb"),
+&"charge": SubResource("Animation_ce77u"),
+&"strong_attack": SubResource("Animation_i4ta4")
+}
+
 [node name="SmokeGrenadeLauncher" unique_id=1246912622 instance=ExtResource("1_chtyb")]
+script = ExtResource("2_ce77u")
 ranged_weapon = true
+rotation_offset = 180
 
 [node name="AnimatedSprite2D" parent="Node2D" parent_id_path=PackedInt32Array(731682081) index="0" unique_id=394661130]
+material = SubResource("ShaderMaterial_ce77u")
+position = Vector2(0, -9)
+rotation = -0.7853982
 sprite_frames = SubResource("SpriteFrames_rfma4")
+offset = Vector2(5, -5)
+
+[node name="CollisionShape2D" parent="PlayerDetector" parent_id_path=PackedInt32Array(700877036) index="0" unique_id=1806834000]
+position = Vector2(-17, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_l6cgb")
+
+[node name="AnimationPlayer" parent="." index="2" unique_id=41626454]
+libraries/ = SubResource("AnimationLibrary_e7smj")
