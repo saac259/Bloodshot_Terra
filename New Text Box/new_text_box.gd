@@ -17,6 +17,8 @@ var gave_answer: bool = false
 var finished_typing: bool = false
 var tween = null
 
+var in_use: bool = false
+
 signal _clicked_text_box
 signal _gave_answer
 signal finished_reading
@@ -40,6 +42,7 @@ func _ready() -> void:
 func display_text_array(text_array: Array) -> void:
 	self.show()
 	click_area.input_pickable = true
+	in_use = true
 	yes_button.hide()
 	no_button.hide()
 	for text in text_array:
@@ -57,11 +60,13 @@ func display_text_array(text_array: Array) -> void:
 	emit_signal("finished_reading")
 	rich_text_label.text = ""
 	self.hide()
+	in_use = false
 	click_area.input_pickable = false
 
 func ask_question(text: String) -> bool:
 	self.show()
 	click_area.input_pickable = true
+	in_use = true
 	current_text = text
 	rich_text_label.text = current_text
 	rich_text_label.visible_ratio = 0
@@ -75,6 +80,7 @@ func ask_question(text: String) -> bool:
 	await _gave_answer
 	rich_text_label.text = ""
 	self.hide()
+	in_use = false
 	click_area.input_pickable = false
 	return answer
 

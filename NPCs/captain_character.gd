@@ -21,8 +21,9 @@ func _process(_delta: float) -> void:
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			if not dialogue_exhausted:
-				await Game.text_box.display_text_array(all_dialogue[SavedData.current_chapter - 1])
-				dialogue_exhausted = true
-			if dialogue_exhausted:
-				await Game.text_box.display_text_array([exhausted_dialogue[SavedData.current_chapter - 1]])
+			if not Game.text_box.in_use:
+				if not dialogue_exhausted:
+					await Game.text_box.display_text_array(all_dialogue[SavedData.current_chapter - 1])
+					dialogue_exhausted = true
+				if dialogue_exhausted:
+					await Game.text_box.display_text_array([exhausted_dialogue[SavedData.current_chapter - 1]])
