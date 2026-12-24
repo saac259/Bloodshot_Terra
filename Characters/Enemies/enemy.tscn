@@ -62,6 +62,7 @@ script = ExtResource("2_o8ynm")
 tutorial_enemy = false
 boss_enemy = false
 possible_to_grapple = false
+has_direction_faces = false
 
 [node name="HurtParticles" type="GPUParticles2D" parent="." index="2" unique_id=197291628]
 emitting = false

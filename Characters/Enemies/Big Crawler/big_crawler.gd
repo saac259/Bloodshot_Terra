@@ -17,6 +17,7 @@ func _ready() -> void:
 	var __ = connect("tree_exited", Callable(get_parent(), "_on_enemy_killed"))
 
 func _process(_delta: float) -> void:
+	_update_direction()
 	if is_instance_valid(player):
 		distance_to_player = (player.position - global_position).length()
 		hitbox.knockback_direction = (player.position - global_position).normalized()
@@ -26,6 +27,18 @@ func _process(_delta: float) -> void:
 	var collision = get_last_slide_collision()
 	if collision:
 		crash(collision)
+
+func _update_direction() -> void:
+	if state_machine.state == state_machine.states.charging:
+		if mov_direction.y < 0:
+			animated_sprite.animation = "charging_alt"
+		else:
+			animated_sprite.animation = "charging"
+	elif state_machine.state == state_machine.states.hurt:
+		if mov_direction.y < 0:
+			animated_sprite.animation = "hurt_alt"
+		else:
+			animated_sprite.animation = "hurt"
 
 func crash(collision) -> void:
 	stunned = true
