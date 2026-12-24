@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bv55hhy4fo3xo"]
+
+[ext_resource type="PackedScene" uid="uid://b7q5cdpg0khsb" path="res://Weapons/weapon.tscn" id="1_chtyb"]
+[ext_resource type="Texture2D" uid="uid://dsjx7j3g21s4o" path="res://Art/my own art :thumbsup:/tools/smoke_grenade_shooter.png" id="2_l6cgb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ce77u"]
+atlas = ExtResource("2_l6cgb")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rfma4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ce77u")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="SmokeGrenadeLauncher" unique_id=1246912622 instance=ExtResource("1_chtyb")]
+ranged_weapon = true
+
+[node name="AnimatedSprite2D" parent="Node2D" parent_id_path=PackedInt32Array(731682081) index="0" unique_id=394661130]
+sprite_frames = SubResource("SpriteFrames_rfma4")

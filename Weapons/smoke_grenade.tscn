@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://voj3pwgbskpo"]
+
+[ext_resource type="PackedScene" uid="uid://bbmb0pq2lwdqv" path="res://Weapons/projectile.tscn" id="1_c1l2x"]
+[ext_resource type="Texture2D" uid="uid://dsjx7j3g21s4o" path="res://Art/my own art :thumbsup:/tools/smoke_grenade_shooter.png" id="2_fkq7y"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m2h3o"]
+resource_local_to_scene = true
+radius = 1.4142137
+height = 9.899496
+
+[node name="SmokeGrenade" unique_id=634864667 instance=ExtResource("1_c1l2x")]
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1150800905]
+shape = SubResource("CapsuleShape2D_m2h3o")
+
+[node name="Sprite2D" parent="." index="1" unique_id=253812254]
+texture = ExtResource("2_fkq7y")
+hframes = 5
+vframes = 1
+frame = 1
