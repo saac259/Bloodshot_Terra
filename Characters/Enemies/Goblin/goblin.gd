@@ -14,6 +14,27 @@ var distance_to_player: float
 @onready var attack_timer: Timer = get_node("AttackTimer")
 @onready var aim_raycast: RayCast2D = get_node("AimRayCast")
 
+func _process(delta: float) -> void:
+	_update_direction()
+	
+func _update_direction() -> void:
+	if not tutorial_enemy:
+		if state_machine.state == state_machine.states.move:
+			if mov_direction.y < 0:
+				animated_sprite.animation = "move_alt"
+			else:
+				animated_sprite.animation = "move"
+		elif state_machine.state == state_machine.states.idle:
+			if mov_direction.y < 0:
+				animated_sprite.animation = "idle_alt"
+			else:
+				animated_sprite.animation = "idle"
+		elif state_machine.state == state_machine.states.hurt:
+			if mov_direction.y < 0:
+				animated_sprite.animation = "hurt_alt"
+			else:
+				animated_sprite.animation = "hurt"
+	
 func _on_path_timer_timeout() -> void:
 	if is_instance_valid(player) and not stunned:
 		distance_to_player = (player.position - global_position).length()
