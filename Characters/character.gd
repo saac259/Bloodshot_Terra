@@ -25,6 +25,8 @@ signal hp_changed(new_hp)
 
 var mov_direction: Vector2 = Vector2.ZERO
 
+var speed_multiplier = 1.0
+
 func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	velocity = lerp(velocity, Vector2.ZERO, FRICTION)
@@ -32,7 +34,7 @@ func _physics_process(_delta: float) -> void:
 func move() -> void:
 	mov_direction = mov_direction.normalized()
 	velocity += mov_direction * acceleration
-	velocity = velocity.limit_length(max_speed)
+	velocity = velocity.limit_length(max_speed * speed_multiplier)
 
 func take_damage(dam: int, dir: Vector2, force: int) -> void:
 	if state_machine.state != state_machine.states.hurt and state_machine.state != state_machine.states.dead:

@@ -61,3 +61,6 @@ func _on_grapple_area_input_event(_viewport: Node, event: InputEvent, _shape_idx
 					print(Game.player.grapple_selected_enemy)
 					Game.player.grapple_successful = true
 					print("clicked for grapple")
+					
+func get_smoked() -> void:
+	speed_multiplier = 0.5
