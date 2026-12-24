@@ -129,5 +129,8 @@ func _on_player_detector_body_entered(_body: CharacterBody2D) -> void:
 		SceneTransistor.start_transition_to("res://game.tscn")
 	elif end_room:
 		_close_entrance()
+	elif boss_room:
+		await Game.boss_crystal.boss_crystal_picked_up
+		_open_doors()
 	else:
 		_open_doors()

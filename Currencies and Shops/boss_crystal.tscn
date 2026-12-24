@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://virgehy134qx"]
+
+[ext_resource type="PackedScene" uid="uid://csfj2cuhci5fu" path="res://Currencies and Shops/currency.tscn" id="1_kh20l"]
+
+[node name="BossCrystal" unique_id=1673852811 instance=ExtResource("1_kh20l")]
+boss_crystal = true

@@ -4,6 +4,8 @@ extends Area2D
 
 @export var opul: bool = false
 @export var anima: bool = false
+@export var boss_crystal: bool = false
+
 @export var acceleration: int = 2
 @export var max_speed: int = 10
 
@@ -13,6 +15,11 @@ var follow_player: bool = false
 var direction: Vector2 = Vector2.ZERO
 var speed: int = 0
 
+signal boss_crystal_picked_up
+
+func _ready() -> void:
+	Game.boss_crystal = self
+
 func _on_body_entered(body: CharacterBody2D) -> void:
 	if body == Game.player:
 		collision_shape.set_deferred("disabled", true)
@@ -20,6 +27,9 @@ func _on_body_entered(body: CharacterBody2D) -> void:
 			SavedData.per_run_currency += 1
 		elif anima:
 			SavedData.per_save_currency += 1
+		elif boss_crystal:
+			SavedData.boss_crystal += 1
+			emit_signal("boss_crystal_picked_up")
 		self.queue_free()
 		
 func _physics_process(_delta: float) -> void:

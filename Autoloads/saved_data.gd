@@ -19,6 +19,7 @@ var equipped_weapon_index: int = 0
 
 var per_run_currency: int = 0
 var per_save_currency: int = 0
+var boss_crystal: int = 0
 
 var health_upgrade: int = 0
 var speed_upgrade: int = 0
@@ -38,6 +39,7 @@ func reset_data() -> void:
 	
 func fetch_data() -> void:
 	per_save_currency = SaveFile.get_currency()
+	boss_crystal = SaveFile.get_boss_crystals()
 	#add any new fetching things here, like upgrades and stuff
 	SaveFile.fetch_permanent_upgrades()
 	SaveFile.fetch_safe_area()

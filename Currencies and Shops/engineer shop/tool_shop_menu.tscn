@@ -112,16 +112,15 @@ anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -58.0
-offset_top = 4.0
+offset_top = 8.0
 offset_right = -4.0
-offset_bottom = 27.0
+offset_bottom = 31.0
 grow_horizontal = 0
 text = "1234"
 script = ExtResource("7_kx6ea")
 
 [node name="AnimaSprite" type="Sprite2D" parent="PerSaveCurrencyLabel" unique_id=720606477]
-position = Vector2(-6, 8)
-scale = Vector2(0.5, 0.5)
+position = Vector2(-8, 8)
 texture = ExtResource("8_a3age")
 
 [connection signal="pressed" from="CenterContainer/HBoxContainer/VBoxContainer/Crossbow" to="." method="_on_crossbow_pressed"]

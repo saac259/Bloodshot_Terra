@@ -14,6 +14,7 @@ const CHAPTER_KEY = "completed_chapter"
 
 const CURRENCY_SECTION = "Currency"
 const CURRENCY_KEY = "per_save_currency"
+const BOSS_CRYSTAL_KEY = "boss_crystals"
 
 const UPGRADE_SECTION = "Upgrades"
 const HEALTH_KEY = "health_upgrade"
@@ -45,6 +46,7 @@ func save_currency() -> void:
 	var config = ConfigFile.new()
 	config.load(SAVE_PATH)
 	config.set_value(CURRENCY_SECTION, CURRENCY_KEY, SavedData.per_save_currency)
+	config.set_value(CURRENCY_SECTION, BOSS_CRYSTAL_KEY, SavedData.boss_crystal)
 	config.save(SAVE_PATH)
 
 func get_currency() -> int:
@@ -53,6 +55,13 @@ func get_currency() -> int:
 	if config.load(SAVE_PATH) != OK:
 		return 0
 	return config.get_value(CURRENCY_SECTION, CURRENCY_KEY, 0)
+	
+func get_boss_crystals() -> int:
+	var config = ConfigFile.new()
+	config.load(SAVE_PATH)
+	if config.load(SAVE_PATH) != OK:
+		return 0
+	return config.get_value(CURRENCY_SECTION, BOSS_CRYSTAL_KEY, 0)
 
 func save_permanent_upgrades() -> void:
 	var config = ConfigFile.new()
