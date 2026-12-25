@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var animation_player: AnimationPlayer = get_node("AnimationPlayer")
 @onready var click_area: Area2D = get_node("Area2D")
 
 var dialogue_exhausted: bool = false
@@ -13,6 +14,9 @@ var chapter_6_dialogue: Array = ["Some of our soldiers arrested that historian g
 var chapter_7_dialogue: Array = ["So. The red King is dead. Upper command has gone silent.", "They haven't given any info about that historian girl.", "My prison guard friends say she was arrested for treason.", "I don't think she'd ever do that...", "This whole thing has me feeling uneasy."]
 var all_dialogue: Array = [chapter_1_dialogue, chapter_2_dialogue, chapter_3_dialogue, chapter_4_dialogue, chapter_5_dialogue, chapter_6_dialogue, chapter_7_dialogue]
 var exhausted_dialogue: Array = ["Go now, leave me alone.", "Get some info out of them if you can.", "We want them on our side if possible.", "Use any means necessary.", "Save your strongest tools for her.", "Perhaps he has info on who maintains it.", "I suppose there's nothing to do but use that final Boss Crystal..."]
+
+func _ready() -> void:
+	animation_player.play("idle")
 
 func _process(_delta: float) -> void:
 	self.show()
