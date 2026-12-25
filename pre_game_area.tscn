@@ -62,11 +62,6 @@ position = Vector2(240, 234)
 [node name="UpgradeStation" parent="." unique_id=1677491189 instance=ExtResource("15_t0fin")]
 position = Vector2(48, 88)
 
-[node name="RobotPlayer" parent="." unique_id=628148740 instance=ExtResource("10_bwc2p")]
-position = Vector2(223, 252)
-attack_allowed = false
-abilities_allowed = false
-
 [node name="EngineerCharacter" parent="." unique_id=322231290 instance=ExtResource("11_bwc2p")]
 position = Vector2(62, 129)
 
@@ -76,3 +71,8 @@ scale = Vector2(-1, 1)
 
 [node name="CaptainCharacter" parent="." unique_id=1249778134 instance=ExtResource("14_sjyxd")]
 position = Vector2(426, 160)
+
+[node name="RobotPlayer" parent="." unique_id=628148740 instance=ExtResource("10_bwc2p")]
+position = Vector2(223, 252)
+attack_allowed = false
+abilities_allowed = false

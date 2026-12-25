@@ -1,9 +1,9 @@
-extends Node2D
+extends CharacterBody2D
 
 @onready var animation_player: AnimationPlayer = get_node("AnimationPlayer")
-@onready var click_area: Area2D = get_node("Area2D")
 
 var dialogue_exhausted: bool = false
+var player_inside: bool = false
 
 var chapter_1_dialogue: Array = ["Don't bother me. I'm very busy.", "I'm a historian. Very important job, or it used to be.", "They never issue us those history books... I might have to write one."]
 var chapter_2_dialogue: Array = ["You've been outside. Found anything useful?", "I need artifacts to understand the past.", "But upper command never gives any, so I'll be relying on you for info.", "If you find anything, that would be great."]
@@ -19,14 +19,22 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if SavedData.current_chapter > 5:
 		self.hide()
-		click_area.input_pickable = false
 	else:
 		self.show()
-		click_area.input_pickable = true
+		
+func _on_nearby_area_body_entered(body: Node2D) -> void:
+	if body == Game.player:
+		player_inside = true
+
+func _on_nearby_area_body_exited(body: Node2D) -> void:
+	if body == Game.player:
+		player_inside = false
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if SavedData.current_chapter > 5:
+		return
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed and player_inside:
 			if not Game.text_box.in_use:
 				if not dialogue_exhausted:
 					await Game.text_box.display_text_array(all_dialogue[SavedData.current_chapter - 1])

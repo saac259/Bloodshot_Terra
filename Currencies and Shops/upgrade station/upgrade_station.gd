@@ -35,6 +35,8 @@ func play_upgrade_cutscene() -> void:
 func move_player_to_marker() -> void:
 	Game.player.movement_allowed = false
 	Game.player.collision_shape.disabled = true
+	Game.player.mov_direction = Vector2.ZERO
+	Game.player.velocity = Vector2.ZERO
 	var tween = create_tween()
 	tween.tween_property(Game.player, "global_position", player_move_marker.global_position, 0.5)
 	await tween.finished
