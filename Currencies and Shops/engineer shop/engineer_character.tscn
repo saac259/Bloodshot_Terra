@@ -134,7 +134,13 @@ _data = {
 radius = 15.0
 height = 44.0
 
-[node name="EngineerCharacter" type="Node2D" unique_id=322231290]
+[sub_resource type="CircleShape2D" id="CircleShape2D_pxoqp"]
+radius = 35.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mexhj"]
+size = Vector2(32, 44)
+
+[node name="EngineerCharacter" type="CharacterBody2D" unique_id=1582387763]
 script = ExtResource("1_pxoqp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=655659824]
@@ -143,10 +149,24 @@ sprite_frames = SubResource("SpriteFrames_ntky1")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=81001230]
 libraries/ = SubResource("AnimationLibrary_ywfwl")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1133533974]
+[node name="ClickArea" type="Area2D" parent="." unique_id=1133533974]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=769496550]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea" unique_id=769496550]
 position = Vector2(0, 7)
 shape = SubResource("CapsuleShape2D_1bqsb")
 
-[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[node name="NearbyArea" type="Area2D" parent="." unique_id=421147179]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NearbyArea" unique_id=1752726564]
+position = Vector2(0, 7)
+shape = SubResource("CircleShape2D_pxoqp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=660079184]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_mexhj")
+
+[connection signal="input_event" from="ClickArea" to="." method="_on_area_2d_input_event"]
+[connection signal="body_entered" from="NearbyArea" to="." method="_on_nearby_area_body_entered"]
+[connection signal="body_exited" from="NearbyArea" to="." method="_on_nearby_area_body_exited"]
