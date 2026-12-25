@@ -1757,6 +1757,7 @@ script = ExtResource("3_41ay4")
 [node name="AnimatedSprite2D" parent="." index="1" unique_id=80329547]
 sprite_frames = SubResource("SpriteFrames_yg8ko")
 animation = &"shielding"
+frame = 8
 
 [node name="SwingHitbox" type="Area2D" parent="AnimatedSprite2D" index="0" unique_id=467470331]
 collision_layer = 0

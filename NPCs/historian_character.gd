@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var animation_player: AnimationPlayer = get_node("AnimationPlayer")
 @onready var click_area: Area2D = get_node("Area2D")
 
 var dialogue_exhausted: bool = false
@@ -11,6 +12,9 @@ var chapter_4_dialogue: Array = ["So far I've deciphered some parts of these art
 var chapter_5_dialogue: Array = ["Some of these artifacts have graffiti cursing the Blue tribe...", "I can't really make it out, but it talks about experiments.", "Perhaps those experiments were disliked by the public?", "I should have enough info for a history book soon..."]
 var all_dialogue: Array = [chapter_1_dialogue, chapter_2_dialogue, chapter_3_dialogue, chapter_4_dialogue, chapter_5_dialogue]
 var exhausted_dialogue: Array = ["Writing a history book... ...I'll need artifacts...", "I doubt upper command would give us anything useful.", "The tribes were once in harmony... ...what broke it?", "Surely it couldn't have been that egregious...", "When it is complete, I'll give everyone a copy."]
+
+func _ready() -> void:
+	animation_player.play("idle")
 
 func _process(_delta: float) -> void:
 	if SavedData.current_chapter > 5:
