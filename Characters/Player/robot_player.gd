@@ -144,6 +144,11 @@ func take_damage(dam: int, dir: Vector2, force: int) -> void:
 				state_machine.set_state(state_machine.states.dead)
 				velocity += dir * force * 1.5
 
+func steal_health(amount: int) -> void:
+	if hp + amount <= SavedData.max_hp:
+		SavedData.hp += amount
+		Game.player.hp += amount
+
 func hp_drain(amount: int) -> void:
 	if not SavedData.doing_tutorial:
 		_spawn_hit_effect() 

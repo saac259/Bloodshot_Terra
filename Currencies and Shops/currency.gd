@@ -18,7 +18,9 @@ var speed: int = 0
 signal boss_crystal_picked_up
 
 func _ready() -> void:
-	Game.boss_crystal = self
+	if boss_crystal:
+		Game.boss_crystal = self
+		print("assigned boss crystal to self")
 
 func _on_body_entered(body: CharacterBody2D) -> void:
 	if body == Game.player:
@@ -28,6 +30,7 @@ func _on_body_entered(body: CharacterBody2D) -> void:
 		elif anima:
 			SavedData.per_save_currency += 1
 		elif boss_crystal:
+			print("boss crystal picked up")
 			SavedData.boss_crystal += 1
 			emit_signal("boss_crystal_picked_up")
 		self.queue_free()

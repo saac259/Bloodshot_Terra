@@ -4,6 +4,7 @@ class_name Character
 const HIT_EFFECT_SCENE: PackedScene = preload("res://Characters/hit_effect.tscn")
 const anima_scene: PackedScene = preload("res://Currencies and Shops/anima_currency.tscn")
 const opul_scene: PackedScene = preload("res://Currencies and Shops/opul_currency.tscn")
+const boss_crystal_scene: PackedScene = preload("res://Currencies and Shops/boss_crystal.tscn")
 
 @export var invincible: bool = false
 
@@ -42,8 +43,7 @@ func take_damage(dam: int, dir: Vector2, force: int) -> void:
 		self.hp -= dam
 		if self.invincible:
 			self.hp += dam
-		SavedData.hp += 1
-		Game.player.hp += 1
+		Game.player.steal_health(1)
 		if hp > 0:
 			state_machine.set_state(state_machine.states.hurt)
 			if knockback:
@@ -72,3 +72,10 @@ func drop_crystals() -> void:
 		anima.position = self.global_position
 		anima.launch()
 		get_tree().current_scene.add_child.call_deferred(anima)
+
+func drop_boss_crystal() -> void:
+	var boss_crystal = boss_crystal_scene.instantiate()
+	boss_crystal.global_position = self.global_position
+	boss_crystal.launch()
+	get_tree().current_scene.add_child.call_deferred(boss_crystal)
+	print("boss crystal should be spawned")

@@ -1,6 +1,16 @@
 [gd_scene format=3 uid="uid://virgehy134qx"]
 
 [ext_resource type="PackedScene" uid="uid://csfj2cuhci5fu" path="res://Currencies and Shops/currency.tscn" id="1_kh20l"]
+[ext_resource type="Texture2D" uid="uid://h31iv8r53s8o" path="res://Art/my own art :thumbsup:/currency + shops/boss_crystal_dropped.png" id="2_k5nh0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5v44i"]
+radius = 8.062258
 
 [node name="BossCrystal" unique_id=1673852811 instance=ExtResource("1_kh20l")]
 boss_crystal = true
+
+[node name="Sprite2D" parent="." index="0" unique_id=1440497355]
+texture = ExtResource("2_k5nh0")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1052475748]
+shape = SubResource("CircleShape2D_5v44i")

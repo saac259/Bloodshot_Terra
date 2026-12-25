@@ -28,6 +28,8 @@ func play_upgrade_cutscene() -> void:
 	Game.player.hide()
 	animation_player.play("initialise_upgrade_station")
 	await animation_player.animation_finished
+	animation_player.play("crystal_break")
+	await animation_player.animation_finished
 	SceneTransistor.start_transition_to("res://Currencies and Shops/engineer shop/boss_crystal_upgrade_menu.tscn")
 	
 func move_player_to_marker() -> void:
