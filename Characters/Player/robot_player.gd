@@ -8,6 +8,7 @@ const FRICTION: float = 0.15
 const red_speed: int = 120
 const blue_speed: int = 100
 var mov_direction: Vector2 = Vector2.ZERO
+@onready var collision_shape: CollisionShape2D = get_node("CollisionShape2D")
 
 #health variables
 @export var max_hp: int

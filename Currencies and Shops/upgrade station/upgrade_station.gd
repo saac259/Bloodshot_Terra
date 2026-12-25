@@ -20,9 +20,15 @@ func _on_nearby_area_body_exited(body: Node2D) -> void:
 		player_inside = false
 
 func play_upgrade_cutscene() -> void:
-	move_player_to_marker()
-	animation_player.play("initialise upgrade station")
+	await move_player_to_marker()
+	Game.player.hide()
+	animation_player.play("initialise_upgrade_station")
+	await animation_player.animation_finished
+	SceneTransistor.start_transition_to("res://Currencies and Shops/engineer shop/engineer_shop_menu.tscn")
 	
 func move_player_to_marker() -> void:
+	Game.player.movement_allowed = false
+	Game.player.collision_shape.disabled = true
 	var tween = create_tween()
-	tween.tween_property(Game.player, "position", player_move_marker.position, 0.5)
+	tween.tween_property(Game.player, "global_position", player_move_marker.global_position, 0.5)
+	await tween.finished

@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://cb6cdn2v1qfx5" path="res://New Text Box/new_text_box.tscn" id="12_2il65"]
 [ext_resource type="PackedScene" uid="uid://lpkqe1ej28ot" path="res://NPCs/historian_character.tscn" id="13_p0vcy"]
 [ext_resource type="PackedScene" uid="uid://xgeug7psn5sd" path="res://NPCs/captain_character.tscn" id="14_sjyxd"]
+[ext_resource type="PackedScene" uid="uid://drfx6wl3e0q6r" path="res://Currencies and Shops/upgrade station/upgrade_station.tscn" id="15_t0fin"]
 
 [node name="preGameArea" type="Node2D" unique_id=85506240]
 script = ExtResource("1_7rr80")
@@ -72,3 +73,6 @@ scale = Vector2(-1, 1)
 
 [node name="CaptainCharacter" parent="." unique_id=1249778134 instance=ExtResource("14_sjyxd")]
 position = Vector2(192, 105)
+
+[node name="UpgradeStation" parent="." unique_id=1677491189 instance=ExtResource("15_t0fin")]
+position = Vector2(48, 88)
