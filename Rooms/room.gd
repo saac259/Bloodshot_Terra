@@ -121,14 +121,18 @@ func _spawn_enemies() -> void:
 			spawn_explosion.position = enemy_position.position
 			call_deferred("add_child", spawn_explosion)
 
-func _on_player_detector_body_entered(_body: CharacterBody2D) -> void:
-	player_detector.queue_free()
-	if num_enemies > 0:
-		_close_entrance()
-		_spawn_enemies()
-	elif lab_room and SavedData.current_chapter < 7 and SavedData.times_upgraded == SavedData.current_chapter - 1:
-		SceneTransistor.start_transition_to("res://game.tscn")
-	elif end_room:
-		_close_entrance()
-	else:
-		_open_doors()
+func _on_player_detector_body_entered(body: Node2D) -> void:
+	if body == Game.player:
+		player_detector.queue_free()
+		if num_enemies > 0:
+			_close_entrance()
+			_spawn_enemies()
+		elif lab_room:
+			if SavedData.times_upgraded == SavedData.current_chapter - 1:
+				_open_doors()
+			else:
+				return
+		elif end_room:
+			_close_entrance()
+		else:
+			_open_doors()

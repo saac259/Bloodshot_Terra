@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dtg84lw1di3f7"]
+
+[ext_resource type="Script" uid="uid://o8frulep0ifj" path="res://Rooms/move_to_game_area.gd" id="1_b3nmt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_thutw"]
+size = Vector2(32, 64)
+
+[node name="MoveToGameArea" type="Area2D" unique_id=12160524]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_b3nmt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1711389381]
+shape = SubResource("RectangleShape2D_thutw")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
