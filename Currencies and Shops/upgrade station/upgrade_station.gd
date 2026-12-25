@@ -8,7 +8,10 @@ var player_inside: bool = false
 func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed and player_inside:
-			if SavedData.times_upgraded == SavedData.current_chapter - 1:
+			print(SavedData.current_chapter)
+			print(SavedData.times_upgraded)
+			print(SavedData.boss_crystal)
+			if SavedData.current_chapter != 1 and SavedData.times_upgraded == SavedData.current_chapter - 2 and SavedData.boss_crystal >= 1:
 				play_upgrade_cutscene()
 
 func _on_nearby_area_body_entered(body: Node2D) -> void:
@@ -25,7 +28,7 @@ func play_upgrade_cutscene() -> void:
 	Game.player.hide()
 	animation_player.play("initialise_upgrade_station")
 	await animation_player.animation_finished
-	SceneTransistor.start_transition_to("res://Currencies and Shops/engineer shop/engineer_shop_menu.tscn")
+	SceneTransistor.start_transition_to("res://Currencies and Shops/engineer shop/boss_crystal_upgrade_menu.tscn")
 	
 func move_player_to_marker() -> void:
 	Game.player.movement_allowed = false

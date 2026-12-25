@@ -11,29 +11,33 @@ size = Vector2(128, 128)
 [node name="BossCrystalUpgradeMenu" type="Node2D" unique_id=1159801255]
 script = ExtResource("1_up1au")
 
-[node name="Strength" type="Sprite2D" parent="." unique_id=91870945]
+[node name="Health" type="Sprite2D" parent="." unique_id=497845755]
 position = Vector2(96, 136)
+texture = ExtResource("2_8slpl")
+
+[node name="HealthArea2D" type="Area2D" parent="Health" unique_id=387479427]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Health/HealthArea2D" unique_id=1197925720]
+shape = SubResource("RectangleShape2D_thutw")
+
+[node name="Strength" type="Sprite2D" parent="." unique_id=91870945]
+position = Vector2(240, 136)
 texture = ExtResource("6_u4571")
 
-[node name="Area2D" type="Area2D" parent="Strength" unique_id=1779058185]
+[node name="StrengthArea2D" type="Area2D" parent="Strength" unique_id=1779058185]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Strength/Area2D" unique_id=770594795]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Strength/StrengthArea2D" unique_id=770594795]
 shape = SubResource("RectangleShape2D_thutw")
 
 [node name="Speed" type="Sprite2D" parent="." unique_id=169791866]
 position = Vector2(384, 136)
 texture = ExtResource("4_py23o")
 
-[node name="Area2D" type="Area2D" parent="Speed" unique_id=582253404]
+[node name="SpeedArea2D" type="Area2D" parent="Speed" unique_id=582253404]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Speed/Area2D" unique_id=1901844866]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Speed/SpeedArea2D" unique_id=1901844866]
 shape = SubResource("RectangleShape2D_thutw")
 
-[node name="Health" type="Sprite2D" parent="." unique_id=497845755]
-position = Vector2(240, 136)
-texture = ExtResource("2_8slpl")
-
-[node name="Area2D" type="Area2D" parent="Health" unique_id=387479427]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Health/Area2D" unique_id=1197925720]
-shape = SubResource("RectangleShape2D_thutw")
+[connection signal="input_event" from="Health/HealthArea2D" to="." method="_on_health_area_2d_input_event"]
+[connection signal="input_event" from="Strength/StrengthArea2D" to="." method="_on_strength_area_2d_input_event"]
+[connection signal="input_event" from="Speed/SpeedArea2D" to="." method="_on_speed_area_2d_input_event"]
