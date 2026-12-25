@@ -8,7 +8,8 @@ var player_inside: bool = false
 func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed and player_inside:
-			play_upgrade_cutscene()
+			if SavedData.times_upgraded == SavedData.current_chapter - 1:
+				play_upgrade_cutscene()
 
 func _on_nearby_area_body_entered(body: Node2D) -> void:
 	if body == Game.player:

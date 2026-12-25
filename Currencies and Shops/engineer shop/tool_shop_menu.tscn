@@ -83,19 +83,6 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_j8so6")
 icon = ExtResource("5_wwp75")
 icon_alignment = 1
 
-[node name="Swap" type="Button" parent="." unique_id=1835387650]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -224.0
-offset_top = -30.0
-grow_horizontal = 0
-grow_vertical = 0
-text = "Buy System Upgrades"
-
 [node name="Exit" type="Button" parent="." unique_id=1146710405]
 layout_mode = 1
 anchors_preset = 2
@@ -125,5 +112,4 @@ texture = ExtResource("8_a3age")
 
 [connection signal="pressed" from="CenterContainer/HBoxContainer/VBoxContainer/Crossbow" to="." method="_on_crossbow_pressed"]
 [connection signal="pressed" from="CenterContainer/HBoxContainer/VBoxContainer2/SafetyBeacon" to="." method="_on_safety_beacon_pressed"]
-[connection signal="pressed" from="Swap" to="." method="_on_swap_pressed"]
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]

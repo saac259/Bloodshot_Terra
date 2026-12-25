@@ -15,13 +15,6 @@ func _on_safety_beacon_pressed() -> void:
 		SavedData.per_save_currency -= 50
 		purchased_items.append(beacon)
 
-func _on_swap_pressed() -> void:
-	SaveFile.save_tools(purchased_items)
-	SaveFile.save_currency()
-	SavedData.reset_data()
-	SavedData.fetch_data()
-	SceneTransistor.start_transition_to("res://Currencies and Shops/engineer shop/engineer_shop_menu.tscn")
-
 func _on_exit_pressed() -> void:
 	SaveFile.save_tools(purchased_items)
 	SaveFile.save_currency()

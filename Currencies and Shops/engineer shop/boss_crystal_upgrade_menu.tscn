@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bmsi62v4ybqux"]
+
+[ext_resource type="Script" uid="uid://byilad3dptsbn" path="res://Currencies and Shops/engineer shop/boss_crystal_upgrade_menu.gd" id="1_up1au"]
+[ext_resource type="Texture2D" uid="uid://di2i6ga64elvb" path="res://Art/my own art :thumbsup:/currency + shops/upgrade plates/upgrade_plate_health.png" id="2_8slpl"]
+[ext_resource type="Texture2D" uid="uid://c6umcw6aik84s" path="res://Art/my own art :thumbsup:/currency + shops/upgrade plates/upgrade_plate_speed.png" id="4_py23o"]
+[ext_resource type="Texture2D" uid="uid://b8rts6opsn1j8" path="res://Art/my own art :thumbsup:/currency + shops/upgrade plates/upgrade_plate_strength.png" id="6_u4571"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_thutw"]
+size = Vector2(128, 128)
+
+[node name="BossCrystalUpgradeMenu" type="Node2D" unique_id=1159801255]
+script = ExtResource("1_up1au")
+
+[node name="Strength" type="Sprite2D" parent="." unique_id=91870945]
+position = Vector2(96, 136)
+texture = ExtResource("6_u4571")
+
+[node name="Area2D" type="Area2D" parent="Strength" unique_id=1779058185]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Strength/Area2D" unique_id=770594795]
+shape = SubResource("RectangleShape2D_thutw")
+
+[node name="Speed" type="Sprite2D" parent="." unique_id=169791866]
+position = Vector2(384, 136)
+texture = ExtResource("4_py23o")
+
+[node name="Area2D" type="Area2D" parent="Speed" unique_id=582253404]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Speed/Area2D" unique_id=1901844866]
+shape = SubResource("RectangleShape2D_thutw")
+
+[node name="Health" type="Sprite2D" parent="." unique_id=497845755]
+position = Vector2(240, 136)
+texture = ExtResource("2_8slpl")
+
+[node name="Area2D" type="Area2D" parent="Health" unique_id=387479427]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Health/Area2D" unique_id=1197925720]
+shape = SubResource("RectangleShape2D_thutw")

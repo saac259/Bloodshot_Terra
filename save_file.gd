@@ -20,6 +20,7 @@ const UPGRADE_SECTION = "Upgrades"
 const HEALTH_KEY = "health_upgrade"
 const SPEED_KEY = "speed_upgrade"
 const DAMAGE_KEY = "damage_upgrade"
+const UPGRADE_AMOUNT_KEY = "times_upgraded"
 
 const TOOL_SECTION = "Tools"
 const TOOL_ARRAY_KEY = "tool_array"
@@ -69,6 +70,7 @@ func save_permanent_upgrades() -> void:
 	config.set_value(UPGRADE_SECTION, HEALTH_KEY, SavedData.health_upgrade)
 	config.set_value(UPGRADE_SECTION, SPEED_KEY, SavedData.speed_upgrade)
 	config.set_value(UPGRADE_SECTION, DAMAGE_KEY, SavedData.damage_upgrade)
+	config.set_value(UPGRADE_SECTION, UPGRADE_AMOUNT_KEY, SavedData.times_upgraded)
 	config.save(SAVE_PATH)
 
 func fetch_permanent_upgrades() -> void:
@@ -79,6 +81,7 @@ func fetch_permanent_upgrades() -> void:
 	SavedData.health_upgrade = config.get_value(UPGRADE_SECTION, HEALTH_KEY, 0)
 	SavedData.speed_upgrade = config.get_value(UPGRADE_SECTION, SPEED_KEY, 0)
 	SavedData.damage_upgrade = config.get_value(UPGRADE_SECTION, DAMAGE_KEY, 0)
+	SavedData.times_upgraded = config.get_value(UPGRADE_SECTION, UPGRADE_AMOUNT_KEY, 0)
 
 func save_safe_area() -> void:
 	SavedData.safety_floor = SavedData.num_floor

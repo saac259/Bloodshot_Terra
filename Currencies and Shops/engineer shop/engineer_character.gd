@@ -13,4 +13,4 @@ func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			if not Game.text_box.in_use:
 				await Game.text_box.display_text_array([filler_dialogue[SavedData.current_chapter - 1], "I can make you some tools, it'll just cost some Animas.", "They'll be very helpful during combat."])
-				SceneTransistor.start_transition_to("res://Currencies and Shops/engineer shop/engineer_shop_menu.tscn")
+				SceneTransistor.start_transition_to("res://Currencies and Shops/engineer shop/tool_shop_menu.tscn")
