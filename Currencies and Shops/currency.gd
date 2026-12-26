@@ -22,7 +22,7 @@ func _ready() -> void:
 		Game.boss_crystal = self
 		print("assigned boss crystal to self")
 
-func _on_body_entered(body: CharacterBody2D) -> void:
+func _on_body_entered(body: Node2D) -> void:
 	if body == Game.player:
 		collision_shape.set_deferred("disabled", true)
 		if opul:
