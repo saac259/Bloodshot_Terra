@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://b53hip72a4qoy"]
 
 [ext_resource type="Script" uid="uid://coifhpgo5hsxx" path="res://Currencies and Shops/engineer shop/tool_shop_menu.gd" id="1_wwp75"]
+[ext_resource type="Texture2D" uid="uid://b47dwgr8n6bl1" path="res://Art/my own art :thumbsup:/currency + shops/upgrade plates/purchase_plate_grenade_launcher.png" id="2_8me8g"]
 [ext_resource type="Texture2D" uid="uid://drshnkf0i5l0b" path="res://Art/my own art :thumbsup:/currency + shops/upgrade plates/purchase_plate_crossbow.png" id="2_aswyf"]
+[ext_resource type="Texture2D" uid="uid://41n6ynxoi4nh" path="res://Art/my own art :thumbsup:/currency + shops/upgrade plates/purchase_button_grenade_launcher.png" id="3_5kl43"]
 [ext_resource type="Texture2D" uid="uid://bf4jjbi44gjxe" path="res://Art/my own art :thumbsup:/currency + shops/upgrade plates/purchase_button_crossbow.png" id="3_nyhno"]
 [ext_resource type="Texture2D" uid="uid://cgqorvp2d1vj5" path="res://Art/my own art :thumbsup:/currency + shops/upgrade plates/purchase_plate_safety_beacon.png" id="4_nyhno"]
 [ext_resource type="Texture2D" uid="uid://c47f083bxyhsa" path="res://Art/my own art :thumbsup:/currency + shops/upgrade plates/purchase_button_safety_beacon.png" id="5_wwp75"]
@@ -49,14 +51,31 @@ grow_vertical = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=1117386402]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=577742664]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=628130670]
 layout_mode = 2
 
-[node name="Sprite2D" type="Sprite2D" parent="CenterContainer/HBoxContainer/VBoxContainer" unique_id=804014780]
+[node name="Sprite2D" type="Sprite2D" parent="CenterContainer/HBoxContainer/VBoxContainer" unique_id=1922820548]
+position = Vector2(64, -64)
+texture = ExtResource("2_8me8g")
+
+[node name="SGLauncher" type="Button" parent="CenterContainer/HBoxContainer/VBoxContainer" unique_id=1389500252]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rnmbo")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_kx6ea")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_a3age")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ou1wd")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cn1o0")
+icon = ExtResource("3_5kl43")
+icon_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=577742664]
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="CenterContainer/HBoxContainer/VBoxContainer2" unique_id=804014780]
 position = Vector2(64, -64)
 texture = ExtResource("2_aswyf")
 
-[node name="Crossbow" type="Button" parent="CenterContainer/HBoxContainer/VBoxContainer" unique_id=1284785611]
+[node name="Crossbow" type="Button" parent="CenterContainer/HBoxContainer/VBoxContainer2" unique_id=1284785611]
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_rnmbo")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_kx6ea")
@@ -66,14 +85,14 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_cn1o0")
 icon = ExtResource("3_nyhno")
 icon_alignment = 1
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=955782523]
+[node name="VBoxContainer3" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=955782523]
 layout_mode = 2
 
-[node name="Sprite2D" type="Sprite2D" parent="CenterContainer/HBoxContainer/VBoxContainer2" unique_id=970026556]
+[node name="Sprite2D" type="Sprite2D" parent="CenterContainer/HBoxContainer/VBoxContainer3" unique_id=970026556]
 position = Vector2(64, -64)
 texture = ExtResource("4_nyhno")
 
-[node name="SafetyBeacon" type="Button" parent="CenterContainer/HBoxContainer/VBoxContainer2" unique_id=1191117084]
+[node name="SafetyBeacon" type="Button" parent="CenterContainer/HBoxContainer/VBoxContainer3" unique_id=1191117084]
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_wwp75")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_8me8g")
@@ -110,6 +129,7 @@ script = ExtResource("7_kx6ea")
 position = Vector2(-8, 8)
 texture = ExtResource("8_a3age")
 
-[connection signal="pressed" from="CenterContainer/HBoxContainer/VBoxContainer/Crossbow" to="." method="_on_crossbow_pressed"]
-[connection signal="pressed" from="CenterContainer/HBoxContainer/VBoxContainer2/SafetyBeacon" to="." method="_on_safety_beacon_pressed"]
+[connection signal="pressed" from="CenterContainer/HBoxContainer/VBoxContainer/SGLauncher" to="." method="_on_sg_launcher_pressed"]
+[connection signal="pressed" from="CenterContainer/HBoxContainer/VBoxContainer2/Crossbow" to="." method="_on_crossbow_pressed"]
+[connection signal="pressed" from="CenterContainer/HBoxContainer/VBoxContainer3/SafetyBeacon" to="." method="_on_safety_beacon_pressed"]
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]

@@ -15,6 +15,12 @@ func _on_safety_beacon_pressed() -> void:
 		SavedData.per_save_currency -= 50
 		purchased_items.append(beacon)
 
+func _on_sg_launcher_pressed() -> void:
+	var launcher = PreloadedScenes.smoke_grenade_launcher.resource_path
+	if SavedData.per_save_currency >= 10 and not purchased_items.has(launcher):
+		SavedData.per_save_currency -= 10
+		purchased_items.append(launcher)
+
 func _on_exit_pressed() -> void:
 	SaveFile.save_tools(purchased_items)
 	SaveFile.save_currency()
