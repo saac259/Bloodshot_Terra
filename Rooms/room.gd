@@ -19,18 +19,7 @@ var spawn_wave: int = 0
 
 var room_number: int = 0
 
-const SPAWN_EXPLOSION_SCENE: PackedScene = preload("res://Characters/Enemies/spawn_explosion.tscn")
-
-const ENEMY_SCENES: Dictionary = {
-	"FLYING_CREATURE": preload("res://Characters/Enemies/Flying Creature/flying_creature.tscn"),
-	"GOBLIN": preload("res://Characters/Enemies/Goblin/goblin.tscn"),
-	"CRAWLER": preload("res://Characters/Enemies/Crawler/crawler.tscn"),
-	"SPROUTER": preload("res://Characters/Enemies/Sprouter/sprouter.tscn"),
-	"LEECH": preload("res://Characters/Enemies/Leech/leech.tscn"),
-	"SLIME_BOSS": preload("res://Characters/Enemies/Bosses/slime_boss.tscn"),
-	"BIG_CRAWLER_MINIBOSS": preload("res://Characters/Enemies/Big Crawler/big_crawler.tscn"),
-	"MECH_BOSS": preload("res://Characters/Enemies/Bosses/broken_mech_boss.tscn")
-}
+const enemy_spawner_scene = preload("res://Rooms/enemy_spawner.tscn")
 
 var num_enemies: int
 var stunned_enemies: int
@@ -45,6 +34,11 @@ var valid_spawn_points: Array = []
 @onready var player_detector: Area2D = get_node("PlayerDetector")
 @onready var spawning_timer: Timer = get_node("SpawningTimer")
 @onready var spawn_area: Area2D = get_node("SpawnArea")
+
+const ENEMY_SCENES: Dictionary = {
+	"BIG_CRAWLER_MINIBOSS": preload("res://Characters/Enemies/Big Crawler/big_crawler.tscn"),
+	"MECH_BOSS": preload("res://Characters/Enemies/Bosses/broken_mech_boss.tscn")
+}
 
 func _ready() -> void:
 	if not tutorial_room:
@@ -72,6 +66,7 @@ func _on_enemy_killed() -> void:
 				if spawn_wave < 3:
 					spawning_timer.start()
 					await spawning_timer.timeout
+					_move_enemy_markers()
 					_spawn_enemies()
 				else:
 					Game.player.in_combat = false
@@ -103,6 +98,7 @@ func find_valid_spawn_points() -> void:
 					valid_spawn_points.append(point)
 
 func _move_enemy_markers() -> void:
+	randomize()
 	if valid_spawn_points.is_empty():
 		print("there's no valid spawn points")
 		return
@@ -112,49 +108,28 @@ func _move_enemy_markers() -> void:
 		enemy_position.global_position = random_point_pos
 		
 func _spawn_enemies() -> void:
-	_move_enemy_markers()
 	if spawn_wave < 3:
 		spawn_wave += 1
 		num_enemies = enemy_positions_container.get_child_count()
 		Game.player.in_combat = true
 		for enemy_position in enemy_positions_container.get_children():
-			var enemy: CharacterBody2D
+			var enemy: Node2D
 			if boss_room:
 				enemy = ENEMY_SCENES.MECH_BOSS.instantiate()
 				SavedData.in_boss_fight = true
 			elif miniboss_room:
 				enemy = ENEMY_SCENES.BIG_CRAWLER_MINIBOSS.instantiate()
 			else:
-				var random = randi() % 3
-				match SavedData.area:
-					0:
-						match random:
-							0: enemy = ENEMY_SCENES.FLYING_CREATURE.instantiate()
-							1: enemy = ENEMY_SCENES.GOBLIN.instantiate()
-							2: enemy = ENEMY_SCENES.LEECH.instantiate()
-					1:
-						match random:
-							0: enemy = ENEMY_SCENES.FLYING_CREATURE.instantiate()
-							1: enemy = ENEMY_SCENES.CRAWLER.instantiate()
-							2: enemy = ENEMY_SCENES.SPROUTER.instantiate()
-					2:
-						match random:
-							0: enemy = ENEMY_SCENES.FLYING_CREATURE.instantiate()
-							1: enemy = ENEMY_SCENES.GOBLIN.instantiate()
-							2: enemy = ENEMY_SCENES.CRAWLER.instantiate()
+				enemy = enemy_spawner_scene.instantiate()
 			add_child(enemy)
 			enemy.global_position = enemy_position.global_position
-			
-			
-			var spawn_explosion: AnimatedSprite2D = SPAWN_EXPLOSION_SCENE.instantiate()
-			add_child(spawn_explosion)
-			spawn_explosion.global_position = enemy_position.global_position
 			
 func _on_player_detector_body_entered(body: Node2D) -> void:
 	if body == Game.player:
 		player_detector.queue_free()
 		if num_enemies > 0:
 			_close_entrance()
+			_move_enemy_markers()
 			_spawn_enemies()
 		elif lab_room:
 			if SavedData.times_upgraded == SavedData.current_chapter - 1:
