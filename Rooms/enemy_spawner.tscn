@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://clvepem3ultwh"]
 
 [ext_resource type="Script" uid="uid://cathrl68mip64" path="res://Rooms/enemy_spawner.gd" id="1_v0e4w"]
-[ext_resource type="Texture2D" uid="uid://cmlmiqrwc0lg1" path="res://Art/my own art :thumbsup:/player/robot_grapple_target_lock.png" id="2_gwkrd"]
+[ext_resource type="Texture2D" uid="uid://sj7m2debg72y" path="res://Art/my own art :thumbsup:/enemies/enemy_spawn_indicator.png" id="2_gwkrd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q0dxo"]
 atlas = ExtResource("2_gwkrd")
