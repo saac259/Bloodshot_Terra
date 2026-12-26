@@ -34,6 +34,7 @@ const ENEMY_SCENES: Dictionary = {
 
 var num_enemies: int
 var stunned_enemies: int
+var valid_spawn_points: Array = []
 
 @onready var tilemap: TileMap = get_node("TileMap")
 @onready var above_tilemap: TileMap = get_node("TileMap2")
@@ -43,10 +44,12 @@ var stunned_enemies: int
 @onready var enemy_positions_container: Node2D = get_node("EnemyPositions")
 @onready var player_detector: Area2D = get_node("PlayerDetector")
 @onready var spawning_timer: Timer = get_node("SpawningTimer")
+@onready var spawn_area: Area2D = get_node("SpawnArea")
 
 func _ready() -> void:
 	if not tutorial_room:
 		num_enemies = enemy_positions_container.get_child_count()
+		find_valid_spawn_points()
 	if not lab_room:
 		Game.player.in_game = true
 	if num_enemies == 0 and not lab_room:
@@ -83,7 +86,33 @@ func _close_entrance() -> void:
 	for door in door_container.get_children():
 		door.close()
 		
+func find_valid_spawn_points() -> void:
+	if num_enemies != 0:
+		valid_spawn_points.clear()
+		#the actual area enemies can spawn in
+		var spawn_area_shape: CollisionShape2D = spawn_area.get_node("CollisionShape2D")
+		var spawn_area_rect = spawn_area_shape.shape.get_rect()
+		for point in tilemap.get_used_cells(0):
+			var point_data = tilemap.get_cell_tile_data(0, point)
+			if point_data and point_data.get_navigation_polygon(0) != null:
+				#finding the point of the tile
+				var point_pos = tilemap.to_global(tilemap.map_to_local(point))
+				var local_check_point = spawn_area_shape.to_local(point_pos)
+				#checking if it is inside the spawn area
+				if spawn_area_rect.has_point(local_check_point):
+					valid_spawn_points.append(point)
+
+func _move_enemy_markers() -> void:
+	if valid_spawn_points.is_empty():
+		print("there's no valid spawn points")
+		return
+	for enemy_position in enemy_positions_container.get_children():
+		var random_point = valid_spawn_points.pick_random()
+		var random_point_pos = tilemap.to_global(tilemap.map_to_local(random_point))
+		enemy_position.global_position = random_point_pos
+		
 func _spawn_enemies() -> void:
+	_move_enemy_markers()
 	if spawn_wave < 3:
 		spawn_wave += 1
 		num_enemies = enemy_positions_container.get_child_count()
@@ -113,14 +142,14 @@ func _spawn_enemies() -> void:
 							0: enemy = ENEMY_SCENES.FLYING_CREATURE.instantiate()
 							1: enemy = ENEMY_SCENES.GOBLIN.instantiate()
 							2: enemy = ENEMY_SCENES.CRAWLER.instantiate()
+			add_child(enemy)
+			enemy.global_position = enemy_position.global_position
 			
-			enemy.position = enemy_position.position
-			call_deferred("add_child", enemy)
 			
 			var spawn_explosion: AnimatedSprite2D = SPAWN_EXPLOSION_SCENE.instantiate()
-			spawn_explosion.position = enemy_position.position
-			call_deferred("add_child", spawn_explosion)
-
+			add_child(spawn_explosion)
+			spawn_explosion.global_position = enemy_position.global_position
+			
 func _on_player_detector_body_entered(body: Node2D) -> void:
 	if body == Game.player:
 		player_detector.queue_free()

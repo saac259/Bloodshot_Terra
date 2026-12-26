@@ -987,4 +987,6 @@ input_pickable = false
 [node name="SpawningTimer" type="Timer" parent="." unique_id=220948859]
 wait_time = 2.0
 
+[node name="SpawnArea" type="Area2D" parent="." unique_id=646813847]
+
 [connection signal="body_entered" from="PlayerDetector" to="." method="_on_player_detector_body_entered"]

@@ -7,6 +7,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_thutw"]
 size = Vector2(32, 16)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g8ll6"]
+size = Vector2(175, 160)
+
 [node name="Area0Room1" unique_id=354325685 instance=ExtResource("1_a5x0r")]
 can_branch_side = true
 open_side_right = true
@@ -48,3 +51,7 @@ position = Vector2(280, 192)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" parent_id_path=PackedInt32Array(2100298285) index="0" unique_id=466231769]
 position = Vector2(224, 224)
 shape = SubResource("RectangleShape2D_thutw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnArea" parent_id_path=PackedInt32Array(646813847) index="0" unique_id=788152702]
+position = Vector2(231.5, 144)
+shape = SubResource("RectangleShape2D_g8ll6")

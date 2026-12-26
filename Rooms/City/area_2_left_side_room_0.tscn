@@ -6,6 +6,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l1v64"]
 size = Vector2(16, 32)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mfmy"]
+size = Vector2(176, 112)
+
 [node name="Area2RightSideRoom0" unique_id=354325685 instance=ExtResource("1_7crcx")]
 
 [node name="TileMap" parent="." index="0" unique_id=293665720]
@@ -32,3 +35,7 @@ position = Vector2(168, 152)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" parent_id_path=PackedInt32Array(2100298285) index="0" unique_id=2035090806]
 position = Vector2(232, 128)
 shape = SubResource("RectangleShape2D_l1v64")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnArea" parent_id_path=PackedInt32Array(646813847) index="0" unique_id=1223242443]
+position = Vector2(152, 120)
+shape = SubResource("RectangleShape2D_7mfmy")

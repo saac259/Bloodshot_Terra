@@ -22,4 +22,4 @@ func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int
 				else:
 					Game.text_box.display_text_array(["Please? I really need the money.", "Without good sales, I won't make rent next cycle!"])
 			else:
-				Game.text_box.display_text(["I'm all out of fuel here, selling it to you.", "Next time we meet, I'll probably be restocked."])
+				Game.text_box.display_text_array(["I'm all out of fuel here, after selling it to you.", "Next time we meet, I'll probably be restocked."])
