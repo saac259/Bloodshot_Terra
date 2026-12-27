@@ -87,17 +87,21 @@ func find_valid_spawn_points() -> void:
 	if num_enemies != 0:
 		valid_spawn_points.clear()
 		#the actual area enemies can spawn in
-		var spawn_area_shape: CollisionShape2D = spawn_area.get_node("CollisionShape2D")
-		var spawn_area_rect = spawn_area_shape.shape.get_rect()
-		for point in tilemap.get_used_cells(0):
-			var point_data = tilemap.get_cell_tile_data(0, point)
-			if point_data and point_data.get_navigation_polygon(0) != null:
-				#finding the point of the tile
-				var point_pos = tilemap.to_global(tilemap.map_to_local(point))
-				var local_check_point = spawn_area_shape.to_local(point_pos)
-				#checking if it is inside the spawn area
-				if spawn_area_rect.has_point(local_check_point):
-					valid_spawn_points.append(point)
+		var spawn_area_shapes: Array = []
+		for collision_shape in spawn_area.get_children():
+			if collision_shape is CollisionShape2D and collision_shape.shape != null:
+				spawn_area_shapes.append(collision_shape)
+		if not spawn_area_shapes.is_empty():
+			for point in tilemap.get_used_cells(0):
+				var point_data = tilemap.get_cell_tile_data(0, point)
+				if point_data and point_data.get_navigation_polygon(0) != null:
+					#finding the point of the tile
+					var point_pos = tilemap.to_global(tilemap.map_to_local(point))
+					for spawn_area_shape in spawn_area_shapes:
+						var local_check_point = spawn_area_shape.to_local(point_pos)
+						if spawn_area_shape.shape.get_rect().has_point(local_check_point):
+							valid_spawn_points.append(point)
+							break
 
 func _move_enemy_markers() -> void:
 	randomize()
