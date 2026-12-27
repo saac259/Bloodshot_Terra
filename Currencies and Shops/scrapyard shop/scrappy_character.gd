@@ -7,7 +7,8 @@ var bought_out: bool = false
 
 func _ready() -> void:
 	animation_player.play("idle")
-	selling_item = randi() % 3
+	#selling_item = randi() % 3
+	selling_item = 2
 
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
@@ -51,12 +52,12 @@ func sell_crossbow() -> void:
 	await Game.text_box.display_text_array(["Hey! You! Come over here!", "I have a weapon for sale, it can stun anything!", "100 Opuls for it, how 'bout that?"])
 	await Game.text_box.ask_question("Purchase the crossbow?")
 	var answer = Game.text_box.answer
-	if answer and SavedData.per_run_currency >= 100:
+	if answer and SavedData.per_run_currency >= 0:
 		bought_out = true
 		var weapon = load("res://Weapons/crossbow.tscn").instantiate()
 		weapon.on_floor = true
 		get_tree().current_scene.add_child(weapon)
 		weapon.global_position = self.global_position + Vector2.DOWN * 16
-		SavedData.per_run_currency -= 100
+		SavedData.per_run_currency -= 0
 	else:
 		Game.text_box.display_text_array(["Please? I really need the money.", "I just need food on the table..."])

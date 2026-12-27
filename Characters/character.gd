@@ -43,7 +43,8 @@ func take_damage(dam: int, dir: Vector2, force: int) -> void:
 		self.hp -= dam
 		if self.invincible:
 			self.hp += dam
-		Game.player.steal_health(1)
+		if dam > 0:
+			Game.player.steal_health(1)
 		if hp > 0:
 			state_machine.set_state(state_machine.states.hurt)
 			if knockback:
