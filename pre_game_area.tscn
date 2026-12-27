@@ -56,6 +56,7 @@ texture = ExtResource("8_g4k0v")
 [node name="NewTextBox" parent="UI" unique_id=504923940 instance=ExtResource("12_2il65")]
 visible = true
 position = Vector2(240, 234)
+characters_per_second = 16
 
 [node name="LabRoom" parent="." unique_id=354325685 instance=ExtResource("6_2il65")]
 

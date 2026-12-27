@@ -35,7 +35,6 @@ animations = [{
 size = Vector2(264, 68)
 
 [node name="NewTextBox" type="Node2D" unique_id=504923940]
-visible = false
 script = ExtResource("1_112cl")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1861896266]
@@ -53,6 +52,7 @@ offset_bottom = -101.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme_override_colors/default_color = Color(0.7058824, 0.92156863, 1, 1)
 theme_override_font_sizes/normal_font_size = 14
 theme_override_font_sizes/bold_font_size = 14
 theme_override_font_sizes/bold_italics_font_size = 14
@@ -70,6 +70,7 @@ offset_top = -130.0
 offset_right = -41.0
 offset_bottom = -106.0
 grow_vertical = 0
+theme_override_colors/font_color = Color(0.7058824, 0.92156863, 1, 1)
 text = "Yes"
 
 [node name="No" type="Button" parent="AnimatedSprite2D" unique_id=446969939]
@@ -77,6 +78,7 @@ offset_left = 46.0
 offset_top = -2.0
 offset_right = 82.0
 offset_bottom = 22.0
+theme_override_colors/font_color = Color(0.7058824, 0.92156863, 1, 1)
 text = "No"
 
 [node name="ClickArea" type="Area2D" parent="." unique_id=1407600514]

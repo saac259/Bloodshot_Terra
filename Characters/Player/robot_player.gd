@@ -102,22 +102,23 @@ func _process(_delta: float) -> void:
 
 #robot body, head and weapon directions
 func update_robot_direction(mouse_direction: Vector2) -> void:
-	if mouse_direction.y < 0:
-		body.animation = "idle_away"
-		if mouse_direction.x < -0.5:
-			head.animation = "back left"
-		elif mouse_direction.x < 0.5:
-			head.animation = "back centre"
+	if state_machine.state != state_machine.states.dead:
+		if mouse_direction.y < 0:
+			body.animation = "idle_away"
+			if mouse_direction.x < -0.5:
+				head.animation = "back left"
+			elif mouse_direction.x < 0.5:
+				head.animation = "back centre"
+			else:
+				head.animation = "back right"
 		else:
-			head.animation = "back right"
-	else:
-		body.animation = "idle_facing"
-		if mouse_direction.x < -0.5:
-			head.animation = "front left"
-		elif mouse_direction.x < 0.5:
-			head.animation = "front centre"
-		else:
-			head.animation = "front right"
+			body.animation = "idle_facing"
+			if mouse_direction.x < -0.5:
+				head.animation = "front left"
+			elif mouse_direction.x < 0.5:
+				head.animation = "front centre"
+			else:
+				head.animation = "front right"
 
 func update_weapon_dir(mouse_direction: Vector2) -> void:
 	if not current_weapon.animation_player.is_playing():
@@ -135,8 +136,6 @@ func take_damage(dam: int, dir: Vector2, force: int) -> void:
 			_spawn_hit_effect() 
 			self.hp -= dam
 			SavedData.hp = hp
-			if hp <= 0:
-				die()
 			if hp > 0:
 				state_machine.set_state(state_machine.states.hurt)
 				velocity += dir * force
@@ -155,7 +154,7 @@ func hp_drain(amount: int) -> void:
 		self.hp -= amount
 		SavedData.hp = hp
 		if hp <= 0:
-			die()
+			state_machine.set_state(state_machine.states.dead)
 
 func die() -> void:
 	if SavedData.doing_tutorial:
