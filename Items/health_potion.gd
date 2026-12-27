@@ -7,8 +7,7 @@ extends Area2D
 func _on_body_entered(player: CharacterBody2D) -> void:
 	if active:
 		collision_shape.set_deferred("disabled", true)
-		player.hp += 1
-		SavedData.hp += 1
+		Game.player.steal_health(1)
 
 		var tween: Tween = create_tween().set_parallel()
 		modulate.a = 1

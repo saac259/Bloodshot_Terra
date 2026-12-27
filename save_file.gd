@@ -128,7 +128,6 @@ func fetch_tools() -> void:
 		var real_weapon = weapon_scene.instantiate()
 		get_tree().current_scene.add_child.call_deferred(real_weapon)
 		real_weapon.on_floor = true
-		real_weapon.name = real_weapon.name.to_lower() 
 		real_weapon.global_position = Game.player.global_position
 
 func save_chapter_completion(chapter: int) -> void:

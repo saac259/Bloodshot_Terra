@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cm0xoljngpsyv" path="res://Rooms/room.tscn" id="1_ms5fi"]
 [ext_resource type="PackedScene" uid="uid://d3f8c08lmtnly" path="res://Rooms/Furnitures and Traps/front_facing_door.tscn" id="2_aqgtc"]
+[ext_resource type="PackedScene" uid="uid://dhyqj70yegg0p" path="res://Currencies and Shops/scrapyard shop/scrappy_character.tscn" id="3_2sbpb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aqgtc"]
 size = Vector2(64, 32)
@@ -24,3 +25,6 @@ position = Vector2(136, 184)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" parent_id_path=PackedInt32Array(2100298285) index="0" unique_id=446642976]
 position = Vector2(304, 112)
 shape = SubResource("RectangleShape2D_aqgtc")
+
+[node name="ScrappyCharacter" parent="." index="12" unique_id=322231290 instance=ExtResource("3_2sbpb")]
+position = Vector2(223, 124)

@@ -42,7 +42,8 @@ func _update_segment(hp: int) -> void:
 		if player.invincible:
 			if player.hp == 1:
 				return
-		segment_array[hp - 1].drain_bar()
+		if hp <= max_hp:
+			segment_array[hp - 1].drain_bar()
 		local_hp = player.hp
 	
 func _fill_bar(hp: int) -> void:
