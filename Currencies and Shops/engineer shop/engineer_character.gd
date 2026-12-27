@@ -19,6 +19,9 @@ var all_dialogue: Array = [chapter_1_dialogue, chapter_2_dialogue, chapter_3_dia
 
 var shop_dialogue: Array = ["I can make you some tools, it'll just cost some Animas.", "They'll be very helpful during combat."]
 
+var return_dialogue: Array = ["I repaired you. Good luck out there!", "Good luck out there! That boss crystal upgrade should help!", "Keep going! You'll make it through that valley.", "Come on, get back out there! I know you can do it!", "You've got this. I believe in you.", "After all this, should we try freeing her ourselves..?", "This text shouldn't ever be seen..."]
+
+
 func _ready() -> void:
 	shop_mode = SavedData.engineer_shop_mode
 	animation_player.play("idle")
@@ -40,7 +43,10 @@ func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int
 						await Game.text_box.display_text_array(shop_dialogue)
 						SceneTransistor.start_transition_to("res://Currencies and Shops/engineer shop/tool_shop_menu.tscn")
 				else:
-					await Game.text_box.display_text_array(all_dialogue[SavedData.current_chapter - 1])
+					if SavedData.first_try:
+						await Game.text_box.display_text_array(all_dialogue[SavedData.current_chapter - 1])
+					else:
+						await Game.text_box.display_text_array([return_dialogue[SavedData.current_chapter - 1]])
 					shop_mode = true
 					SavedData.engineer_shop_mode = true
 					return
