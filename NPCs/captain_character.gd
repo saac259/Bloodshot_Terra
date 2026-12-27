@@ -17,6 +17,8 @@ var chapter_7_dialogue: Array = ["So. The red King is dead. Upper command has go
 var all_dialogue: Array = [chapter_1_dialogue, chapter_2_dialogue, chapter_3_dialogue, chapter_4_dialogue, chapter_5_dialogue, chapter_6_dialogue, chapter_7_dialogue]
 var exhausted_dialogue: Array = ["Go now, leave me alone.", "Get some info out of them if you can.", "We want them on our side if possible.", "Use any means necessary.", "Save your strongest tools for her.", "Perhaps he has info on who maintains it.", "I suppose there's nothing to do but use that final Boss Crystal..."]
 
+var return_dialogue: Array = ["Get back out there, robot.", "Go out, good luck with that captain.", "Go out, good luck with scouting.", "Do your best to get the path clear.", "Watch out for their general.", "Find a way past that barrier. I believe in you.", "This text shouldn't ever be seen..."]
+
 func _ready() -> void:
 	animation_player.play("idle")
 
@@ -33,7 +35,10 @@ func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed and player_inside:
 			if not Game.text_box.in_use:
 				if not dialogue_exhausted:
-					await Game.text_box.display_text_array(all_dialogue[SavedData.current_chapter - 1])
-					dialogue_exhausted = true
-				if dialogue_exhausted:
+					if SavedData.first_try:
+						await Game.text_box.display_text_array(all_dialogue[SavedData.current_chapter - 1])
+						dialogue_exhausted = true
+					else:
+						await Game.text_box.display_text_array([return_dialogue[SavedData.current_chapter - 1]])
+				if dialogue_exhausted and SavedData.first_try:
 					await Game.text_box.display_text_array([exhausted_dialogue[SavedData.current_chapter - 1]])

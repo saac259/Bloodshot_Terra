@@ -15,6 +15,8 @@ var chapter_5_dialogue: Array = ["Some of these artifacts have graffiti cursing 
 var all_dialogue: Array = [chapter_1_dialogue, chapter_2_dialogue, chapter_3_dialogue, chapter_4_dialogue, chapter_5_dialogue]
 var exhausted_dialogue: Array = ["Writing a history book... ...I'll need artifacts...", "I doubt upper command would give us anything useful.", "The tribes were once in harmony... ...what broke it?", "Surely it couldn't have been that egregious...", "When it is complete, I'll give everyone a copy."]
 
+var return_dialogue: Array = ["Still don't bother me.", "Go get those artifacts.", "Have you got any new info?", "I wonder what past blue aliens did to start a war...", "I'll be done writing soon..."]
+
 func _ready() -> void:
 	animation_player.play("idle")
 
@@ -42,7 +44,7 @@ func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int
 					if SavedData.first_try:
 						await Game.text_box.display_text_array(all_dialogue[SavedData.current_chapter - 1])
 					else:
-						await Game.text_box.display_text_array(["back already lol"])
+						await Game.text_box.display_text_array([return_dialogue[SavedData.current_chapter - 1]])
 					dialogue_exhausted = true
-				if dialogue_exhausted:
+				if dialogue_exhausted and SavedData.first_try:
 					await Game.text_box.display_text_array([exhausted_dialogue[SavedData.current_chapter - 1]])
