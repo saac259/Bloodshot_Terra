@@ -30,7 +30,9 @@ var safety_floor: int = 0
 var safety_room: int = 0
 var has_saved: bool = false
 
-var engineer_shop_mode = false
+var engineer_shop_mode: bool = false
+var first_try = false
+var just_finished_tutorial = false
 
 func reset_data() -> void:
 	max_hp = 16 + health_upgrade
@@ -43,6 +45,7 @@ func reset_data() -> void:
 func fetch_data() -> void:
 	per_save_currency = SaveFile.get_currency()
 	boss_crystal = SaveFile.get_boss_crystals()
+	first_try = SaveFile.get_first_try()
 	#add any new fetching things here, like upgrades and stuff
 	SaveFile.fetch_permanent_upgrades()
 	SaveFile.fetch_safe_area()

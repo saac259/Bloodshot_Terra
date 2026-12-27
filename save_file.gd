@@ -11,6 +11,7 @@ const SAFE_FLOOR_KEY = "safe_floor"
 const SAFE_ROOM_KEY = "safe_room"
 const HAS_SAVED_KEY = "has_saved"
 const CHAPTER_KEY = "completed_chapter"
+const FIRST_TRY_KEY = "first_try"
 
 const CURRENCY_SECTION = "Currency"
 const CURRENCY_KEY = "per_save_currency"
@@ -162,3 +163,16 @@ func fetch_font_choice() -> int:
 	if config.load(SAVE_PATH) != OK:
 		return 0
 	return config.get_value(USER_PREFERENCE_SECTION, FONT_KEY, 0)
+
+func set_first_try(value: bool) -> void:
+	var config = ConfigFile.new()
+	config.load(SAVE_PATH)
+	config.set_value(PROGRESSION_SECTION, FIRST_TRY_KEY, value)
+	config.save(SAVE_PATH)
+
+func get_first_try() -> bool:
+	var config = ConfigFile.new()
+	config.load(SAVE_PATH)
+	if config.load(SAVE_PATH) != OK:
+		return false
+	return config.get_value(PROGRESSION_SECTION, FIRST_TRY_KEY, false)

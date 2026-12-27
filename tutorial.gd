@@ -71,5 +71,6 @@ func dialogue_and_modifiers() -> void:
 		10:
 			await text_box.display_text_array(["There is little now to do but implement you into your true body.", "We expect a lot from you, soldier, do not let us down."])
 			Game.player.movement_allowed = true
+			SavedData.just_finished_tutorial = true
 			SaveFile.mark_tutorial_completed()
 			tutorial_room._open_doors()

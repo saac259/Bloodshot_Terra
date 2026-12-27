@@ -163,6 +163,7 @@ func die() -> void:
 		SavedData.reset_data()
 	else:
 		SaveFile.save_currency()
+		SaveFile.set_first_try(false)
 		SceneTransistor.start_transition_to("res://pre_game_area.tscn")
 		SavedData.reset_data()
 
