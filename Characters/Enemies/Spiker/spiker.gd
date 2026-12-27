@@ -3,12 +3,16 @@ extends Enemy
 const projectile_scene = preload("res://Weapons/sprouter_projectile.tscn")
 
 @onready var aim_raycast: RayCast2D = get_node("AimRayCast")
+@onready var hitbox: Hitbox = get_node("Hitbox")
 
 var can_shoot: bool = false
 var spikes_loaded: bool = true
 var near_player: bool = false
 
 var distance_to_player: float
+
+func _process(_delta: float) -> void:
+	hitbox.knockback_direction = (player.position - global_position).normalized()
 
 func _on_path_timer_timeout() -> void:
 	if is_instance_valid(player) and not stunned:
