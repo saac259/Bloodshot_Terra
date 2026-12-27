@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+#captain ferrus
+
 @onready var animation_player: AnimationPlayer = get_node("AnimationPlayer")
 
 var dialogue_exhausted: bool = false
