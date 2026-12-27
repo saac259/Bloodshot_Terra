@@ -36,13 +36,14 @@ func activate_traps_and_heals() -> void:
 	spike.active = true
 	health_pot.active = true
 	
-func _on_player_detector_body_entered(_body: CharacterBody2D) -> void:
-	player_detector.queue_free()
-	if current_tutorial_step < 10:
-		SavedData.tutorial_step = current_tutorial_step
-		SavedData.reset_data()
-		SceneTransistor.start_transition_to("res://tutorial.tscn")
-	else:
-		SceneTransistor.start_transition_to("res://pre_game_area.tscn")
-		SavedData.reset_data()
-		SavedData.doing_tutorial = false
+func _on_player_detector_body_entered(body: Node2D) -> void:
+	if body == Game.player:
+		player_detector.queue_free()
+		if current_tutorial_step < 10:
+			SavedData.tutorial_step = current_tutorial_step
+			SavedData.reset_data()
+			SceneTransistor.start_transition_to("res://tutorial.tscn")
+		else:
+			SceneTransistor.start_transition_to("res://pre_game_area.tscn")
+			SavedData.reset_data()
+			SavedData.doing_tutorial = false

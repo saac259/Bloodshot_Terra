@@ -35,7 +35,7 @@ func spawn_random_enemy() -> void:
 				#spiker, leech, sprouter
 				#green farmer
 				0: enemy = ENEMY_SCENES.SPIKER.instantiate()
-				1: enemy = ENEMY_SCENES.LEECH.instantiate()
+				1: enemy = ENEMY_SCENES.LEECH.instantiate() #replace with farmer
 				2: enemy = ENEMY_SCENES.SPROUTER.instantiate()
 				3: enemy = ENEMY_SCENES.SNAIL.instantiate()
 		2:

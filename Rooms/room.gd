@@ -40,6 +40,8 @@ const ENEMY_SCENES: Dictionary = {
 	"MECH_BOSS": preload("res://Characters/Enemies/Bosses/broken_mech_boss.tscn")
 }
 
+const SPAWN_EXPLOSION_SCENE: PackedScene = preload("res://Characters/Enemies/spawn_explosion.tscn")
+
 func _ready() -> void:
 	if not tutorial_room:
 		num_enemies = enemy_positions_container.get_child_count()
