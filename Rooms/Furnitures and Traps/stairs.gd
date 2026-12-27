@@ -9,6 +9,7 @@ func _on_body_entered(body: Node2D) -> void:
 		SavedData.reset_data()
 		SaveFile.unsave_safe_area()
 		SaveFile.save_chapter_completion(SavedData.current_chapter)
+		SavedData.engineer_shop_mode = false
 		#SceneTransistor.start_transition_to("res://game.tscn")
 		SceneTransistor.start_transition_to("res://pre_game_area.tscn")
 	else:

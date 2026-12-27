@@ -7,7 +7,7 @@ var player_inside: bool = false
 
 var chapter_1_dialogue: Array = ["Don't bother me. I'm very busy.", "I'm a historian. Very important job, or it used to be.", "They never issue us those history books... I might have to write one."]
 var chapter_2_dialogue: Array = ["You've been outside. Found anything useful?", "I need artifacts to understand the past.", "But upper command never gives any, so I'll be relying on you for info.", "If you find anything, that would be great."]
-var chapter_3_dialogue: Array = ["Apparently you're heading into that green valley.", "Should find plenty of things that point to the past.", "Artifacts from the Ruins are so limited.", "So far, all I know is there was once harmony between the tribes."]
+var chapter_3_dialogue: Array = ["Apparently you're heading into that green valley.", "Should find plenty of things that point to the past.", "Artifacts from the Ruins are so limited.", "So far, all I know is there was once harmony between the tribes.", "I'll ask that engineer for help, he can probably design some tool..."]
 var chapter_4_dialogue: Array = ["So far I've deciphered some parts of these artifacts.", "The war was declared by the Red tribe, because the Blue tribe wronged them...", "The Green tribe stayed neutral and retreated into the valley...", "But what could the Blue tribe have done to warrant war?"]
 var chapter_5_dialogue: Array = ["Some of these artifacts have graffiti cursing the Blue tribe...", "I can't really make it out, but it talks about experiments.", "Perhaps those experiments were disliked by the public?", "I should have enough info for a history book soon..."]
 var all_dialogue: Array = [chapter_1_dialogue, chapter_2_dialogue, chapter_3_dialogue, chapter_4_dialogue, chapter_5_dialogue]

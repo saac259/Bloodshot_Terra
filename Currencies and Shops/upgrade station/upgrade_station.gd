@@ -7,7 +7,7 @@ var player_inside: bool = false
 
 func _on_click_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed and player_inside:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed and player_inside and SavedData.engineer_shop_mode:
 			print(SavedData.current_chapter)
 			print(SavedData.times_upgraded)
 			print(SavedData.boss_crystal)

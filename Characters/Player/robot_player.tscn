@@ -237,7 +237,7 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bqecb"]
 radius = 6.0
-height = 16.0
+height = 14.0
 
 [sub_resource type="Animation" id="Animation_m7m4t"]
 length = 0.001

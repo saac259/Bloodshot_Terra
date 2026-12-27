@@ -30,6 +30,8 @@ var safety_floor: int = 0
 var safety_room: int = 0
 var has_saved: bool = false
 
+var engineer_shop_mode = false
+
 func reset_data() -> void:
 	max_hp = 16 + health_upgrade
 	hp = max_hp / 2
