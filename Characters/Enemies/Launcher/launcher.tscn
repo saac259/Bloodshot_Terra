@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dv4x0e8v6o7y6"]
+
+[ext_resource type="PackedScene" uid="uid://esdbtchl8d5c" path="res://Characters/Enemies/enemy.tscn" id="1_hxln7"]
+[ext_resource type="Script" uid="uid://bslw4y8cxoox0" path="res://Characters/Enemies/Launcher/launcher.gd" id="2_oxl0u"]
+[ext_resource type="Script" uid="uid://p4ee4jrftwl2" path="res://Characters/Enemies/Launcher/launcher_fsm.gd" id="3_6laia"]
+
+[node name="Launcher" unique_id=542487015 instance=ExtResource("1_hxln7")]
+script = ExtResource("2_oxl0u")
+
+[node name="FiniteStateMachine" parent="." index="0" unique_id=666213567]
+script = ExtResource("3_6laia")
