@@ -53,6 +53,11 @@ var current_weapon: Node2D
 @onready var grapple_hitbox: Hitbox = get_node("GrappleHitbox")
 @onready var grapple_raycast: RayCast2D = get_node("GrappleRaycast")
 
+#screen effect signals
+signal dead_screen_effect
+signal hurt_screen_effect
+signal grapple_screen_effect
+
 func _init() -> void:
 	Game.player = self
 	
@@ -137,9 +142,11 @@ func take_damage(dam: int, dir: Vector2, force: int) -> void:
 			self.hp -= dam
 			SavedData.hp = hp
 			if hp > 0:
+				emit_signal("hurt_screen_effect")
 				state_machine.set_state(state_machine.states.hurt)
 				velocity += dir * force
 			else:
+				emit_signal("dead_screen_effect")
 				state_machine.set_state(state_machine.states.dead)
 				velocity += dir * force * 1.5
 
@@ -154,6 +161,7 @@ func hp_drain(amount: int) -> void:
 		self.hp -= amount
 		SavedData.hp = hp
 		if hp <= 0:
+			emit_signal("dead_screen_effect")
 			state_machine.set_state(state_machine.states.dead)
 
 func die() -> void:
@@ -303,6 +311,7 @@ func apply_speed() -> void:
 
 #grapple functions
 func slow_time() -> void:
+	emit_signal("grapple_screen_effect")
 	Engine.time_scale = 0.5
 
 func reset_time() -> void:
