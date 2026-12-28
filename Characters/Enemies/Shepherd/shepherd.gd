@@ -1,8 +1,6 @@
 extends Enemy
 
 const spiker_enemy = preload("res://Characters/Enemies/Spiker/spiker.tscn")
-
-@onready var attack_timer: Timer = get_node("AttackTimer")
 	
 var room
 	
