@@ -7,7 +7,10 @@
 size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dyrko"]
-size = Vector2(160, 128)
+size = Vector2(112, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_thutw"]
+size = Vector2(96, 80)
 
 [node name="Area2Room0" unique_id=354325685 instance=ExtResource("1_gk5p6")]
 
@@ -40,5 +43,9 @@ position = Vector2(240, 224)
 shape = SubResource("RectangleShape2D_2qvh1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnArea" parent_id_path=PackedInt32Array(646813847) index="0" unique_id=760969978]
-position = Vector2(192, 160)
+position = Vector2(168, 136)
 shape = SubResource("RectangleShape2D_dyrko")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="SpawnArea" parent_id_path=PackedInt32Array(646813847) index="1" unique_id=589307334]
+position = Vector2(224, 184)
+shape = SubResource("RectangleShape2D_thutw")

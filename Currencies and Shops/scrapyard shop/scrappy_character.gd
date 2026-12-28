@@ -32,7 +32,7 @@ func sell_fuel() -> void:
 	var answer = Game.text_box.answer
 	if answer and SavedData.per_run_currency >= 20:
 		bought_out = true
-		Game.player.hp += 5
+		Game.player.steal_health(5)
 		SavedData.per_run_currency -= 20
 	else:
 		Game.text_box.display_text_array(["Please? I really need the money.", "Without good sales, I won't make rent! I'll starve!"])

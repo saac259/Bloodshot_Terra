@@ -154,6 +154,9 @@ func steal_health(amount: int) -> void:
 	if hp + amount <= SavedData.max_hp:
 		SavedData.hp += amount
 		Game.player.hp += amount
+	else:
+		SavedData.hp = SavedData.max_hp
+		Game.player.hp = SavedData.max_hp
 
 func hp_drain(amount: int) -> void:
 	if not SavedData.doing_tutorial:
