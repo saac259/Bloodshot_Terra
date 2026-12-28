@@ -33,7 +33,7 @@ func _summon_minion() -> void:
 	var minion: CharacterBody2D = floater_scene.instantiate()
 	minion.position = global_position
 	get_tree().current_scene.add_child.call_deferred(minion)
-	minion.take_damage.call_deferred(1, (player.position - global_position).normalized(), 800)
+	minion.take_damage.call_deferred(0, (player.position - global_position).normalized(), 800)
 
 func _throw_bomb() -> void:
 	var projectile: Area2D = head_bomb_scene.instantiate()

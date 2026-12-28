@@ -1,7 +1,498 @@
 [gd_scene format=3 uid="uid://c15effulnr88g"]
 
 [ext_resource type="PackedScene" uid="uid://esdbtchl8d5c" path="res://Characters/Enemies/enemy.tscn" id="1_vic8b"]
+[ext_resource type="Script" uid="uid://ddkht0w5juwb8" path="res://Characters/Enemies/Shepherd/shepherd.gd" id="2_scy2c"]
+[ext_resource type="Script" uid="uid://btix5bnrlv0yp" path="res://Characters/Enemies/Shepherd/shepherd_fsm.gd" id="3_bgdf1"]
+[ext_resource type="Texture2D" uid="uid://dx4devlwcji2x" path="res://Art/v1.1 dungeon crawler 16X16 pixel pack/effects (new)/enemy_afterdead_explosion_anim_spritesheet.png" id="4_xpth1"]
+[ext_resource type="Texture2D" uid="uid://btktxtebnpfhn" path="res://Art/my own art :thumbsup:/enemies/shephard_hurt.png" id="5_ptl5a"]
+[ext_resource type="Texture2D" uid="uid://cquw7yfnrpf0q" path="res://Art/my own art :thumbsup:/enemies/shephard_summon.png" id="6_blo7c"]
+[ext_resource type="Texture2D" uid="uid://da77x2b88daym" path="res://Art/my own art :thumbsup:/enemies/shephard_walk.png" id="7_exvmq"]
+[ext_resource type="Texture2D" uid="uid://bt17xr253rgot" path="res://Art/my own art :thumbsup:/effects/crystal_particle_green.png" id="8_bgdf1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q2swf"]
+atlas = ExtResource("4_xpth1")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiuls"]
+atlas = ExtResource("4_xpth1")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khh6x"]
+atlas = ExtResource("4_xpth1")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mv3cd"]
+atlas = ExtResource("4_xpth1")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yesnr"]
+atlas = ExtResource("5_ptl5a")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_plbkb"]
+atlas = ExtResource("5_ptl5a")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekfau"]
+atlas = ExtResource("5_ptl5a")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8swn"]
+atlas = ExtResource("6_blo7c")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gesmn"]
+atlas = ExtResource("6_blo7c")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x5jkl"]
+atlas = ExtResource("6_blo7c")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3e351"]
+atlas = ExtResource("6_blo7c")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xiahw"]
+atlas = ExtResource("6_blo7c")
+region = Rect2(128, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5iavt"]
+atlas = ExtResource("6_blo7c")
+region = Rect2(160, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kb71d"]
+atlas = ExtResource("6_blo7c")
+region = Rect2(192, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k01bk"]
+atlas = ExtResource("6_blo7c")
+region = Rect2(224, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ffh1r"]
+atlas = ExtResource("6_blo7c")
+region = Rect2(256, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cefrl"]
+atlas = ExtResource("7_exvmq")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6q5f"]
+atlas = ExtResource("7_exvmq")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvgui"]
+atlas = ExtResource("7_exvmq")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6usd"]
+atlas = ExtResource("7_exvmq")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3kc4"]
+atlas = ExtResource("7_exvmq")
+region = Rect2(128, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfrqw"]
+atlas = ExtResource("7_exvmq")
+region = Rect2(160, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5057l"]
+atlas = ExtResource("7_exvmq")
+region = Rect2(192, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uun2n"]
+atlas = ExtResource("7_exvmq")
+region = Rect2(224, 0, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_thutw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q2swf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wiuls")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khh6x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mv3cd")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yesnr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_plbkb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekfau")
+}],
+"loop": 1,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e8swn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gesmn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x5jkl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3e351")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xiahw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5iavt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kb71d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k01bk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ffh1r")
+}],
+"loop": 1,
+"name": &"summon",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cefrl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6q5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvgui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6usd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m3kc4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bfrqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5057l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uun2n")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3tmb8"]
+radius = 6.0
+height = 14.0
+
+[sub_resource type="Animation" id="Animation_xpth1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walk"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HurtParticles:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ptl5a"]
+resource_name = "dead"
+length = 1.3
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [&"hurt", &"dead"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.8, 0.90000004, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 1, 2, 3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HurtParticles:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.2, 1.3),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"drop_crystals"
+}, {
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_3m5bf"]
+resource_name = "hurt"
+length = 0.9
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"hurt"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HurtParticles:emitting")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_x1gn0"]
+resource_name = "move"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walk"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_ru856"]
+resource_name = "summon"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"summon"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.5, 0.6, 0.70000005, 0.79999995, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"summon_enemy"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k5gb4"]
+_data = {
+&"RESET": SubResource("Animation_xpth1"),
+&"dead": SubResource("Animation_ptl5a"),
+&"hurt": SubResource("Animation_3m5bf"),
+&"move": SubResource("Animation_x1gn0"),
+&"summon": SubResource("Animation_ru856")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_thutw"]
+radius = 6.0
+height = 28.0
 
 [node name="Shepherd" unique_id=542487015 instance=ExtResource("1_vic8b")]
-max_hp = 5
-hp = 5
+script = ExtResource("2_scy2c")
+max_hp = 6
+hp = 6
+acceleration = 10
+max_speed = 25
+
+[node name="FiniteStateMachine" parent="." index="0" unique_id=666213567]
+script = ExtResource("3_bgdf1")
+
+[node name="AnimatedSprite2D" parent="." index="1" unique_id=80329547]
+sprite_frames = SubResource("SpriteFrames_thutw")
+animation = &"walk"
+
+[node name="HurtParticles" parent="." index="2" unique_id=197291628]
+texture = ExtResource("8_bgdf1")
+
+[node name="CollisionShape2D" parent="." index="3" unique_id=1813346776]
+position = Vector2(0, 8)
+shape = SubResource("CapsuleShape2D_3tmb8")
+
+[node name="AnimationPlayer" parent="." index="4" unique_id=1893857451]
+libraries/ = SubResource("AnimationLibrary_k5gb4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrappleArea" parent_id_path=PackedInt32Array(82030926) index="0" unique_id=1627755791]
+position = Vector2(0, 8)
+shape = SubResource("CapsuleShape2D_thutw")
+
+[node name="SummonTimer" type="Timer" parent="." index="9" unique_id=1654787048]
+wait_time = 10.0
+autostart = true
+
+[connection signal="timeout" from="SummonTimer" to="." method="_on_summon_timer_timeout"]

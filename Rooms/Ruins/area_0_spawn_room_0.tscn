@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cm0xoljngpsyv" path="res://Rooms/room.tscn" id="1_ms5fi"]
 [ext_resource type="PackedScene" uid="uid://d3f8c08lmtnly" path="res://Rooms/Furnitures and Traps/front_facing_door.tscn" id="2_aqgtc"]
-[ext_resource type="PackedScene" uid="uid://dv4x0e8v6o7y6" path="res://Characters/Enemies/Launcher/launcher.tscn" id="3_2sbpb"]
+[ext_resource type="PackedScene" uid="uid://c15effulnr88g" path="res://Characters/Enemies/Shepherd/shepherd.tscn" id="3_2sbpb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aqgtc"]
 size = Vector2(64, 32)
@@ -26,5 +26,5 @@ position = Vector2(136, 184)
 position = Vector2(304, 112)
 shape = SubResource("RectangleShape2D_aqgtc")
 
-[node name="Launcher" parent="." index="12" unique_id=542487015 instance=ExtResource("3_2sbpb")]
-position = Vector2(227, 120)
+[node name="Shepherd" parent="." index="12" unique_id=542487015 instance=ExtResource("3_2sbpb")]
+position = Vector2(224, 124)
