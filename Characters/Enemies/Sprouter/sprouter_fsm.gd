@@ -8,7 +8,7 @@ func _init() -> void:
 	_add_state("dead")
 	
 func _ready() -> void:
-	set_state(states.retreating)
+	set_state(states.moving)
 
 func _state_logic(_delta: float) -> void:
 	if state == states.moving:

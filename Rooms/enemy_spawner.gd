@@ -11,6 +11,7 @@ const ENEMY_SCENES: Dictionary = {
 	"SPIKER": preload("res://Characters/Enemies/Spiker/spiker.tscn"),
 	"SNAIL": preload("res://Characters/Enemies/Snail/snail.tscn"),
 	"LAUNCHER": preload("res://Characters/Enemies/Launcher/launcher.tscn"),
+	"SHEPHERD": preload("res://Characters/Enemies/Shepherd/shepherd.tscn"),
 	"SLIME_BOSS": preload("res://Characters/Enemies/Bosses/slime_boss.tscn"),
 	"BIG_CRAWLER_MINIBOSS": preload("res://Characters/Enemies/Big Crawler/big_crawler.tscn"),
 	"MECH_BOSS": preload("res://Characters/Enemies/Bosses/broken_mech_boss.tscn")
@@ -33,10 +34,8 @@ func spawn_random_enemy() -> void:
 				3: enemy = ENEMY_SCENES.FLYING_CREATURE.instantiate()
 		1:
 			match random:
-				#spiker, leech, sprouter
-				#green farmer
 				0: enemy = ENEMY_SCENES.SPIKER.instantiate()
-				1: enemy = ENEMY_SCENES.LEECH.instantiate() #replace with shepherd
+				1: enemy = ENEMY_SCENES.SHEPHERD.instantiate()
 				2: enemy = ENEMY_SCENES.SPROUTER.instantiate()
 				3: enemy = ENEMY_SCENES.SNAIL.instantiate()
 		2:

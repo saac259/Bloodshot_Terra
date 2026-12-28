@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cm0xoljngpsyv" path="res://Rooms/room.tscn" id="1_vecoc"]
 [ext_resource type="PackedScene" uid="uid://d3f8c08lmtnly" path="res://Rooms/Furnitures and Traps/front_facing_door.tscn" id="2_ykfgh"]
 [ext_resource type="PackedScene" uid="uid://d1c434rng4pr" path="res://Currencies and Shops/free_crystal.tscn" id="3_8mr5h"]
+[ext_resource type="PackedScene" uid="uid://dhyqj70yegg0p" path="res://Currencies and Shops/scrapyard shop/scrappy_character.tscn" id="4_rqq5v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_thutw"]
 size = Vector2(64, 32)
@@ -31,3 +32,6 @@ shape = SubResource("RectangleShape2D_thutw")
 
 [node name="FreeCrystal" parent="." index="10" unique_id=532086475 instance=ExtResource("3_8mr5h")]
 position = Vector2(224, 120)
+
+[node name="ScrappyCharacter" parent="." index="12" unique_id=322231290 instance=ExtResource("4_rqq5v")]
+position = Vector2(264, 88)

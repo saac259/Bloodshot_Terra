@@ -4,7 +4,7 @@ const projectile_scene = preload("res://Weapons/sprouter_projectile.tscn")
 
 const MAX_DISTANCE_TO_PLAYER: int = 80
 const MIN_DISTANCE_TO_PLAYER: int = 40
-var distance_to_player: float
+var distance_to_player: float = 100
 
 var aggressive: bool = false
 
