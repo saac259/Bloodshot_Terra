@@ -25,5 +25,3 @@ texture = ExtResource("2_24puh")
 hframes = 10
 vframes = 10
 frame = 35
-
-[connection signal="body_exited" from="." to="." method="_on_body_exited"]

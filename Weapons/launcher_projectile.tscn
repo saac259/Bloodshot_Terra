@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dngyixvyyf23u"]
+
+[ext_resource type="Script" uid="uid://7apn5mmlskdy" path="res://Weapons/launcher_projectile.gd" id="1_f8lc1"]
+[ext_resource type="Texture2D" uid="uid://cf11nh46scj0w" path="res://Art/my own art :thumbsup:/enemies/launcher_resources.png" id="2_d7nkm"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_damn6"]
+radius = 4.0
+height = 16.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujk1g"]
+atlas = ExtResource("2_d7nkm")
+region = Rect2(16, 112, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t112v"]
+atlas = ExtResource("2_d7nkm")
+region = Rect2(32, 112, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7ujb"]
+atlas = ExtResource("2_d7nkm")
+region = Rect2(48, 112, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u6nwr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujk1g")
+}],
+"loop": 1,
+"name": &"dropped",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t112v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d7ujb")
+}],
+"loop": 1,
+"name": &"rocket",
+"speed": 10.0
+}]
+
+[node name="Hitbox" type="Area2D" unique_id=1010362563]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_f8lc1")
+damage = 2
+metadata/_custom_type_script = "uid://dtteoe71rhmfs"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1198281134]
+rotation = 0.7853982
+shape = SubResource("CapsuleShape2D_damn6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1872180265]
+rotation = 0.7853982
+sprite_frames = SubResource("SpriteFrames_u6nwr")
+animation = &"rocket"
+frame_progress = 0.7953548

@@ -72,6 +72,7 @@ position = Vector2(240, 234)
 characters_per_second = 16
 
 [node name="ScreenEffects" parent="UI" unique_id=1645170197 instance=ExtResource("12_215e1")]
+visible = false
 position = Vector2(240, 135)
 
 [node name="Rooms" type="Node2D" parent="." unique_id=1353587236]
