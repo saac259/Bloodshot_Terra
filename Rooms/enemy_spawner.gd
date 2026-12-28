@@ -36,7 +36,7 @@ func spawn_random_enemy() -> void:
 				#spiker, leech, sprouter
 				#green farmer
 				0: enemy = ENEMY_SCENES.SPIKER.instantiate()
-				1: enemy = ENEMY_SCENES.LEECH.instantiate() #replace with farmer
+				1: enemy = ENEMY_SCENES.LEECH.instantiate() #replace with shepherd
 				2: enemy = ENEMY_SCENES.SPROUTER.instantiate()
 				3: enemy = ENEMY_SCENES.SNAIL.instantiate()
 		2:
@@ -45,8 +45,8 @@ func spawn_random_enemy() -> void:
 				#other red robot
 				0: enemy = ENEMY_SCENES.LAUNCHER.instantiate()
 				1: enemy = ENEMY_SCENES.GOBLIN.instantiate()
-				2: enemy = ENEMY_SCENES.CRAWLER.instantiate()
-				3: enemy = ENEMY_SCENES.SNAIL.instantiate()
+				2: enemy = ENEMY_SCENES.CRAWLER.instantiate() #replace with red soldier
+				3: enemy = ENEMY_SCENES.SNAIL.instantiate() #replace with a diff red robot
 	add_sibling(enemy)
 	enemy.global_position = self.global_position
 			

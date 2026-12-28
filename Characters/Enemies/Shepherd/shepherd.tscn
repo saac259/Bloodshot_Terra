@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c15effulnr88g"]
+
+[ext_resource type="PackedScene" uid="uid://esdbtchl8d5c" path="res://Characters/Enemies/enemy.tscn" id="1_vic8b"]
+
+[node name="Shepherd" unique_id=542487015 instance=ExtResource("1_vic8b")]
+max_hp = 5
+hp = 5
