@@ -36,6 +36,16 @@ var valid_spawn_points: Array = []
 @onready var spawn_area: Area2D = get_node("SpawnArea")
 
 const ENEMY_SCENES: Dictionary = {
+	"FLYING_CREATURE": preload("res://Characters/Enemies/Flying Creature/flying_creature.tscn"),
+	"GOBLIN": preload("res://Characters/Enemies/Goblin/goblin.tscn"),
+	"CRAWLER": preload("res://Characters/Enemies/Crawler/crawler.tscn"),
+	"SPROUTER": preload("res://Characters/Enemies/Sprouter/sprouter.tscn"),
+	"LEECH": preload("res://Characters/Enemies/Leech/leech.tscn"),
+	"SPIKER": preload("res://Characters/Enemies/Spiker/spiker.tscn"),
+	"SNAIL": preload("res://Characters/Enemies/Snail/snail.tscn"),
+	"LAUNCHER": preload("res://Characters/Enemies/Launcher/launcher.tscn"),
+	"SHEPHERD": preload("res://Characters/Enemies/Shepherd/shepherd.tscn"),
+	"SLIME_BOSS": preload("res://Characters/Enemies/Bosses/slime_boss.tscn"),
 	"BIG_CRAWLER_MINIBOSS": preload("res://Characters/Enemies/Big Crawler/big_crawler.tscn"),
 	"MECH_BOSS": preload("res://Characters/Enemies/Bosses/broken_mech_boss.tscn")
 }

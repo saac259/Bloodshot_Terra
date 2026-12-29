@@ -50,6 +50,15 @@ layout_mode = 2
 action_mode = 0
 text = "Options"
 
+[node name="Clear" type="Button" parent="CenterContainer/VBoxContainer" unique_id=698372442]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.27450982, 0.27450982, 1)
+theme_override_colors/font_focus_color = Color(1, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0, 0, 1)
+text = "Clear Save"
+
 [node name="Quit" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1828445452]
 layout_mode = 2
 action_mode = 0
@@ -104,10 +113,47 @@ text = "Apply Changes"
 layout_mode = 2
 text = "Close Menu"
 
+[node name="ConfirmPopup" type="PopupPanel" parent="." unique_id=476278409]
+oversampling_override = 1.0
+initial_position = 1
+size = Vector2i(260, 120)
+theme_override_styles/panel = SubResource("StyleBoxFlat_7vrkn")
+
+[node name="MarginContainer" type="MarginContainer" parent="ConfirmPopup" unique_id=460868424]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ConfirmPopup/MarginContainer" unique_id=897426282]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ConfirmPopup/MarginContainer/VBoxContainer" unique_id=1345803417]
+layout_mode = 2
+text = "This will completely
+erase your save file.
+Do you want to do this?"
+
+[node name="Yes" type="Button" parent="ConfirmPopup/MarginContainer/VBoxContainer" unique_id=1731508444]
+layout_mode = 2
+text = "Yes"
+
+[node name="No" type="Button" parent="ConfirmPopup/MarginContainer/VBoxContainer" unique_id=1878594453]
+layout_mode = 2
+text = "No"
+
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Clear" to="." method="_on_clear_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="OptionsPopup/MarginContainer/VBoxContainer/Default" to="." method="_on_default_pressed"]
 [connection signal="pressed" from="OptionsPopup/MarginContainer/VBoxContainer/Legible" to="." method="_on_legible_pressed"]
 [connection signal="pressed" from="OptionsPopup/MarginContainer/VBoxContainer/Apply" to="." method="_on_apply_pressed"]
 [connection signal="pressed" from="OptionsPopup/MarginContainer/VBoxContainer/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="ConfirmPopup/MarginContainer/VBoxContainer/Yes" to="." method="_on_save_clear_yes_pressed"]
+[connection signal="pressed" from="ConfirmPopup/MarginContainer/VBoxContainer/No" to="." method="_on_save_clear_no_pressed"]

@@ -185,3 +185,27 @@ func get_first_try() -> bool:
 	if config.load(SAVE_PATH) != OK:
 		return false
 	return config.get_value(PROGRESSION_SECTION, FIRST_TRY_KEY, false)
+
+func clear_save_fully() -> void:
+	var config = ConfigFile.new()
+	config.load(SAVE_PATH)
+	if config.load(SAVE_PATH) != OK:
+		return
+	config.set_value(USER_PREFERENCE_SECTION, FONT_KEY, 0)
+	config.set_value(PROGRESSION_SECTION, TUTORIAL_KEY, false)
+	config.set_value(PROGRESSION_SECTION, SAFE_FLOOR_KEY, 0)
+	config.set_value(PROGRESSION_SECTION, SAFE_ROOM_KEY, 0)
+	config.set_value(PROGRESSION_SECTION, HAS_SAVED_KEY, false)
+	config.set_value(PROGRESSION_SECTION, CHAPTER_KEY, 0)
+	config.set_value(PROGRESSION_SECTION, FIRST_TRY_KEY, false)
+	config.set_value(CURRENCY_SECTION, CURRENCY_KEY, 0)
+	config.set_value(CURRENCY_SECTION, BOSS_CRYSTAL_KEY, 0)
+	config.set_value(UPGRADE_SECTION, HEALTH_KEY, 0)
+	config.set_value(UPGRADE_SECTION, SPEED_KEY, 0)
+	config.set_value(UPGRADE_SECTION, DAMAGE_KEY, 0)
+	config.set_value(UPGRADE_SECTION, EXPLODE_KEY, false)
+	config.set_value(UPGRADE_SECTION, SWIM_KEY, false)
+	config.set_value(UPGRADE_SECTION, GRAPPLE_KEY, false)
+	config.set_value(UPGRADE_SECTION, UPGRADE_AMOUNT_KEY, 0)
+	config.set_value(TOOL_SECTION, TOOL_ARRAY_KEY, [])
+	config.save(SAVE_PATH)
