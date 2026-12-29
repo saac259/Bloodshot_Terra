@@ -13,6 +13,8 @@ func _ready() -> void:
 
 func _on_start_pressed() -> void:
 	if SaveFile.is_tutorial_complete():
+		SavedData.fetch_data()
+		SavedData.reset_data() 
 		SceneTransistor.start_transition_to("res://pre_game_area.tscn")
 		#SceneTransistor.start_transition_to("res://game.tscn")
 	else:
