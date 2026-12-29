@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://b7wfmqen8r72w"]
+
+[ext_resource type="Script" uid="uid://cumofwvx1oscw" path="res://UI/Pause Menu/pause_menu.gd" id="1_e11wt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8siy5"]
+bg_color = Color(0.098767385, 0.098767385, 0.098767385, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.021061355, 0.021061355, 0.021061355, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1857952312]
+process_mode = 3
+script = ExtResource("1_e11wt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=698147569]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.41568628)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=539013490]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1435947256]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=247942107]
+layout_mode = 2
+text = "Game paused!"
+
+[node name="Unpause" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1895918211]
+layout_mode = 2
+text = "Unpause game"
+
+[node name="Options" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1411509804]
+layout_mode = 2
+action_mode = 0
+text = "Options"
+
+[node name="Abandon" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2081279321]
+layout_mode = 2
+text = "Abandon run"
+
+[node name="Quit" type="Button" parent="CenterContainer/VBoxContainer" unique_id=748419097]
+layout_mode = 2
+action_mode = 0
+text = "Quit game"
+
+[node name="OptionsPopup" type="PopupPanel" parent="." unique_id=213656005]
+oversampling_override = 1.0
+initial_position = 1
+size = Vector2i(240, 160)
+theme_override_styles/panel = SubResource("StyleBoxFlat_8siy5")
+
+[node name="MarginContainer" type="MarginContainer" parent="OptionsPopup" unique_id=1352013161]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 235.0
+offset_bottom = 155.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OptionsPopup/MarginContainer" unique_id=1128049817]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="OptionsPopup/MarginContainer/VBoxContainer" unique_id=1424660257]
+layout_mode = 2
+text = "Select a font:"
+
+[node name="Default" type="Button" parent="OptionsPopup/MarginContainer/VBoxContainer" unique_id=54327182]
+layout_mode = 2
+text = "Default"
+
+[node name="Legible" type="Button" parent="OptionsPopup/MarginContainer/VBoxContainer" unique_id=1619173998]
+layout_mode = 2
+text = "More Legible"
+
+[node name="Label2" type="Label" parent="OptionsPopup/MarginContainer/VBoxContainer" unique_id=1408900558]
+layout_mode = 2
+text = "Save your changes:"
+
+[node name="Apply" type="Button" parent="OptionsPopup/MarginContainer/VBoxContainer" unique_id=1062108269]
+layout_mode = 2
+text = "Apply Changes"
+
+[node name="Close" type="Button" parent="OptionsPopup/MarginContainer/VBoxContainer" unique_id=1058003630]
+layout_mode = 2
+text = "Close Menu"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Unpause" to="." method="_on_unpause_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Abandon" to="." method="_on_abandon_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="OptionsPopup/MarginContainer/VBoxContainer/Default" to="." method="_on_default_pressed"]
+[connection signal="pressed" from="OptionsPopup/MarginContainer/VBoxContainer/Legible" to="." method="_on_legible_pressed"]
+[connection signal="pressed" from="OptionsPopup/MarginContainer/VBoxContainer/Apply" to="." method="_on_apply_pressed"]
+[connection signal="pressed" from="OptionsPopup/MarginContainer/VBoxContainer/Close" to="." method="_on_close_pressed"]
