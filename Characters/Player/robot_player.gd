@@ -310,7 +310,10 @@ func apply_speed() -> void:
 	else:
 		max_speed = blue_speed + SavedData.speed_upgrade
 	if swimming:
-		max_speed = 150
+		if SavedData.swimming_upgrade:
+			max_speed = 160
+		else:
+			max_speed = 140
 
 #grapple functions
 func slow_time() -> void:

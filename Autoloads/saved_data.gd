@@ -24,6 +24,9 @@ var boss_crystal: int = 0
 var health_upgrade: int = 0
 var speed_upgrade: int = 0
 var damage_upgrade: int = 0
+var swimming_upgrade: bool = false
+var explosion_upgrade: bool = false
+var grapple_upgrade: bool = false
 var times_upgraded: int = 0
 
 var safety_floor: int = 0
