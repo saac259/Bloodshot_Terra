@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c3r47k48e2wv2" path="res://pre_game_area.gd" id="1_7rr80"]
 [ext_resource type="Script" uid="uid://b8i2h5ucuwx1j" path="res://ui.gd" id="1_vn4ly"]
 [ext_resource type="Texture2D" uid="uid://b0andyys60nwi" path="res://Art/my own art :thumbsup:/broken mech boss/boss_bar_background.png" id="2_7rr80"]
+[ext_resource type="PackedScene" uid="uid://b7wfmqen8r72w" path="res://UI/Pause Menu/pause_menu.tscn" id="2_qvaqc"]
 [ext_resource type="Texture2D" uid="uid://cabu5xus5qn3x" path="res://Art/my own art :thumbsup:/broken mech boss/boss_bar_foreground.png" id="3_ycjq2"]
 [ext_resource type="Texture2D" uid="uid://6dj8hjip4wgc" path="res://Art/my own art :thumbsup:/broken mech boss/boss_bar_middle_bar.png" id="4_g4k0v"]
 [ext_resource type="PackedScene" uid="uid://b5u6bn5065xuu" path="res://UI/Health Bar/health_bar.tscn" id="5_bwc2p"]
@@ -18,6 +19,8 @@
 
 [node name="preGameArea" type="Node2D" unique_id=85506240]
 script = ExtResource("1_7rr80")
+
+[node name="PauseMenu" parent="." unique_id=1857952312 instance=ExtResource("2_qvaqc")]
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=689757420]
 script = ExtResource("1_vn4ly")

@@ -3,16 +3,22 @@
 [ext_resource type="Script" uid="uid://byilad3dptsbn" path="res://Currencies and Shops/engineer shop/boss_crystal_upgrade_menu.gd" id="1_up1au"]
 [ext_resource type="Texture2D" uid="uid://di2i6ga64elvb" path="res://Art/my own art :thumbsup:/currency + shops/upgrade plates/upgrade_plate_health.png" id="2_8slpl"]
 [ext_resource type="Texture2D" uid="uid://c6umcw6aik84s" path="res://Art/my own art :thumbsup:/currency + shops/upgrade plates/upgrade_plate_speed.png" id="4_py23o"]
+[ext_resource type="Texture2D" uid="uid://bmsamdlv218jf" path="res://Art/my own art :thumbsup:/currency + shops/upgrade plates/upgrade_plate_explosion.png" id="5_nb2fi"]
+[ext_resource type="Texture2D" uid="uid://cq8v58075p7t" path="res://Art/my own art :thumbsup:/currency + shops/upgrade plates/upgrade_plate_swimming.png" id="6_t678t"]
 [ext_resource type="Texture2D" uid="uid://b8rts6opsn1j8" path="res://Art/my own art :thumbsup:/currency + shops/upgrade plates/upgrade_plate_strength.png" id="6_u4571"]
+[ext_resource type="Texture2D" uid="uid://74d3vjdjhm0t" path="res://Art/my own art :thumbsup:/currency + shops/upgrade plates/upgrade_plate_grapple.png" id="7_c71pp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_thutw"]
 size = Vector2(128, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3tmb8"]
+size = Vector2(64, 64)
 
 [node name="BossCrystalUpgradeMenu" type="Node2D" unique_id=1159801255]
 script = ExtResource("1_up1au")
 
 [node name="Health" type="Sprite2D" parent="." unique_id=497845755]
-position = Vector2(96, 136)
+position = Vector2(96, 64)
 texture = ExtResource("2_8slpl")
 
 [node name="HealthArea2D" type="Area2D" parent="Health" unique_id=387479427]
@@ -21,7 +27,7 @@ texture = ExtResource("2_8slpl")
 shape = SubResource("RectangleShape2D_thutw")
 
 [node name="Strength" type="Sprite2D" parent="." unique_id=91870945]
-position = Vector2(240, 136)
+position = Vector2(240, 64)
 texture = ExtResource("6_u4571")
 
 [node name="StrengthArea2D" type="Area2D" parent="Strength" unique_id=1779058185]
@@ -30,7 +36,7 @@ texture = ExtResource("6_u4571")
 shape = SubResource("RectangleShape2D_thutw")
 
 [node name="Speed" type="Sprite2D" parent="." unique_id=169791866]
-position = Vector2(384, 136)
+position = Vector2(384, 64)
 texture = ExtResource("4_py23o")
 
 [node name="SpeedArea2D" type="Area2D" parent="Speed" unique_id=582253404]
@@ -38,6 +44,42 @@ texture = ExtResource("4_py23o")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Speed/SpeedArea2D" unique_id=1901844866]
 shape = SubResource("RectangleShape2D_thutw")
 
+[node name="Explode" type="Sprite2D" parent="." unique_id=1270456439]
+position = Vector2(96, 206)
+scale = Vector2(2, 2)
+texture = ExtResource("5_nb2fi")
+hframes = 2
+
+[node name="ExplodeArea2D" type="Area2D" parent="Explode" unique_id=82149928]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Explode/ExplodeArea2D" unique_id=1020986059]
+shape = SubResource("RectangleShape2D_3tmb8")
+
+[node name="Swim" type="Sprite2D" parent="." unique_id=1954561614]
+position = Vector2(240, 206)
+scale = Vector2(2, 2)
+texture = ExtResource("6_t678t")
+hframes = 2
+
+[node name="SwimArea2D" type="Area2D" parent="Swim" unique_id=1460114744]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Swim/SwimArea2D" unique_id=1248416937]
+shape = SubResource("RectangleShape2D_3tmb8")
+
+[node name="Grapple" type="Sprite2D" parent="." unique_id=885468736]
+position = Vector2(384, 206)
+scale = Vector2(2, 2)
+texture = ExtResource("7_c71pp")
+hframes = 2
+
+[node name="GrappleArea2D" type="Area2D" parent="Grapple" unique_id=834035629]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grapple/GrappleArea2D" unique_id=1761224204]
+shape = SubResource("RectangleShape2D_3tmb8")
+
 [connection signal="input_event" from="Health/HealthArea2D" to="." method="_on_health_area_2d_input_event"]
 [connection signal="input_event" from="Strength/StrengthArea2D" to="." method="_on_strength_area_2d_input_event"]
 [connection signal="input_event" from="Speed/SpeedArea2D" to="." method="_on_speed_area_2d_input_event"]
+[connection signal="input_event" from="Explode/ExplodeArea2D" to="." method="_on_explode_area_2d_input_event"]
+[connection signal="input_event" from="Swim/SwimArea2D" to="." method="_on_swim_area_2d_input_event"]
+[connection signal="input_event" from="Grapple/GrappleArea2D" to="." method="_on_grapple_area_2d_input_event"]
