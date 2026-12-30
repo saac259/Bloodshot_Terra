@@ -111,10 +111,12 @@ func _move_enemy_markers() -> void:
 	if valid_spawn_points.is_empty():
 		print("there's no valid spawn points")
 		return
+	var temporary_array: Array = valid_spawn_points.duplicate()
 	for enemy_position in enemy_positions_container.get_children():
-		var random_point = valid_spawn_points.pick_random()
+		var random_point = temporary_array.pick_random()
 		var random_point_pos = tilemap.to_global(tilemap.map_to_local(random_point))
 		enemy_position.global_position = random_point_pos
+		temporary_array.erase(random_point)
 		
 func _spawn_enemies() -> void:
 	if spawn_wave < 3:

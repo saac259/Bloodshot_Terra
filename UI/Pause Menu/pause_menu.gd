@@ -37,6 +37,7 @@ func _on_options_pressed() -> void:
 func _on_abandon_pressed() -> void:
 	get_tree().paused = false
 	SavedData.reset_data()
+	SaveFile.set_first_try(false)
 	SavedData.engineer_shop_mode = false
 	SceneTransistor.start_transition_to("res://pre_game_area.tscn")
 	
