@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cjuyfe71hi1w5"]
+
+[ext_resource type="Script" uid="uid://q0ur2ssteh6v" path="res://Characters/Player/player_swim_spikes.gd" id="1_2gv6l"]
+[ext_resource type="Script" uid="uid://dtteoe71rhmfs" path="res://Characters/Player/hitbox.gd" id="2_8isim"]
+
+[sub_resource type="Animation" id="Animation_x0l32"]
+resource_name = "spike_up"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e3wpn"]
+_data = {
+&"spike_up": SubResource("Animation_x0l32")
+}
+
+[node name="PlayerSwimSpikes" type="Node2D" unique_id=1064619504]
+script = ExtResource("1_2gv6l")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=177163583]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=860776987]
+libraries/ = SubResource("AnimationLibrary_e3wpn")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1317579851]
+script = ExtResource("2_8isim")
+metadata/_custom_type_script = "uid://dtteoe71rhmfs"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2140408539]

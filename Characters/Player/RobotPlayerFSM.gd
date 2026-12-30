@@ -78,7 +78,7 @@ func _enter_state(_previous_state: int, new_state: int) -> void:
 				if SavedData.grapple_upgrade:
 					tween.set_trans(Tween.TRANS_QUART)
 				else: 
-					tween.set_trans(Tween.TRANS_CUBIC)
+					tween.set_trans(Tween.TRANS_QUAD)
 				tween.tween_property(parent, "global_position", parent.grapple_selected_enemy.global_position, 0.5)
 				animation_player.play("successful_grapple")
 				print("successful grapple")

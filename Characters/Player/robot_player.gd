@@ -47,6 +47,8 @@ var current_weapon: Node2D
 #abilities
 @onready var player_explosion: Node2D = get_node("PlayerExplosion")
 @export var swimming: bool = false
+const swim_spike = preload("res://Characters/Player/player_swim_spikes.tscn")
+var swim_spikes: Array = []
 @export var grappling: bool = false
 @export var grapple_successful: bool = false
 @export var grapple_selected_enemy: Node2D
@@ -315,6 +317,18 @@ func apply_speed() -> void:
 		else:
 			max_speed = 140
 
+func summon_swim_spike() -> void:
+	if SavedData.swimming_upgrade:
+		var summoned_spike = swim_spike.instantiate()
+		add_child(summoned_spike)
+		swim_spikes.append(summoned_spike)
+		if swim_spikes.size() > 3:
+			swim_spikes.pop_front()
+	
+func swim_spikes_up() -> void:
+	for spike in swim_spikes:
+		spike.spike_up()
+	
 #grapple functions
 func slow_time() -> void:
 	emit_signal("grapple_screen_effect")
@@ -323,7 +337,13 @@ func slow_time() -> void:
 func reset_time() -> void:
 	Engine.time_scale = 1.0
 
-func set_grapple_knockback() -> void:
+func set_grapple_values() -> void:
+	if SavedData.grapple_upgrade:
+		grapple_hitbox.damage = 4
+		grapple_hitbox.knockback_force = 800
+	else:
+		grapple_hitbox.damage = 3
+		grapple_hitbox.knockback_force = 600
 	grapple_hitbox.knockback_direction = (get_global_mouse_position() - global_position).normalized()
 
 func is_grapple_target_valid() -> bool:
