@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://by7pa40daogge"]
+
+[ext_resource type="Script" uid="uid://dy02vr3s333dh" path="res://Rooms/Furnitures and Traps/floor_transition.gd" id="1_ewa18"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_thutw"]
+size = Vector2(32, 32)
+
+[node name="FloorTransition" type="Area2D" unique_id=386362262]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ewa18")
+
+[node name="SceneTimer" type="Timer" parent="." unique_id=1573649478]
+wait_time = 0.5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=445316795]
+shape = SubResource("RectangleShape2D_thutw")
+
+[node name="PlayerMoveMarker" type="Marker2D" parent="." unique_id=1158827735]
+position = Vector2(0, -80)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="SceneTimer" to="." method="_on_scene_timer_timeout"]

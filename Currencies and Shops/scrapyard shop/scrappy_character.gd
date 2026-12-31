@@ -7,7 +7,7 @@ var bought_out: bool = false
 
 func _ready() -> void:
 	animation_player.play("idle")
-	selling_item = randi() % 3
+	selling_item = randi() % 4
 	#selling_item = 2
 
 
@@ -22,6 +22,8 @@ func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int
 						await sell_animas()
 					2:
 						await sell_crossbow()
+					3:
+						await sell_grenade_launcher()
 			else:
 				Game.text_box.display_text_array(["I don't have anything else to sell you.", "Next time we meet, I'll probably be restocked."])
 
@@ -49,7 +51,7 @@ func sell_animas() -> void:
 		Game.text_box.display_text_array(["Please? I really need the money.", "The boss has me scavenging every day, I need this!"])
 
 func sell_crossbow() -> void:
-	await Game.text_box.display_text_array(["Hey! You! Come over here!", "I have a weapon for sale, it can stun anything!", "100 Opuls for it, how 'bout that?"])
+	await Game.text_box.display_text_array(["Hey! You! Come over here!", "I have a tool for sale, it can stun anything!", "100 Opuls for it, how 'bout that?"])
 	await Game.text_box.ask_question("Purchase the crossbow?")
 	var answer = Game.text_box.answer
 	if answer and SavedData.per_run_currency >= 100:
@@ -61,3 +63,17 @@ func sell_crossbow() -> void:
 		SavedData.per_run_currency -= 100
 	else:
 		Game.text_box.display_text_array(["Please? I really need the money.", "I just need food on the table..."])
+
+func sell_grenade_launcher() -> void:
+	await Game.text_box.display_text_array(["Hey! You! Come over here!", "I have a tool for sale, it can slow enemies!", "70 Opuls for it, how 'bout that?"])
+	await Game.text_box.ask_question("Purchase the smoke grenade launcher?")
+	var answer = Game.text_box.answer
+	if answer and SavedData.per_run_currency >= 70:
+		bought_out = true
+		var weapon = load("res://Weapons/smoke_grenade.tscn").instantiate()
+		weapon.on_floor = true
+		get_tree().current_scene.add_child(weapon)
+		weapon.global_position = self.global_position + Vector2.DOWN * 16
+		SavedData.per_run_currency -= 70
+	else:
+		Game.text_box.display_text_array(["Please? I really need the money.", "Anything for my next meal..."])
