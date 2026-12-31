@@ -6,11 +6,11 @@ extends Node2D
 
 func _ready() -> void:
 	if SavedData.explosion_upgrade:
-		explode.frame = 2
+		explode.frame = 1
 	if SavedData.swimming_upgrade:
-		swim.frame = 2
+		swim.frame = 1
 	if SavedData.grapple_upgrade:
-		grapple.frame = 2
+		grapple.frame = 1
 
 func _leave_boss_crystal_upgrades() -> void:
 	SavedData.times_upgraded += 1

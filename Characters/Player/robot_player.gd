@@ -321,9 +321,11 @@ func apply_speed() -> void:
 func summon_swim_spike() -> void:
 	if SavedData.swimming_upgrade:
 		var summoned_spike = swim_spike.instantiate()
-		add_child(summoned_spike)
+		get_tree().current_scene.add_child(summoned_spike)
+		summoned_spike.global_position = self.global_position
 		swim_spikes.append(summoned_spike)
 		if swim_spikes.size() > 3:
+			swim_spikes[0].queue_free()
 			swim_spikes.pop_front()
 	
 func swim_spikes_up() -> void:

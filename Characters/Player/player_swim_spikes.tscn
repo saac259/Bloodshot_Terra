@@ -161,7 +161,7 @@ libraries/ = SubResource("AnimationLibrary_e3wpn")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1317579851]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 4
 script = ExtResource("2_8isim")
 metadata/_custom_type_script = "uid://dtteoe71rhmfs"
 
