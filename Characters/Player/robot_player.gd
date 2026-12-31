@@ -54,6 +54,7 @@ var swim_spikes: Array = []
 @export var grapple_selected_enemy: Node2D
 @onready var grapple_hitbox: Hitbox = get_node("GrappleHitbox")
 @onready var grapple_raycast: RayCast2D = get_node("GrappleRaycast")
+@onready var grapple_aura: Node2D = get_node("PlayerGrappleAura")
 
 #screen effect signals
 signal dead_screen_effect
@@ -328,6 +329,7 @@ func summon_swim_spike() -> void:
 func swim_spikes_up() -> void:
 	for spike in swim_spikes:
 		spike.spike_up()
+	swim_spikes.clear()
 	
 #grapple functions
 func slow_time() -> void:
@@ -338,6 +340,7 @@ func reset_time() -> void:
 	Engine.time_scale = 1.0
 
 func set_grapple_values() -> void:
+	grapple_aura.show_aura(SavedData.grapple_upgrade)
 	if SavedData.grapple_upgrade:
 		grapple_hitbox.damage = 4
 		grapple_hitbox.knockback_force = 800

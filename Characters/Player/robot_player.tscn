@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dh3682iwsokoh" path="res://Art/my own art :thumbsup:/player/robot_to_swimming.png" id="4_ckt7s"]
 [ext_resource type="PackedScene" uid="uid://cqn8e8djcuib5" path="res://Weapons/robot_weapon_arm.tscn" id="4_sjwoe"]
 [ext_resource type="Texture2D" uid="uid://c4lm61wg7nmi0" path="res://Art/my own art :thumbsup:/player/robot_head_idle.png" id="5_sjwoe"]
+[ext_resource type="PackedScene" uid="uid://45kq5ponqa6o" path="res://Characters/Player/player_grapple_aura.tscn" id="6_m7m4t"]
 [ext_resource type="PackedScene" uid="uid://cmgot6ydvv4yx" path="res://Characters/Player/player_explosion.tscn" id="6_s276v"]
 [ext_resource type="Texture2D" uid="uid://d33alf23fnoib" path="res://Art/my own art :thumbsup:/player/robot_shadow.png" id="7_kjrxp"]
 [ext_resource type="Script" uid="uid://dtteoe71rhmfs" path="res://Characters/Player/hitbox.gd" id="9_lsik0"]
@@ -1242,7 +1243,7 @@ tracks/2/path = NodePath("GrappleHitbox/CollisionShape2D:disabled")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.5),
+"times": PackedFloat32Array(0.1, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -1636,6 +1637,8 @@ material = SubResource("ShaderMaterial_kjrxp")
 position = Vector2(-0.5, 0)
 sprite_frames = SubResource("SpriteFrames_hns3o")
 animation = &"start swimming"
+
+[node name="PlayerGrappleAura" parent="." unique_id=1678737849 instance=ExtResource("6_m7m4t")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2121555736]
 position = Vector2(0, 4)
