@@ -4,7 +4,7 @@ func get_comms_start(chapter: int) -> void:
 	get_tree().paused = true
 	match chapter:
 		1:
-			await Game.text_box.display_text_array(["Hello, Robot. This is your captain speaking.", "This is an area known as The Ruins.", "Your mission is to destroy a group of wild robots.", "Ironic, huh? Some part of me hopes that you fail."])
+			await Game.text_box.display_text_array(["Hello, robot. This is your captain speaking.", "This is an area known as The Ruins.", "Your mission is to destroy a group of wild robots.", "Ironic, huh? Some part of me hopes that you fail."])
 		2:
 			await Game.text_box.display_text_array(["Hello. This is your captain speaking.", "This mission continues your work in The Ruins.", "Your goal is to hunt down a captain of the red tribe.", "He and his squad have been spying on our operations.", "We cannot allow the red tribe any information."])
 		3:
