@@ -35,6 +35,7 @@ animations = [{
 size = Vector2(264, 68)
 
 [node name="NewTextBox" type="Node2D" unique_id=504923940]
+process_mode = 3
 script = ExtResource("1_112cl")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1861896266]

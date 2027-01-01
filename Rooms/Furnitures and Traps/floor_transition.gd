@@ -11,6 +11,7 @@ func _on_body_entered(_body: Node2D) -> void:
 	await move_player_to_marker()
 
 func move_player_to_marker() -> void:
+	Game.player.switch_camera()
 	Game.player.movement_allowed = false
 	Game.player.collision_shape.disabled = true
 	Game.player.mov_direction = Vector2.ZERO

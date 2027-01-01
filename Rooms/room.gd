@@ -65,7 +65,8 @@ func _on_enemy_killed() -> void:
 		else:
 			if boss_room or miniboss_room:
 				Game.player.in_combat = false
-				await Game.boss_crystal.boss_crystal_picked_up
+				if boss_room:
+					await Game.boss_crystal.boss_crystal_picked_up
 				_open_doors()
 			else:
 				if spawn_wave < 3:
@@ -150,4 +151,6 @@ func _on_player_detector_body_entered(body: Node2D) -> void:
 		elif end_room:
 			_close_entrance()
 		else:
+			if room_number == 0 and SavedData.num_floor == 1:
+				CaptainComms.get_comms_start(SavedData.current_chapter)
 			_open_doors()
