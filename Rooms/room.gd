@@ -151,6 +151,6 @@ func _on_player_detector_body_entered(body: Node2D) -> void:
 		elif end_room:
 			_close_entrance()
 		else:
-			if room_number == 0 and SavedData.num_floor == 1:
+			if room_number == 0 and SavedData.num_floor == 0:
 				CaptainComms.get_comms_start(SavedData.current_chapter)
 			_open_doors()
