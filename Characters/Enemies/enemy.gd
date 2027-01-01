@@ -10,6 +10,7 @@ class_name Enemy
 @export var possible_to_grapple: bool = false
 
 @onready var grapple_indicator: AnimatedSprite2D = get_node("GrappleIndicator")
+@onready var stun_timer: Timer = get_node("StunTimer")
 
 func _ready() -> void:
 	var __ = connect("tree_exited", Callable(get_parent(), "_on_enemy_killed"))
@@ -36,8 +37,9 @@ func _get_path_to_player() -> void:
 	navigation_agent.target_position = player.position
 	
 func _become_stunned() -> void:
-	if not boss_enemy:
+	if not boss_enemy and not stunned:
 		stunned = true
+		stun_timer.start()
 		mov_direction = Vector2.ZERO
 		
 func _become_invincible() -> void:
@@ -64,3 +66,6 @@ func _on_grapple_area_input_event(_viewport: Node, event: InputEvent, _shape_idx
 					
 func get_smoked() -> void:
 	speed_multiplier = 0.5
+
+func _on_stun_timer_timeout() -> void:
+	stunned = false

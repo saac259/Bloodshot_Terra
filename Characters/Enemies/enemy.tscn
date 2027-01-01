@@ -62,7 +62,6 @@ script = ExtResource("2_o8ynm")
 tutorial_enemy = false
 boss_enemy = false
 possible_to_grapple = false
-has_direction_faces = false
 
 [node name="HurtParticles" type="GPUParticles2D" parent="." index="2" unique_id=197291628]
 emitting = false
@@ -86,5 +85,9 @@ animation = &"grapple indicator"
 frame = 3
 frame_progress = 1.0
 
+[node name="StunTimer" type="Timer" parent="." index="9" unique_id=756923396]
+wait_time = 3.0
+
 [connection signal="timeout" from="PathTimer" to="." method="_on_path_timer_timeout"]
 [connection signal="input_event" from="GrappleArea" to="." method="_on_grapple_area_input_event"]
+[connection signal="timeout" from="StunTimer" to="." method="_on_stun_timer_timeout"]

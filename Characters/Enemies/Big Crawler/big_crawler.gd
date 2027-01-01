@@ -2,7 +2,7 @@ extends Enemy
 
 @onready var hitbox: Area2D = get_node("Hitbox")
 
-@onready var stun_timer: Timer = get_node("StunTimer")
+@onready var crash_stun_timer: Timer = get_node("CrashStunTimer")
 
 const MIN_DISTANCE_TO_PLAYER: int = 40
 
@@ -50,9 +50,9 @@ func crash(collision) -> void:
 	elif not animated_sprite.flip_h:
 		animated_sprite.flip_h = true
 	velocity += mov_direction * 80
-	stun_timer.start()
-	
-func _on_stun_timer_timeout() -> void:
+	crash_stun_timer.start()
+
+func _on_crash_stun_timer_timeout() -> void:
 	if is_instance_valid(player):
 		_get_path_to_player()
 	stunned = false
