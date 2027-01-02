@@ -129,6 +129,7 @@ func _spawn_enemies() -> void:
 			if boss_room:
 				enemy = ENEMY_SCENES.MECH_BOSS.instantiate()
 				SavedData.in_boss_fight = true
+				BossSpeeches.boss_speech(SavedData.current_chapter)
 			elif miniboss_room:
 				enemy = ENEMY_SCENES.BIG_CRAWLER_MINIBOSS.instantiate()
 			else:
